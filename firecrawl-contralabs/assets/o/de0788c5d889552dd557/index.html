@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/de0788c5d889552dd557/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/de0788c5d889552dd557/index.html"><script data-fdbh="10">(function(){var ID="de0788c5d889552dd557",P="/frontierdesign/o/de0788c5d889552dd557/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks | Pine</title>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="index.html">
+<header class="bar">
+  <a class="brand" href="index.html"><span class="brand-name">Pine</span><span class="ph-logo" data-placeholder="logo">Logo placeholder</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Tasks</a><a href="#help" data-help aria-expanded="false">Help</a></nav>
+  <div class="bar-end"><a class="btn btn-ink btn-small" href="request.html">New task</a></div>
+</header>
+<main class="screen" id="main">
+
+<div class="crumbs"><span>Tasks</span><span class="sample">Sample data</span></div>
+<div class="head" data-demo data-when="main">
+  <h1>An offer is waiting for your answer</h1>
+  <p class="lede">Pine stopped the internet bill task where it needs you. Two other tasks are moving, and one is waiting for&nbsp;a&nbsp;reply.</p>
+</div>
+<div class="head" data-demo data-when="empty" hidden>
+  <h1>No tasks yet</h1>
+  <p class="lede">Tell Pine what you need. Before it starts, it shows you the stops it plans and the places where it will ask you&nbsp;first.</p>
+</div>
+<div class="cols" data-demo>
+  <section class="main" aria-label="Your tasks" data-when="main">
+    <div class="dir-head colhead"><span>Task</span><span>Where it is</span><span>Next</span></div>
+    <article class="dir-row at-transfer">
+      <div><a class="dir-name" href="task.html?state=yourmove">Lower my internet bill</a><p class="dir-sub">Halden Fiber, Everyday Plus plan</p></div>
+      <div class="dir-where"><div class="mini" role="img" aria-label="Three stops made; stopped where you decide"><span class="ms"></span><span class="sg"></span><span class="ms"></span><span class="sg"></span><span class="ms"></span><span class="sg"></span><span class="ms x now"></span><span class="sg a"></span><span class="ms a"></span><span class="sg a"></span><span class="ms t a"></span></div><p class="dir-now"><b>Now:</b> Halden made an offer on your plan</p></div>
+      <div class="dir-next"><span class="state s-you"><i></i>Your move</span></div>
+      <div class="dir-offer"><p>Halden offers $63 a month for 12 months on Everyday Plus, with no new contract. Pine has accepted nothing yet.</p><a class="btn btn-transfer" href="decision.html">Review the offer <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </article>
+    <article class="dir-row">
+      <div><a class="dir-name" href="task.html">Cancel a photo storage plan</a><p class="dir-sub">Cancel before it renews on the 28th</p></div>
+      <div class="dir-where"><div class="mini" role="img" aria-label="One stop made; Pine is at the second"><span class="ms"></span><span class="sg"></span><span class="ms now"></span><span class="sg go"></span><span class="ms a"></span><span class="sg a"></span><span class="ms x a"></span><span class="sg a"></span><span class="ms t a"></span></div><p class="dir-now"><b>Now:</b> filling in the cancellation form</p></div>
+      <div class="dir-next"><span class="state"><i></i><span>Pine is on it</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </article>
+    <article class="dir-row">
+      <div><a class="dir-name" href="task.html?state=waiting">Refund a double charge</a><p class="dir-sub">Two identical charges on one card statement</p></div>
+      <div class="dir-where"><div class="mini" role="img" aria-label="Two stops made; waiting for a reply"><span class="ms"></span><span class="sg"></span><span class="ms"></span><span class="sg"></span><span class="ms now wait"></span><span class="sg dot"></span><span class="ms a"></span><span class="sg a"></span><span class="ms t a"></span></div><p class="dir-now"><b>Now:</b> the card issuer will answer in writing</p></div>
+      <div class="dir-next"><span class="state s-wait"><i></i><span>Waiting on a reply</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </article>
+    <article class="dir-row">
+      <div><a class="dir-name" href="task.html">Rebook a cancelled train</a><p class="dir-sub">Return journey, two seats together</p></div>
+      <div class="dir-where"><div class="mini" role="img" aria-label="One stop made; Pine is at the second"><span class="ms"></span><span class="sg"></span><span class="ms now"></span><span class="sg go"></span><span class="ms x a"></span><span class="sg a"></span><span class="ms a"></span><span class="sg a"></span><span class="ms t a"></span></div><p class="dir-now"><b>Now:</b> checking later trains with open seats</p></div>
+      <div class="dir-next"><span class="state"><i></i><span>Pine is on it</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </article>
+    <div class="legend" aria-label="How to read the lines">
+      <span><div class="mini" role="img" aria-label="Stop made"><span class="ms"></span></div> Stop made</span>
+      <span><div class="mini" role="img" aria-label="Where it is now"><span class="ms now"></span></div> Where it is now</span>
+      <span><div class="mini" role="img" aria-label="Pine stops and asks you"><span class="ms x a"></span></div> Pine stops and asks you</span>
+      <span><div class="mini" role="img" aria-label="Waiting on a reply"><span class="ms now wait"></span></div> Waiting on a reply</span>
+      <span><div class="mini" role="img" aria-label="End of the task"><span class="ms t a"></span></div> End</span>
+    </div>
+  </section>
+  <section class="main" aria-label="Your tasks" data-when="empty" hidden>
+    <div class="dir-head colhead"><span>Task</span><span>Where it is</span><span>Next</span></div>
+    <div class="empty">
+      <div class="mini" role="img" aria-label="An empty line"><span class="ms a"></span><span class="sg a"></span><span class="ms a"></span><span class="sg a"></span><span class="ms x a"></span><span class="sg a"></span><span class="ms a"></span><span class="sg a"></span><span class="ms t a"></span></div>
+      <p>Nothing is in progress. Start from one of the kinds of task Pine handles, or describe your own.</p>
+      <nav class="cats" aria-label="Kinds of task">
+        <a href="request.html?ex=bills">Lower my bills <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="request.html?ex=subscriptions">Cancel subscriptions <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="request.html?ex=money">Get money back <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="request.html?ex=trip">Fix my trip <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </nav>
+    </div>
+  </section>
+  <aside class="side">
+    <form class="start" action="request.html" method="get" data-start>
+      <label class="h2" for="start-text">Start a task</label>
+      <textarea class="textarea" id="start-text" name="q" rows="2" placeholder="Tell Pine what you need, in your own words"></textarea>
+      <button class="btn btn-ink" type="submit">Plan this task</button>
+      <nav class="cats" aria-label="Kinds of task" data-when="main">
+        <a href="request.html?ex=bills">Lower my bills <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="request.html?ex=subscriptions">Cancel subscriptions <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="request.html?ex=money">Get money back <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="request.html?ex=trip">Fix my trip <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </nav>
+    </form>
+    <div data-when="main">
+      <h2 class="h2">Finished</h2>
+      <ul class="done-list">
+        <li><span><a href="outcome.html">Cancel a streaming plan</a><span class="small">Cancelled before it renewed</span></span><span class="state s-done"><i></i>Arrived</span></li>
+        <li><span><a href="outcome.html?state=ended">Refund a late delivery fee</a><span class="small">Outside the seller's refund window</span></span><span class="state s-end"><i></i>Ended</span></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+</main>
+<nav class="switch" aria-label="Screens and states">
+  <span class="switch-label">Screens</span>
+  <ol class="switch-line"><li><a href="index.html" aria-current="page"><b></b><span>Task home</span></a></li><li><a href="request.html"><b></b><span>Request</span></a></li><li><a href="details.html"><b></b><span>Details</span></a></li><li><a href="review.html"><b></b><span>Review</span></a></li><li><a href="task.html"><b></b><span>Task</span></a></li><li><a href="decision.html"><b></b><span>Decision</span></a></li><li><a href="outcome.html"><b></b><span>Outcome</span></a></li></ol>
+  <label class="switch-state"><span>State</span><select data-switch-state><option value="">Main journey</option><option value="index.html?state=empty">Empty task list</option><option value="details.html?state=missing">Missing information</option><option value="details.html?state=upload-failed">Upload failed</option><option value="task.html?state=waiting">Waiting on the provider</option><option value="task.html?state=yourmove">Your move: offer in</option><option value="task.html?state=rerouted">Re-routed after a decline</option><option value="outcome.html?state=ended">Negotiation did not work</option><option value="task.html?state=cancelled">Task cancelled</option></select></label>
+  <div class="phone-only">
+    <label>Screen<select data-switch-screen><option value="index.html" selected>Task home</option><option value="request.html">Request</option><option value="details.html">Details</option><option value="review.html">Review</option><option value="task.html">Task</option><option value="decision.html">Decision</option><option value="outcome.html">Outcome</option></select></label>
+    <label>State<select data-switch-state><option value="">Main journey</option><option value="index.html?state=empty">Empty task list</option><option value="details.html?state=missing">Missing information</option><option value="details.html?state=upload-failed">Upload failed</option><option value="task.html?state=waiting">Waiting on the provider</option><option value="task.html?state=yourmove">Your move: offer in</option><option value="task.html?state=rerouted">Re-routed after a decline</option><option value="outcome.html?state=ended">Negotiation did not work</option><option value="task.html?state=cancelled">Task cancelled</option></select></label>
+  </div>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

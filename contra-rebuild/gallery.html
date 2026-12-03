@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery · Frontier Design Benchmark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..600;1,8..60,200..600&amp;display=block">
+<link rel="stylesheet" href="/fd/css/screens.css">
+<link rel="stylesheet" href="/fd/css/detail.css">
+<link rel="stylesheet" href="/fd/css/ours.css">
+<link rel="stylesheet" href="/fd/preloader/preloader.css">
+<style data-precedence="design" data-href="gallery-7">
+  .works-end { grid-column: 1 / -1; height: 1px; }
+  #works { grid-column: 1 / -1; }
+  .view { position: relative; flex: none; }
+  /* Ours: no category filter (chips, and the phone's category menu); the View button keeps to the right. */
+  .page-tools > #chips, .page-tools > .catsel { display: none; }
+  .page-tools > .view { margin-left: auto; }
+  .view__btn {
+    display: inline-flex; align-items: center; gap: var(--space-8); height: var(--control-m); padding: 0 var(--space-16);
+    border: 0; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--black);
+    position: relative; font: inherit; font-size: var(--fs-text-s); font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; cursor: pointer;
+  }
+  .view__btn svg { width: var(--icon-l); height: var(--icon-l); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .view__btn:hover, .view__btn[aria-expanded="true"] { background: var(--black-a12); }
+  .view__btn.is-sorted::after { content: ""; position: absolute; top: var(--space-6); right: var(--space-6); width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--accent); }
+  .view__menu { gap: var(--space-8); width: 260px; border: 1px solid var(--black-a08); background: var(--surface-1); }
+  .view__menu .chips { display: flex; flex-wrap: nowrap; border-radius: var(--radius-pill); background: var(--surface-3); }
+  .view__menu .chip { border-radius: var(--radius-pill); }
+  .view__menu .chip:not([aria-pressed="true"]) { color: var(--grey-2); }
+  .view__sort .chip, .view__layout .chip { flex: 1; justify-content: center; padding: 0 var(--space-12); }
+  .view__menu .view__label:not(:first-child) { margin-top: var(--space-8); }
+  .view__row { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-8); cursor: pointer; }
+  .view__motion { appearance: none; position: relative; width: 36px; height: 20px; margin: 0; border-radius: var(--radius-pill); background: var(--black-a12); cursor: pointer; transition: background var(--dur-150); }
+  .view__motion::after { content: ""; position: absolute; top: var(--space-2); left: var(--space-2); width: 16px; height: 16px; border-radius: var(--radius-pill); background: var(--white); box-shadow: 0 1px 2px var(--black-a20); transition: transform var(--dur-200) var(--ease); }
+  .view__motion:checked { background: var(--black); }
+  .view__motion:checked::after { transform: translateX(16px); }
+  .view__menu .view__density-m, .view__menu .cols-switch-m { display: none; }
+  .cols-switch .chip, .cols-switch-m .chip { flex: 1; min-width: 30px; padding: 0 var(--space-8); justify-content: center; letter-spacing: 0; }
+  .cols-ico { fill: currentColor; }
+  @media (max-width: 1023.98px) { .view__menu .view__density, .view__menu .cols-switch { display: none; } }
+  .top .btn { border-color: transparent; background: var(--surface-2); }
+  .work__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform var(--dur-500) var(--ease); }
+  .work:hover .work__video { transform: scale(1.03); }
+  .spec__media .work__video { object-fit: contain; transition: transform var(--dur-600) var(--ease); }
+  .spec:hover .spec__media .work__video { transform: scale(1.02); }
+  .no-motion .work__video { display: none; }
+  #chips .chip small { line-height: inherit; }
+  #chips .chip small, .catsel__n, .catsel__list button small { font-family: var(--font-mono); color: var(--grey-3); }
+  @media (min-width: 1024px) {
+    .works { --card-gap: var(--space-12); }
+    #works { --per-row: var(--cols, 4); }
+  }
+  /* A card's picture runs the card's width, under its label, above its title: no empty band around a small picture. Phones keep theirs. */
+  @media (min-width: 768px) {
+    #works.specs .spec { aspect-ratio: auto; padding: 46px 0 108px; }
+    /* The tags stay on one line, every card one height; a long tag is cut short with an ellipsis. */
+    #works.specs .spec { container-type: inline-size; }
+    #works.specs .spec__pills { flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+    #works.specs .spec__pill { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #works.specs .spec__pill:first-child { flex-shrink: 0; }
+    #works.specs .spec__pill svg, #works.specs .spec__pill .spec__pill-logo { display: inline-block; margin-right: 4px; vertical-align: -2px; }
+    /* A narrower card says less rather than cut every tag short: no category (the gallery's filters say it), then no remix count. */
+    @container (max-width: 459.98px) { #works.specs .spec__pill--cat { display: none; } }
+    @container (max-width: 339.98px) { #works.specs .spec__pill-rest { display: none; } }
+    #works.specs .spec__media { position: relative; inset: auto; display: block; aspect-ratio: 16 / 10; margin: 0 var(--space-12); overflow: hidden; border: 1px solid var(--black-a08); border-radius: var(--radius-xs); background: var(--white); }
+    #works.specs .spec__media img { object-fit: cover; object-position: top; }
+  }
+  .work__media::before { background:
+    linear-gradient(to top, var(--black-a50), var(--black-a35) 18px, var(--black-a25) 28px, var(--black-a12) 40px, var(--black-a08) 51px, var(--black-a00) 64px),
+    linear-gradient(to bottom, var(--black-a20) -8px, var(--black-a12) 4px, var(--black-a08) 22px, var(--black-a00) 40px); }
+  .work__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (hover: none) and (min-width: 1024px) {
+    .work__media::before, .work__tag, .work__more, .work__title { opacity: 0; }
+  }
+  @media (min-width: 1024px) { main > .grid { flex: 1 0 auto; grid-template-rows: auto auto 1fr; padding-bottom: var(--space-12); } }
+  @media (max-width: 767.98px) {
+    [data-view="masonry"] .work__media::before, [data-view="masonry"] .work__tag, [data-view="masonry"] .work__more, [data-view="masonry"] .work__title { display: none; }
+    .view__menu .view__density-m { display: block; }
+    .view__menu .cols-switch-m { display: flex; }
+    .works { columns: var(--per-row-m, 1); }
+    .specs { --per-row: var(--per-row-m, 1); }
+    .specs:not(.is-dense) .spec { display: flex; flex-direction: column; gap: var(--space-32); aspect-ratio: auto; padding: 0 var(--space-16) var(--space-16); }
+    .specs:not(.is-dense) .spec__label { position: static; order: -1; align-self: flex-start; margin-left: calc(-1 * var(--space-16)); }
+    .specs:not(.is-dense) .spec__media { position: relative; inset: auto; }
+    .specs:not(.is-dense) .spec__media img { display: block; height: auto; }
+    .specs:not(.is-dense) .spec__bot { position: static; }
+    .specs.is-dense .spec__media { left: 8%; right: 8%; top: 16%; bottom: 30%; }
+    .specs.is-dense .spec__label { padding: var(--space-4) var(--space-8); }
+    .specs.is-dense .spec__label-long, .specs.is-dense .spec__pill:not(:first-child) { display: none; }
+    .specs.is-dense .fav { padding: var(--space-8); }
+    .specs.is-dense .spec__bot { left: var(--space-8); right: var(--space-8); bottom: var(--space-8); gap: var(--space-6); }
+    .catsel__n { font-size: var(--fs-text-xs); font-weight: 400; letter-spacing: 0; }
+    .catsel__list button small { margin-left: auto; font-size: var(--fs-text-xs); }
+  }
+  .cell { position: relative; }
+  .cell .spec { isolation: isolate; }
+  .cell .spec__media { z-index: 1; }
+  .spec__label {
+    position: absolute; top: 0; left: 0; padding: var(--space-6) var(--space-16); background: var(--black-a08); color: var(--grey-2); transition: background var(--dur-150), color var(--dur-150);
+    font-family: var(--font-mono); font-size: var(--fs-text-xs); line-height: var(--lh-ui); letter-spacing: var(--tracking-figures); text-transform: uppercase; white-space: pre;
+  }
+  .spec:hover .spec__label, .spec:focus-visible .spec__label { background: var(--accent); color: var(--white); }
+  .spec__bot { position: absolute; left: var(--space-16); right: var(--space-16); bottom: var(--space-16); display: grid; gap: var(--space-12); }
+  .spec__bot .spec__title { font-size: var(--fs-text-m); }
+  .spec__pills { display: flex; align-items: center; gap: var(--space-4); }
+  .spec__pill { display: inline-flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--white); font-size: var(--fs-text-s); line-height: var(--lh-ui); white-space: nowrap; }
+  .spec__pill svg { width: var(--icon-xs); height: var(--icon-xs); fill: currentColor; }
+  .spec__pill--cat { margin-left: auto; }
+  .fav {
+    position: absolute; top: 0; right: 0; z-index: 1; display: grid; place-items: center;
+    box-sizing: content-box; width: var(--icon-xl); height: var(--icon-xl); padding: var(--space-16); border-radius: var(--radius-pill); border: 0; background: transparent; color: var(--black-a25); cursor: pointer; transition: color var(--dur-150);
+  }
+  .fav:hover { color: var(--grey-3); }
+  .fav svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+  .fav[aria-pressed="true"] { color: var(--accent); }
+  .fav[aria-pressed="true"] svg { fill: currentColor; }
+  .empty { grid-column: 1 / -1; padding: var(--space-96) 0; text-align: center; color: var(--grey-2); }
+  @media (hover: none), (max-width: 767.98px) {
+    .spec .spec__label { background: var(--accent); color: var(--white); transition: none; }
+    .spec:hover .spec__media :is(img, .work__video), .work:hover .work__media :is(img, .motion, .work__video) { transform: none; }
+    .fav:not([aria-pressed="true"]):hover { color: var(--black-a25); }
+    .view__btn:not([aria-expanded="true"]):hover { background: var(--surface-2); }
+    #chips .chip:not([aria-pressed="true"]):hover { background: transparent; }
+  }
+</style>
+<style>.preloader{position:fixed;inset:0;z-index:100;background:var(--white)}.preloader:not(.is-ready)>*{visibility:hidden}.preloader:not(.is-ready) *{transition:none!important}</style>
+<style>html:not(.fdb-voter) :is(li:has(> a[href="vote"]), a[href="vote"], .sec:has(> .cta-track)){display:none!important}</style>
+</head><body>
+<div hidden=""><!--$--><!--/$--></div><div id="page" style=""><header class="chead" data-page="gallery" data-view="grid"><div class="launch launch--bar"><p>The&nbsp;Frontier Design Benchmark is&nbsp;live.</p><span class="launch__links"><a class="launch__link" href="https://x.com/contraben/status/2123144312494178479" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z"></path></svg><span>Read on&nbsp;X</span></a><a class="launch__link" href="https://www.linkedin.com/posts/ben-huffman-b7b6a8102_the-ai-industry-has-a-benchmarking-problem-ugcPost-7528910231792242689-zT0A/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-.95 1.84-1.95 3.79-1.95 4.05 0 4.83 2.5 4.83 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.65v5.15h-4v-11Z"></path></svg><span>LinkedIn</span></a></span><button class="launch__hide" type="button" aria-label="Hide">×</button></div><div class="chead__brand"><a class="labs-lockup" href="https://contralabs.com/" target="_blank" rel="noopener"><img class="labs-lockup__ribbon" src="https://frontierdesign.contralabs.com/frontierdesign/home/labs-ribbon.svg?h=f11ea3e025" alt="" width="111" height="233"><img class="labs-lockup__word" src="https://frontierdesign.contralabs.com/frontierdesign/home/labs-wordmark.svg?h=64353cc34f" alt="Contra Labs" width="448" height="54"></a><span class="chead__sep" aria-hidden="true"></span><a class="chead__fdb" href=".">Frontier<br>Design&nbsp;Benchmark</a></div>
+<div class="chead__capsule">
+  <button class="chead__menu" type="button" aria-expanded="false" aria-controls="chead-menu"><i aria-hidden="true"></i><span>Menu</span></button>
+  <span class="chead__rule" aria-hidden="true"></span>
+  <span class="chead__title">Gallery</span>
+  <div class="chead__drop" id="chead-menu" hidden="">
+    <ul><li><a href="."><span>Home</span></a></li><li><a href="gallery" aria-current="page"><span>Gallery</span><em>[12]</em></a></li><li><a href="leaderboard"><span>Leaderboard</span></a></li></ul>
+    <ul><li><a href="vote"><span>Vote</span></a></li><li><a href="methodology"><span>Methodology</span></a></li><li><a href="rubric"><span>Rubric</span></a></li><li><a href="dataset"><span>Dataset</span></a></li><li><a href="blog"><span>Blog</span></a></li></ul>
+    <p>by Contra Labs × <a href="https://benchflow.ai/" target="_blank" rel="noopener">BenchFlow</a></p>
+  </div>
+</div>
+<div class="chead__end"><a class="btn btn--line chead__signin" data-auth="in" href="https://contralabs.com/frontierdesign/api/auth/login?next=%2Ffrontierdesign%2Fgallery"><span class="btn__label">Sign&nbsp;in</span></a><a class="btn chead__touch" href="https://calendly.com/partnerships-contra/contra-labs-partnership-request" target="_blank" rel="noopener"><span class="btn__label">Get in&nbsp;touch</span></a></div></header>
+<div class="app app--tools">
+  <main>
+    <header class="top" data-title="Gallery" data-sub="Real client briefs from Contra’s marketplace, with golden designs, model outputs, expert ratings and rubric grading outputs."><div class="top__title"><h1>Gallery</h1></div>
+</header>
+    <img class="page-backdrop" src="https://frontierdesign.contralabs.com/frontierdesign/assets/backdrops/figure-parrots.webp?h=7527419994" alt="" aria-hidden="true" decoding="async" fetchpriority="low">
+
+    <section class="grid">
+      <div class="page-tools">
+        <ul class="chips chips--scroll" id="chips" aria-label="Filter by category"><li><button class="chip" type="button" data-cat="All" aria-pressed="true">All <small>12</small></button></li></ul>
+        <div class="catsel">
+          <button class="catsel__btn" type="button" aria-expanded="false" aria-controls="cat-menu"><span class="catsel__name">All</span><small class="catsel__n">12</small><svg class="catsel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4"></path></svg></button>
+          <div class="catsel__menu pop" id="cat-menu" hidden="">
+            <p class="pop__label">Category</p>
+            <div class="catsel__list" role="group" aria-label="Category"><button type="button" data-cat="All" aria-pressed="true">All<small>12</small></button></div>
+          </div>
+        </div>
+        <div class="view">
+          <button class="view__btn" type="button" aria-expanded="false" aria-controls="view-menu">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h9M15 6h2M3 14h3M9 14h8"></path><circle cx="13.5" cy="6" r="1.8"></circle><circle cx="7.5" cy="14" r="1.8"></circle></svg>View
+          </button>
+          <div class="view__menu pop" id="view-menu" hidden="">
+            <p class="pop__label view__label">Sort</p>
+            <div class="chips view__sort" role="group" aria-label="Sort">
+              <button class="chip" type="button" data-sort="featured" aria-pressed="true">Featured</button>
+              <button class="chip" type="button" data-sort="az" aria-pressed="false">A–Z</button>
+            </div>
+            <p class="pop__label view__label">Layout</p>
+            <div class="chips view__layout" role="group" aria-label="Layout">
+              <button class="chip" type="button" data-layout="masonry" aria-pressed="false">Masonry</button>
+              <button class="chip" type="button" data-layout="framed" aria-pressed="true">Framed</button>
+            </div>
+            <p class="pop__label view__label view__density">Density</p>
+            <div class="chips cols-switch" role="group" aria-label="Works per row">
+              <button class="chip" type="button" data-cols="5" aria-pressed="false" aria-label="5 per row" title="5 per row"><svg class="cols-ico" viewBox="0 0 21 3" width="21" height="3" aria-hidden="true"><rect x="0" y="0" width="3" height="3" rx=".5"></rect><rect x="4.5" y="0" width="3" height="3" rx=".5"></rect><rect x="9" y="0" width="3" height="3" rx=".5"></rect><rect x="13.5" y="0" width="3" height="3" rx=".5"></rect><rect x="18" y="0" width="3" height="3" rx=".5"></rect></svg></button>
+              <button class="chip" type="button" data-cols="4" aria-pressed="true" aria-label="4 per row" title="4 per row"><svg class="cols-ico" viewBox="0 0 16.5 3" width="16.5" height="3" aria-hidden="true"><rect x="0" y="0" width="3" height="3" rx=".5"></rect><rect x="4.5" y="0" width="3" height="3" rx=".5"></rect><rect x="9" y="0" width="3" height="3" rx=".5"></rect><rect x="13.5" y="0" width="3" height="3" rx=".5"></rect></svg></button>
+              <button class="chip" type="button" data-cols="3" aria-pressed="false" aria-label="3 per row" title="3 per row"><svg class="cols-ico" viewBox="0 0 12 3" width="12" height="3" aria-hidden="true"><rect x="0" y="0" width="3" height="3" rx=".5"></rect><rect x="4.5" y="0" width="3" height="3" rx=".5"></rect><rect x="9" y="0" width="3" height="3" rx=".5"></rect></svg></button>
+              <button class="chip" type="button" data-cols="2" aria-pressed="false" aria-label="2 per row" title="2 per row"><svg class="cols-ico" viewBox="0 0 7.5 3" width="7.5" height="3" aria-hidden="true"><rect x="0" y="0" width="3" height="3" rx=".5"></rect><rect x="4.5" y="0" width="3" height="3" rx=".5"></rect></svg></button>
+            </div>
+            <p class="pop__label view__label view__density-m">Per row</p>
+            <div class="chips cols-switch-m" role="group" aria-label="Works per row">
+              <button class="chip" type="button" data-mcols="1" aria-pressed="true" aria-label="1 per row" title="1 per row"><svg class="cols-ico" viewBox="0 0 3 3" width="3" height="3" aria-hidden="true"><rect x="0" y="0" width="3" height="3" rx=".5"></rect></svg></button>
+              <button class="chip" type="button" data-mcols="2" aria-pressed="false" aria-label="2 per row" title="2 per row"><svg class="cols-ico" viewBox="0 0 7.5 3" width="7.5" height="3" aria-hidden="true"><rect x="0" y="0" width="3" height="3" rx=".5"></rect><rect x="4.5" y="0" width="3" height="3" rx=".5"></rect></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs" id="works" style="--cols: 4; --per-row-m: 1;"><div class="cell"><a class="spec" href="/frontierdesign/jobs/bad-move" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-bad-move-Final/card.jpg?h=efc95cca44" alt="Bad Move website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Bad&nbsp;Move</span>
+  <span class="spec__bot"><span class="spec__title">Bad Move&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="bad-move" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/bandstand" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-bandstand-Final/card.jpg?h=10a3dbb95d" alt="Bandstand website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Bandstand</span>
+  <span class="spec__bot"><span class="spec__title">Bandstand&nbsp;website</span><span class="spec__pills"><span class="spec__pill">21&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="bandstand" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/basin" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-basin-Redesign/card.jpg?h=007fbe4735" alt="Basin website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Basin</span>
+  <span class="spec__bot"><span class="spec__title">Basin&nbsp;website</span><span class="spec__pills"><span class="spec__pill">21&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="basin" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/broomwagon" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-broomwagon-Final/card.jpg?h=39a54681ec" alt="Broomwagon website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Broomwagon</span>
+  <span class="spec__bot"><span class="spec__title">Broomwagon&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="broomwagon" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/carafe" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-carafe-Final/card.jpg?h=2c24962c2e" alt="Carafe website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Carafe</span>
+  <span class="spec__bot"><span class="spec__title">Carafe&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="carafe" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/compadre" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-compadre-Final/card.jpg?h=7db171ac8e" alt="Compadre website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Compadre</span>
+  <span class="spec__bot"><span class="spec__title">Compadre&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="compadre" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/good-creature" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-good-creature-Final/card.jpg?h=eabffea9b0" alt="Good Creature website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Good&nbsp;Creature</span>
+  <span class="spec__bot"><span class="spec__title">Good Creature&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="good-creature" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/novaraai" data-cat="Marketing site"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-novaraai-Final/card.jpg?h=f25be2d325" alt="NovaraAI marketing site" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>NovaraAI</span>
+  <span class="spec__bot"><span class="spec__title">NovaraAI marketing&nbsp;site</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Marketing site</span></span></span>
+</a><button class="fav" type="button" data-fav="novaraai" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/off-you-go" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-off-you-go-Redesign/card.jpg?h=70e7312ada" alt="Off You Go website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Off You&nbsp;Go</span>
+  <span class="spec__bot"><span class="spec__title">Off&nbsp;You Go&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="off-you-go" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/ruckus" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-ruckus-Redesign/card.jpg?h=21ac00b426" alt="Ruckus website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Ruckus</span>
+  <span class="spec__bot"><span class="spec__title">Ruckus&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="ruckus" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/threatlane" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-threatlane-Final/card.jpg?h=0d9001efd7" alt="Threatlane website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Threatlane</span>
+  <span class="spec__bot"><span class="spec__title">Threatlane&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="threatlane" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div><div class="cell"><a class="spec" href="/frontierdesign/jobs/vellum" data-cat="Website"><span class="spec__media"><img src="https://frontierdesign.contralabs.com/frontierdesign/pics/golden-vellum-Redesign/card.jpg?h=a262ecd90c" alt="Vellum website" width="1440" height="900" class="is-loaded"></span>
+  <span class="spec__label"><span class="spec__label-long">Human&nbsp;design  ·  </span>Vellum</span>
+  <span class="spec__bot"><span class="spec__title">Vellum&nbsp;website</span><span class="spec__pills"><span class="spec__pill">22&nbsp;outputs</span><span class="spec__pill spec__pill--cat">Website</span></span></span>
+</a><button class="fav" type="button" data-fav="vellum" aria-pressed="false" aria-label="Add to favorites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 5.9A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"></path></svg></button></div></div>
+      <div class="works-end" id="works-end" aria-hidden="true"></div>
+    </section>
+  </main>
+</div>
+<div class="msheet-scrim" aria-hidden="true"></div>
+<footer class="foot"><div class="grid foot__partner"><p><img src="https://frontierdesign.contralabs.com/frontierdesign/home/contra-labs.svg?h=494a46eb9b" alt="" width="18" height="18">Contra&nbsp;Labs in partnership&nbsp;with <a href="https://benchflow.ai/" target="_blank" rel="noopener">BenchFlow</a></p></div>
+<div class="grid foot__nav">
+  <div class="foot__cols">
+    <div><h3>Benchmark</h3><ul><li><a href="gallery">Gallery</a></li><li><a href="vote">Vote</a></li><li><a href="leaderboard">Leaderboard</a></li><li><a href="methodology">Methodology</a></li></ul></div>
+    <div><h3>Research</h3><ul><li><a href="blog">Blog</a></li><li><a href="dataset">Dataset</a></li></ul></div>
+    <div><h3>Contra&nbsp;Labs</h3><ul><li><a href="https://contralabs.com/" target="_blank" rel="noopener">About</a></li><li><a href="https://contralabs.com/research" target="_blank" rel="noopener">Our&nbsp;Research</a></li><li><a href="https://contralabs.com/research/human-creativity-benchmark" target="_blank" rel="noopener">Human Creativity&nbsp;Benchmark</a></li><li><a href="https://contralabs.com/creative-intelligence-report-2026" target="_blank" rel="noopener">Creative Intelligence&nbsp;Report</a></li></ul></div>
+  </div>
+</div>
+<div class="foot__flight"><a class="foot__word" href=".">Frontier<br>Design&nbsp;Benchmark</a><iframe src="foot-atlas.html?h=ac6d2cd137" title="Atlas"></iframe></div>
+<div class="grid foot__end"><div class="foot__base"><span data-typo="off">© 2026 Contra&nbsp;Labs&nbsp;×&nbsp;BenchFlow</span><span class="foot__right"><a class="foot__credit" href="https://heed-collective.com/" target="_blank" rel="noopener">Design&nbsp;by Heed&nbsp;Collective</a><span>Frontier Design&nbsp;Benchmark</span></span></div></div></footer>
+
+
+
+<i id="page-end" hidden=""></i></div><header class="mhead"><div class="mhead__brand"><a class="labs-lockup" href="https://contralabs.com/" target="_blank" rel="noopener"><img class="labs-lockup__ribbon" src="https://frontierdesign.contralabs.com/frontierdesign/home/labs-ribbon.svg?h=f11ea3e025" alt="" width="111" height="233"><img class="labs-lockup__word" src="https://frontierdesign.contralabs.com/frontierdesign/home/labs-wordmark.svg?h=64353cc34f" alt="Contra Labs" width="448" height="54"></a><a class="mhead__fdb" href=".">Frontier<br>Design Benchmark</a></div><span class="mhead__end"><a class="btn btn--line btn--sm" data-auth="in" href="https://contralabs.com/frontierdesign/api/auth/login?next=%2Ffrontierdesign%2Fgallery"><span class="btn__label">Sign in</span></a><a class="btn btn--sm" href="https://calendly.com/partnerships-contra/contra-labs-partnership-request" target="_blank" rel="noopener"><span class="btn__label">Get in touch</span></a></span></header><nav class="mnav" aria-label="Site"><ul class="mnav__bar"><li><a href="."><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5 10 3l7 5.5V17H3z"></path><path d="M8 17v-5h4v5"></path></svg><span>Home</span></a></li><li><a href="gallery" aria-current="page"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6"></rect><rect x="11" y="3" width="6" height="6"></rect><rect x="3" y="11" width="6" height="6"></rect><rect x="11" y="11" width="6" height="6"></rect></svg><span>Gallery</span><em>[12]</em></a></li><li><a href="leaderboard"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V9M10 17V4M16 17v-6"></path></svg><span>Leaderboard</span></a></li></ul>
+<button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav-panel"><i aria-hidden="true"></i><span>More</span></button>
+<div class="mnav__scrim"></div>
+<div class="mnav__panel" id="mnav-panel"><ul class="mnav__links"><li><a href="vote"><span>Vote</span></a></li><li><a href="methodology"><span>Methodology</span></a></li><li><a href="rubric"><span>Rubric</span></a></li><li><a href="dataset"><span>Dataset</span></a></li><li><a href="blog"><span>Blog</span></a></li></ul><a class="btn btn--light mnav__signin" data-auth="in" href="https://contralabs.com/frontierdesign/api/auth/login?next=%2Ffrontierdesign%2Fgallery"><span class="btn__label">Sign in with Contra</span></a><p>by Contra Labs × <a href="https://benchflow.ai/" target="_blank" rel="noopener">BenchFlow</a></p></div></nav><!--$--><!--/$-->
+<next-route-announcer style="position: absolute;"></next-route-announcer>
+<script src="/fd/preloader/preloader.js"></script>
+<script src="/fd/data/fdb.js"></script>
+<script src="/fd/js/data.js"></script>
+<script src="/fd/js/shell.js"></script>
+<script src="/fd/detail/view.js"></script>
+</body></html>

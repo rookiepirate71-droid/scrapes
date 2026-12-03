@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/ac5b7f208d3f2a8c37ce/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/ac5b7f208d3f2a8c37ce/index.html"><script data-fdbh="10">(function(){var ID="ac5b7f208d3f2a8c37ce",P="/frontierdesign/o/ac5b7f208d3f2a8c37ce/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold Labs: building interactional physical intelligence</title>
+<meta name="description" content="Fold Labs is building interactional physical intelligence, and is hiring researchers.">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav__in">
+    <a class="wordmark" href="#top" data-placeholder="logo: no logo or brand files supplied yet, so the name is set in plain type" title="Logo placeholder: name set in plain type until brand files arrive">Fold Labs</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#problem">Problem</a>
+      <a href="#approach">Approach</a>
+      <a href="#invitation">Invitation</a>
+    </nav>
+    <a class="btn btn--line nav__cta" href="#start">Start a conversation</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <nav aria-label="Main, small screens">
+      <a href="#problem">Problem</a>
+      <a href="#approach">Approach</a>
+      <a href="#invitation">Invitation</a>
+    </nav>
+    <a class="btn btn--contact sheet__cta" href="#start">Start a conversation</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <h1 id="hero-title">Building interactional physical intelligence.</h1>
+      <p class="lead">Fold Labs works on intelligence that is useful in interaction with the physical world. We are hiring researchers, and we welcome enquiries.</p>
+      <a class="btn btn--contact btn--big" href="#start">Start a conversation
+        <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
+      </a>
+    </div>
+
+    <figure class="plate hero__plate" aria-label="A square sheet with one corner that you can fold">
+      <svg class="fold" id="fold" viewBox="0 0 400 400" role="group" aria-label="Fold the sheet" aria-describedby="fold-desc">
+        <desc id="fold-desc">A square sheet. Its top right corner is drawn dashed where it started and solid where it has been folded to.</desc>
+        <rect class="d-sheet" x="40" y="40" width="320" height="320" />
+        <polygon class="d-body" id="fold-body" points="40,40 200,40 360,200 360,360 40,360" />
+        <path class="d-ghost" d="M200 40 H360 V200" />
+        <polygon class="d-flap" id="fold-flap" points="200,40 360,200 360,40" />
+        <line class="d-crease" x1="178" y1="18" x2="382" y2="222" />
+        <line class="d-travel" id="fold-travel" x1="360" y1="40" x2="360" y2="40" />
+        <text class="d-call" x="368" y="30">a</text>
+        <text class="d-call" x="386" y="236">c</text>
+        <g class="d-handle" id="fold-handle" tabindex="0" role="slider" aria-label="Fold angle" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" aria-valuetext="Flat, 0 degrees">
+          <circle class="d-hit" cx="360" cy="40" r="26" />
+          <circle class="d-dot" cx="360" cy="40" r="9" />
+        </g>
+      </svg>
+      <figcaption class="plate__bar">
+        <span class="plate__hint">Drag the corner to fold</span>
+        <span class="plate__read"><span class="mono" id="fold-read">0°</span></span>
+      </figcaption>
+      <ul class="key key--plate" aria-label="Key">
+        <li><span class="mono">a</span><svg viewBox="0 0 28 8" aria-hidden="true"><line class="k-dash" x1="0" y1="4" x2="28" y2="4" /></svg>Before contact</li>
+        <li><svg viewBox="0 0 28 8" aria-hidden="true"><rect class="k-fill" x="0" y="0" width="28" height="8" /></svg>After contact</li>
+        <li><span class="mono">c</span><svg viewBox="0 0 28 8" aria-hidden="true"><line class="k-crease" x1="0" y1="4" x2="28" y2="4" /></svg>Crease</li>
+      </ul>
+    </figure>
+  </section>
+
+  <section class="problem" id="problem" aria-labelledby="problem-title">
+    <div class="problem__text" data-placeholder="approved description: the problem copy is a draft awaiting the company's approval">
+      <p class="tag">Draft copy, awaiting approval</p>
+      <h2 id="problem-title">The gap opens at the point of contact</h2>
+      <p class="body-l">Digital intelligence grew up on text, images and code, where an answer can be revised at no cost. The physical world keeps score differently. Objects have weight and friction, they move when touched, and every action changes what happens next.</p>
+      <p>Being useful there means acting, noticing what the world does in return, and adjusting while it is still happening.</p>
+    </div>
+    <figure class="problem__fig">
+      <svg class="gap--wide" viewBox="0 0 600 330" role="img" aria-labelledby="gap-desc">
+        <desc id="gap-desc">Two pairs of squares. On the left, a square and its dashed copy with a two-way arrow between them. On the right, a dashed square and a solid square pushed away from it by a contact point, with a one-way arrow. A dimension line between the pairs is labelled the gap.</desc>
+        <g class="d-a">
+          <rect class="d-sheet" x="40" y="70" width="130" height="130" />
+          <rect class="d-ghost" x="78" y="108" width="130" height="130" />
+          <path class="d-arrow2" d="M118 54 C150 30 190 40 206 84" />
+          <path class="d-head" d="M200 74 L206 84 L213 75" />
+          <path class="d-head" d="M112 48 L118 54 L127 50" />
+          <text class="d-label" x="40" y="280">A</text>
+        </g>
+        <g class="d-b">
+          <rect class="d-ghost" x="380" y="70" width="130" height="130" />
+          <rect class="d-solid" x="420" y="104" width="130" height="130" transform="rotate(8 485 169)" />
+          <circle class="d-point" cx="386" cy="140" r="7" />
+          <path class="d-arrow1" d="M340 140 H372" />
+          <path class="d-head" d="M364 133 L372 140 L364 147" />
+          <text class="d-label" x="380" y="280">B</text>
+        </g>
+        <g class="d-dim">
+          <line x1="226" y1="300" x2="366" y2="300" />
+          <line x1="226" y1="290" x2="226" y2="310" />
+          <line x1="366" y1="290" x2="366" y2="310" />
+          <text class="d-dimtext" x="296" y="292" text-anchor="middle">the gap</text>
+        </g>
+      </svg>
+      <svg class="gap--phone" viewBox="0 0 350 520" role="img" aria-labelledby="gap-desc-p">
+        <desc id="gap-desc-p">Above, a square and its dashed copy with a two-way arrow. Below, a dashed square and a solid square pushed away from it by a contact point. A dimension line between them is labelled the gap.</desc>
+        <g>
+          <rect class="d-sheet" x="40" y="40" width="120" height="120" />
+          <rect class="d-ghost" x="76" y="76" width="120" height="120" />
+          <path class="d-arrow2" d="M112 26 C142 4 182 14 196 56" />
+          <path class="d-head" d="M190 46 L196 56 L203 47" />
+          <path class="d-head" d="M106 20 L112 26 L121 22" />
+          <text class="d-label" x="230" y="120">A</text>
+        </g>
+        <g class="d-dim">
+          <line x1="20" y1="222" x2="20" y2="300" />
+          <line x1="10" y1="222" x2="30" y2="222" />
+          <line x1="10" y1="300" x2="30" y2="300" />
+          <text class="d-dimtext" x="40" y="266">the gap</text>
+        </g>
+        <g>
+          <rect class="d-ghost" x="90" y="330" width="120" height="120" />
+          <rect class="d-solid" x="126" y="358" width="120" height="120" transform="rotate(8 186 418)" />
+          <circle class="d-point" cx="96" cy="396" r="7" />
+          <path class="d-arrow1" d="M50 396 H82" />
+          <path class="d-head" d="M74 389 L82 396 L74 403" />
+          <text class="d-label" x="276" y="410">B</text>
+        </g>
+      </svg>
+      <figcaption class="cap"><span class="mono">A</span> A change on a screen, which can be undone. <span class="mono">B</span> A change made by contact, which stays made.</figcaption>
+    </figure>
+  </section>
+
+  <section class="approach" id="approach" aria-labelledby="approach-title">
+    <div class="approach__head">
+      <p class="tag tag--night" data-placeholder="approved description: approach principles are drafts awaiting approval">Draft principles, awaiting approval</p>
+      <h2 id="approach-title">How we frame the problem</h2>
+      <p class="body-l">Each principle is drawn in one notation. A dashed line marks the state before contact, a solid shape the state after it, and each step starts from where the last one stopped.</p>
+      <ul class="key key--night" aria-label="Key to the drawings">
+        <li><svg viewBox="0 0 28 8" aria-hidden="true"><line class="k-dash" x1="0" y1="4" x2="28" y2="4" /></svg>Dashed line: state before contact</li>
+        <li><svg viewBox="0 0 28 8" aria-hidden="true"><rect class="k-fill" x="0" y="0" width="28" height="8" /></svg>Solid fill: state after contact</li>
+        <li><svg viewBox="0 0 28 8" aria-hidden="true"><line class="k-crease" x1="0" y1="4" x2="28" y2="4" /></svg>Dash-dot line: crease</li>
+        <li><svg viewBox="0 0 28 8" aria-hidden="true"><circle class="k-dot" cx="14" cy="4" r="3.5" /></svg>Dot: point of contact</li>
+      </ul>
+    </div>
+
+    <ol class="steps" data-placeholder="approach principles: wording is a draft for approval">
+      <li class="step">
+        <div class="step__text">
+          <span class="step__n mono">1.</span>
+          <h3>Usefulness is decided at contact</h3>
+          <p>The territory begins where a plan meets a surface: a grip, a push, a hand-over. Until that moment, nothing has been tested.</p>
+        </div>
+        <svg class="step__fig" viewBox="0 0 320 320" role="img" aria-label="Step 1: a flat sheet. A dot presses its top right corner and the corner starts to lift along a crease.">
+          <polygon class="d-body" points="40,40 160,40 280,160 280,280 40,280" />
+          <path class="d-ghost" d="M160 40 H280 V160" />
+          <line class="d-crease" x1="160" y1="40" x2="280" y2="160" />
+          <polygon class="d-flap" points="160,40 280,160 250,70" />
+          <circle class="d-point" cx="250" cy="70" r="7" />
+          <path class="d-arrow1" d="M300 20 L262 58" />
+          <path class="d-head" d="M262 48 L262 58 L272 58" />
+        </svg>
+        <svg class="step__link" viewBox="0 0 16 64" aria-hidden="true"><line x1="8" y1="0" x2="8" y2="58" /><path d="M2 52 L8 60 L14 52" /></svg>
+      </li>
+      <li class="step">
+        <div class="step__text">
+          <span class="step__n mono">2.</span>
+          <h3>The world answers back</h3>
+          <p>Every action changes the state of things. That change is information, and it arrives while the action is still under way.</p>
+        </div>
+        <svg class="step__fig" viewBox="0 0 320 320" role="img" aria-label="Step 2: the corner has folded all the way over. Its old position stays dashed.">
+          <polygon class="d-body" points="40,40 160,40 280,160 280,280 40,280" />
+          <path class="d-ghost" d="M160 40 H280 V160" />
+          <polygon class="d-flap" points="160,40 280,160 160,160" />
+          <line class="d-crease" x1="160" y1="40" x2="280" y2="160" />
+          <path class="d-arrow2" d="M268 30 C300 80 260 150 200 158" />
+          <path class="d-head" d="M208 150 L200 158 L209 165" />
+          <circle class="d-point" cx="160" cy="160" r="7" />
+        </svg>
+        <svg class="step__link" viewBox="0 0 16 64" aria-hidden="true"><line x1="8" y1="0" x2="8" y2="58" /><path d="M2 52 L8 60 L14 52" /></svg>
+      </li>
+      <li class="step">
+        <div class="step__text">
+          <span class="step__n mono">3.</span>
+          <h3>The exchange keeps going</h3>
+          <p>Each response sets up the next move, so the exchange is judged as a whole.</p>
+        </div>
+        <svg class="step__fig" viewBox="0 0 320 320" role="img" aria-label="Step 3: a second corner folds in to meet the first at the centre. The first fold is now outlined, the second filled.">
+          <polygon class="d-body" points="40,40 160,40 280,160 280,280 160,280 40,160" />
+          <polygon class="d-past" points="160,40 280,160 160,160" />
+          <path class="d-ghost" d="M40 160 V280 H160" />
+          <polygon class="d-flap" points="40,160 160,280 160,160" />
+          <line class="d-crease" x1="40" y1="160" x2="160" y2="280" />
+          <path class="d-arrow2" d="M22 268 C10 220 60 170 150 168" />
+          <path class="d-head" d="M141 161 L150 168 L141 175" />
+          <circle class="d-point" cx="160" cy="160" r="7" />
+        </svg>
+      </li>
+    </ol>
+  </section>
+
+  <section class="people" aria-labelledby="people-title">
+    <h2 id="people-title" class="people__title">People and research</h2>
+    <div class="ph ph--wide" data-placeholder="team and credibility: no approved team details or research links">
+      <span class="ph__label">Placeholder</span>
+      <span class="ph__text">Team biographies and research links appear here once the company approves what can be shared.</span>
+    </div>
+  </section>
+
+  <section class="invite" id="invitation" aria-labelledby="invite-title">
+    <div class="invite__text">
+      <h2 id="invite-title">Fold Labs is hiring researchers</h2>
+      <p class="body-l">The invitation is for researchers and engineers interested in physical intelligence first, and for potential collaborators second.</p>
+      <p class="ph ph--inline" data-placeholder="audience order: the company has yet to confirm the order"><span class="ph__label">Placeholder</span> <span class="ph__text">Audience order to be confirmed by the company.</span></p>
+
+      <dl class="fields">
+        <div class="field">
+          <dt>Disciplines of interest</dt>
+          <dd class="ph" data-placeholder="disciplines: the list of disciplines of interest is not supplied"><span class="ph__label">Placeholder</span> <span class="ph__text">The disciplines Fold Labs is hiring for.</span></dd>
+        </div>
+        <div class="field">
+          <dt>Working arrangement</dt>
+          <dd class="ph" data-placeholder="working arrangement: location and arrangement not confirmed"><span class="ph__label">Placeholder</span> <span class="ph__text">Location and working arrangement.</span></dd>
+        </div>
+        <div class="field">
+          <dt>Where your note goes</dt>
+          <dd class="ph" data-placeholder="contact destination: not confirmed (form, recruiting page or e-mail)"><span class="ph__label">Placeholder</span> <span class="ph__text">Contact destination not confirmed. It may stay this form, or become a recruiting page or an e-mail route.</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="finder" id="start" tabindex="-1" role="region" aria-labelledby="finder-title">
+      <div class="finder__head">
+        <h3 id="finder-title">Start a conversation</h3>
+        <ol class="progress" aria-label="Progress">
+          <li class="progress__step" data-step="1"><span class="progress__mark" aria-hidden="true"></span><span>About you</span></li>
+          <li class="progress__step" data-step="2"><span class="progress__mark" aria-hidden="true"></span><span>Your note</span></li>
+          <li class="progress__step" data-step="3"><span class="progress__mark" aria-hidden="true"></span><span>Sent</span></li>
+        </ol>
+      </div>
+
+      <form class="finder__form" id="finder" novalidate>
+        <fieldset class="pane" data-pane="1">
+          <legend class="pane__q">Which describes you best?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="role" value="Researcher"><span class="choice__box"><span class="choice__t">Researcher</span><span class="choice__d">You study physical intelligence or a field close to it.</span></span></label>
+            <label class="choice"><input type="radio" name="role" value="Engineer"><span class="choice__box"><span class="choice__t">Engineer</span><span class="choice__d">You build systems that have to work in the physical world.</span></span></label>
+            <label class="choice"><input type="radio" name="role" value="Potential collaborator"><span class="choice__box"><span class="choice__t">Potential collaborator</span><span class="choice__d">You want to explore working with Fold Labs.</span></span></label>
+          </div>
+          <p class="err" id="err-role" role="alert" hidden>Choose the line that fits you best</p>
+          <div class="pane__actions">
+            <button class="btn btn--ink" type="button" data-go="2">Continue</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="pane" data-pane="2" hidden>
+          <legend class="pane__q">Tell us who you are and what you work on</legend>
+          <p class="pane__as">Writing as <strong id="as-role">Researcher</strong> <button class="link-btn" type="button" data-go="1">Change</button></p>
+          <div class="inp">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+            <p class="err" id="err-name" hidden>Enter your name</p>
+          </div>
+          <div class="inp">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+            <p class="err" id="err-email" hidden>Enter an email address we can reply to</p>
+          </div>
+          <div class="inp">
+            <label for="f-link">A link to your work <span class="opt">optional</span></label>
+            <input id="f-link" name="link" type="url" inputmode="url" aria-describedby="err-link">
+            <p class="err" id="err-link" hidden>Check the link: it should start with http</p>
+          </div>
+          <div class="inp">
+            <label for="f-note">Your note</label>
+            <textarea id="f-note" name="note" rows="4" required aria-describedby="hint-note err-note"></textarea>
+            <p class="hint" id="hint-note">A few sentences on what you work on and why this problem interests you.</p>
+            <p class="err" id="err-note" hidden>Write a few sentences, at least 30 characters</p>
+          </div>
+          <p class="err err--sum" id="err-sum" role="alert" hidden>Two things need attention before this can send.</p>
+          <div class="pane__actions">
+            <button class="btn btn--quiet" type="button" data-go="1">Back</button>
+            <button class="btn btn--ink" type="submit" id="send"><span class="send__t">Send note</span></button>
+          </div>
+          <div class="sending" aria-hidden="true"><span></span></div>
+        </fieldset>
+
+        <div class="pane pane--done" data-pane="3" hidden tabindex="-1">
+          <svg class="done__mark" viewBox="0 0 48 48" aria-hidden="true"><path class="d-ghost" d="M6 6 H42 V42" /><polygon class="d-flap" points="6,6 42,42 6,42" /></svg>
+          <p class="pane__q" id="done-title">Thank you. Your note is on its way to Fold Labs.</p>
+          <dl class="summary">
+            <div><dt>Writing as</dt><dd id="sum-role">Researcher</dd></div>
+            <div><dt>Name</dt><dd id="sum-name">Your name</dd></div>
+          </dl>
+          <button class="link-btn" type="button" id="again">Write another note</button>
+        </div>
+
+        <div class="pane pane--fail" data-pane="fail" hidden tabindex="-1" role="alert">
+          <svg class="done__mark fail__mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" /></svg>
+          <p class="pane__q">Your note did not send.</p>
+          <p>Your words are still here. Check your connection and try again in a moment.</p>
+          <div class="pane__actions">
+            <button class="btn btn--quiet" type="button" data-go="2">Back to edit</button>
+            <button class="btn btn--ink" type="button" id="retry">Try again</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__id">
+      <p class="foot__name">Fold Labs</p>
+      <p class="foot__line">Building interactional physical intelligence.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="#problem">Problem</a>
+      <a href="#approach">Approach</a>
+      <a href="#invitation">Invitation</a>
+      <a href="#start">Start a conversation</a>
+    </nav>
+    <div class="foot__ph">
+      <p class="ph ph--night" data-placeholder="logo and brand files not supplied"><span class="ph__label">Placeholder</span> <span class="ph__text">Logo and brand files.</span></p>
+      <p class="ph ph--night" data-placeholder="legal links not supplied"><span class="ph__label">Placeholder</span> <span class="ph__text">Privacy notice and legal links.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

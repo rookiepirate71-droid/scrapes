@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/721a99f94946cb2d63a7/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/721a99f94946cb2d63a7/index.html"><script data-fdbh="10">(function(){var ID="721a99f94946cb2d63a7",P="/frontierdesign/o/721a99f94946cb2d63a7/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subliminal: automate repeat work, step by step, set by your team</title>
+<meta name="description" content="Subliminal tests every automated step on your own past cases, and runs it only where your team switches it on.">
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-name">
+    <a class="wordmark" href="#top">Subliminal</a>
+    <span class="ph-tag" data-placeholder="logo">Placeholder: logo</span>
+  </div>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#workflow">Sample workflow</a>
+    <a href="#stages">Stages</a>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#control">Control</a>
+    <a href="#engagement">Engagement</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" href="#assessment" data-route="assessment">Book a free assessment<span class="arrow" aria-hidden="true"></span></a>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Sections on phones">
+    <a href="#workflow">Sample workflow</a>
+    <a href="#stages">Stages</a>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#proof">Customer results</a>
+    <a href="#control">Control</a>
+    <a href="#engagement">Engagement</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="sheet-routes">
+    <a class="btn btn-hand" href="#assessment" data-route="assessment">Book a free assessment<span class="arrow" aria-hidden="true"></span></a>
+    <a class="btn btn-line" href="#assessment" data-route="talk">Talk to the team</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- First screen -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-guides" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="hero-copy">
+    <h1 id="hero-title">Agents take the repeat work. Your team sets where they stop.</h1>
+    <div class="hero-side">
+      <p class="lead">Subliminal tests every automated step on your own past cases. It runs only where you switch it on.</p>
+      <div class="routes">
+        <a class="btn btn-hand" href="#assessment" data-route="assessment">Book a free assessment<span class="arrow" aria-hidden="true"></span></a>
+        <a class="btn-text" href="#assessment" data-route="talk">Talk to the team</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hp" data-demo aria-label="Illustrative workflow, sample data: the selector panel for one order change request">
+    <div class="hp-head">
+      <span class="hp-title">Order change request</span>
+      <span class="demo-label">Illustrative workflow, sample data</span>
+      <span class="hp-readout mono" id="hp-readout" aria-live="polite">OC-2207</span>
+    </div>
+    <div class="hp-body">
+      <div class="hp-scale" aria-hidden="true">
+        <span class="hp-scale-top">Status</span>
+        <span>Agent</span>
+        <span>Sign-off</span>
+        <span>Your team</span>
+        <span class="hp-scale-bottom"></span>
+      </div>
+      <ol class="hp-steps">
+        <li class="hp-col" data-pos="2" data-status="4"><span class="meter" data-level="4"><i></i><i></i><i></i><i></i></span><span class="hp-st">live</span><span class="hp-slots"><b class="knob"></b></span><span class="hp-seg" aria-hidden="true"><span>Your team</span><span>Sign-off</span><span>Agent</span></span><span class="hp-name"><span class="num">1</span>Read request</span></li>
+        <li class="hp-col" data-pos="2" data-status="4"><span class="meter" data-level="4"><i></i><i></i><i></i><i></i></span><span class="hp-st">live</span><span class="hp-slots"><b class="knob"></b></span><span class="hp-seg" aria-hidden="true"><span>Your team</span><span>Sign-off</span><span>Agent</span></span><span class="hp-name"><span class="num">2</span>Find order</span></li>
+        <li class="hp-col" data-pos="2" data-status="3"><span class="meter" data-level="3"><i></i><i></i><i></i><i></i></span><span class="hp-st">tested</span><span class="hp-slots"><b class="knob"></b></span><span class="hp-seg" aria-hidden="true"><span>Your team</span><span>Sign-off</span><span>Agent</span></span><span class="hp-name"><span class="num">3</span>Check stock</span></li>
+        <li class="hp-col" data-pos="1" data-status="3"><span class="meter" data-level="3"><i></i><i></i><i></i><i></i></span><span class="hp-st">tested</span><span class="hp-slots"><b class="knob"></b></span><span class="hp-seg" aria-hidden="true"><span>Your team</span><span>Sign-off</span><span>Agent</span></span><span class="hp-name"><span class="num">4</span>Approve price</span></li>
+        <li class="hp-col" data-pos="0" data-status="2"><span class="meter" data-level="2"><i></i><i></i><i></i><i></i></span><span class="hp-st">proposed</span><span class="hp-slots"><b class="knob"></b></span><span class="hp-seg" aria-hidden="true"><span>Your team</span><span>Sign-off</span><span>Agent</span></span><span class="hp-name"><span class="num">5</span>Update, reply</span></li>
+      </ol>
+      <svg class="hp-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="10,16.7 30,16.7 50,16.7 70,50 90,83.3" /></svg>
+    </div>
+  </div>
+</section>
+
+<!-- Sample workflow -->
+<section class="sec workflow" id="workflow" aria-labelledby="wf-title">
+  <div class="sec-head">
+    <div class="sec-title">
+      <h2 id="wf-title">Follow one case through the panel</h2>
+      <p>A sample order change: how a coordinator handles it today, and how Subliminal would propose to run it. Each step has a selector. A position opens only after the step is tested.</p>
+    </div>
+    <div class="sec-aside">
+      <p class="ph-line" data-placeholder="example workflow">Placeholder: approved target industry and example workflow</p>
+      <p class="ph-line" data-placeholder="product screenshots">Placeholder: actual product screenshots to replace the sample interface</p>
+    </div>
+  </div>
+
+  <div class="wf" data-demo>
+    <div class="wf-bar">
+      <span class="demo-label">Illustrative workflow, sample data</span>
+      <div class="seg seg-case" role="radiogroup" aria-label="Sample case">
+        <button type="button" role="radio" aria-checked="true" data-case="a"><span class="mono">OC-2207</span> Quantity change</button>
+        <button type="button" role="radio" aria-checked="false" data-case="b"><span class="mono">OC-2214</span> Address change after dispatch</button>
+      </div>
+      <div class="wf-run">
+        <button type="button" class="btn btn-ink" id="run">Run the case</button>
+        <button type="button" class="btn-text" id="reset">Reset</button>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li class="step" data-step="1" data-status="4">
+        <div class="step-top"><span class="num">1</span><h3>Read the request</h3></div>
+        <dl class="step-ways">
+          <dt>Today</dt><dd>A coordinator opens each email and finds the order number and the change.</dd>
+          <dt>Proposed</dt><dd>The agent reads the email and pulls out the order number and the change asked for.</dd>
+        </dl>
+        <div class="selector" role="radiogroup" aria-label="Who does step 1"></div>
+        <p class="lock-note"></p>
+        <div class="step-status"><span class="meter" data-level="4"><i></i><i></i><i></i><i></i></span><span class="st-word">live</span><span class="lamp" aria-hidden="true"></span></div>
+      </li>
+      <li class="step" data-step="2" data-status="4">
+        <div class="step-top"><span class="num">2</span><h3>Find the order</h3></div>
+        <dl class="step-ways">
+          <dt>Today</dt><dd>Looks the order up in the order system and checks it has not shipped.</dd>
+          <dt>Proposed</dt><dd>The agent opens the order and checks whether it can still change.</dd>
+        </dl>
+        <div class="selector" role="radiogroup" aria-label="Who does step 2"></div>
+        <p class="lock-note"></p>
+        <div class="step-status"><span class="meter" data-level="4"><i></i><i></i><i></i><i></i></span><span class="st-word">live</span><span class="lamp" aria-hidden="true"></span></div>
+      </li>
+      <li class="step" data-step="3" data-status="3">
+        <div class="step-top"><span class="num">3</span><h3>Check stock and slot</h3></div>
+        <dl class="step-ways">
+          <dt>Today</dt><dd>Checks stock and the next delivery slot in two other tools.</dd>
+          <dt>Proposed</dt><dd>The agent checks stock and holds the next free delivery slot.</dd>
+        </dl>
+        <div class="selector" role="radiogroup" aria-label="Who does step 3"></div>
+        <p class="lock-note"></p>
+        <div class="step-status"><span class="meter" data-level="3"><i></i><i></i><i></i><i></i></span><span class="st-word">tested</span><span class="lamp" aria-hidden="true"></span></div>
+      </li>
+      <li class="step" data-step="4" data-status="3">
+        <div class="step-top"><span class="num">4</span><h3>Approve the new price</h3></div>
+        <dl class="step-ways">
+          <dt>Today</dt><dd>The team lead approves any change that moves the price.</dd>
+          <dt>Proposed</dt><dd>The agent prepares the change and the team lead signs it off.</dd>
+        </dl>
+        <div class="selector" role="radiogroup" aria-label="Who does step 4"></div>
+        <p class="lock-note"></p>
+        <div class="step-status"><span class="meter" data-level="3"><i></i><i></i><i></i><i></i></span><span class="st-word">tested</span><span class="lamp" aria-hidden="true"></span></div>
+      </li>
+      <li class="step" data-step="5" data-status="2">
+        <div class="step-top"><span class="num">5</span><h3>Update and reply</h3></div>
+        <dl class="step-ways">
+          <dt>Today</dt><dd>The coordinator edits the order and writes back to the customer.</dd>
+          <dt>Proposed</dt><dd>The agent updates the order and drafts the reply.</dd>
+        </dl>
+        <div class="selector" role="radiogroup" aria-label="Who does step 5"></div>
+        <p class="lock-note"></p>
+        <div class="step-status"><span class="meter" data-level="2"><i></i><i></i><i></i><i></i></span><span class="st-word">proposed</span><span class="lamp" aria-hidden="true"></span></div>
+      </li>
+    </ol>
+
+    <div class="wf-out">
+      <div class="readout">
+        <p class="readout-head"><span>Readout</span><span class="mono" id="readout-case">OC-2207</span></p>
+        <ol class="mono" id="log" aria-live="polite"><li class="log-idle">Run the case to print each step as it happens.</li></ol>
+      </div>
+      <div class="desk" id="desk" aria-live="polite">
+        <div class="desk-idle" id="desk-idle">
+          <p class="desk-k">Your team's desk</p>
+          <p>A case comes to your team when the team kept a sign-off on that step, or when the tested steps do not cover it.</p>
+        </div>
+        <div class="desk-card" id="signoff" hidden>
+          <p class="desk-k">Waiting for the team lead</p>
+          <h3>Price change prepared for <span class="mono">OC-2207</span></h3>
+          <p>Quantity from 40 to 60 units. Stock checked and the next slot held.</p>
+          <div class="desk-actions">
+            <button type="button" class="btn btn-hand" id="approve">Approve change</button>
+            <button type="button" class="btn btn-line" id="sendback">Send back</button>
+          </div>
+        </div>
+        <div class="desk-card desk-held" id="held" hidden>
+          <p class="desk-k">Held at step 2</p>
+          <h3>Address change for <span class="mono">OC-2214</span></h3>
+          <p>The order has already left the warehouse. No past case covers a change after dispatch, so the case stops with a person.</p>
+          <div class="desk-actions">
+            <button type="button" class="btn btn-hand" id="take">Take the case</button>
+          </div>
+        </div>
+        <div class="desk-card" id="outcome" hidden>
+          <p class="desk-k">Outcome</p>
+          <h3 id="outcome-title">Order updated and reply sent</h3>
+          <p id="outcome-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stages -->
+<section class="sec stages" id="stages" aria-labelledby="st-title">
+  <div class="sec-head">
+    <div class="sec-title">
+      <h2 id="st-title">Positions open in three stages</h2>
+      <p>Nothing runs on its own until it has been observed, rebuilt and tested on your own past cases.</p>
+    </div>
+  </div>
+  <div class="mode">
+    <div class="mode-sel" role="tablist" aria-label="Stages">
+      <button type="button" role="tab" id="tab-discovery" aria-controls="panel-discovery" aria-selected="true" data-stage="0"><span class="bracket">observed</span><span class="mode-name">Discovery</span></button>
+      <button type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="false" tabindex="-1" data-stage="1"><span class="bracket">proposed, tested</span><span class="mode-name">Build &amp; test</span></button>
+      <button type="button" role="tab" id="tab-deploy" aria-controls="panel-deploy" aria-selected="false" tabindex="-1" data-stage="2"><span class="bracket">live</span><span class="mode-name">Deploy</span></button>
+    </div>
+
+    <div class="mode-panel" role="tabpanel" id="panel-discovery" aria-labelledby="tab-discovery">
+      <p class="mode-quote">A lightweight desktop app learns how the company runs, to map what to automate.</p>
+      <div class="zone"><p class="zone-k">Subliminal does</p><p>Watches how the work really moves and maps the steps your team repeats. Each mapped step is <strong>observed</strong>.</p></div>
+      <div class="zone"><p class="zone-k">Your team does</p><p>Works as usual. Personal tabs, messages and idle time are filtered out before anything is stored.</p></div>
+      <div class="zone zone-pos"><p class="zone-k">Positions open</p>
+        <div class="mini" aria-label="Open positions: Your team"><span class="on">Your team</span><span class="off">Sign-off</span><span class="off">Agent</span></div>
+        <div class="step-status"><span class="meter" data-level="1"><i></i><i></i><i></i><i></i></span><span class="st-word">observed</span></div>
+      </div>
+    </div>
+    <div class="mode-panel" role="tabpanel" id="panel-build" aria-labelledby="tab-build" hidden>
+      <p class="mode-quote">Each workflow is rebuilt for agents, run on past cases it has never seen and checked against your team's own results, until every case matches.</p>
+      <div class="zone"><p class="zone-k">Subliminal does</p><p>Rebuilds each step for agents, which makes it <strong>proposed</strong>. Runs it on your past cases and compares every result with yours. When every case matches, the step is <strong>tested</strong>.</p></div>
+      <div class="zone"><p class="zone-k">Your team does</p><p>Looks at any case that differs. A step with a difference stays proposed.</p></div>
+      <div class="zone zone-pos"><p class="zone-k">Positions open</p>
+        <div class="mini" aria-label="Open positions once tested: Your team, Sign-off, Agent"><span class="on">Your team</span><span class="on">Sign-off</span><span class="on">Agent</span></div>
+        <p class="zone-note">Sign-off and Agent open on a step once it is tested.</p>
+        <div class="step-status"><span class="meter" data-level="3"><i></i><i></i><i></i><i></i></span><span class="st-word">proposed, then tested</span></div>
+      </div>
+    </div>
+    <div class="mode-panel" role="tabpanel" id="panel-deploy" aria-labelledby="tab-deploy" hidden>
+      <p class="mode-quote">It runs the work in the tools your team already uses. Your team decides where it stops and sees everything it does.</p>
+      <div class="zone"><p class="zone-k">Subliminal does</p><p>Runs the tested steps <strong>live</strong> in your existing tools, at the positions your team set.</p></div>
+      <div class="zone"><p class="zone-k">Your team does</p><p>Sets every selector, signs off where it chose to, takes every held case, and can turn any step back to the team.</p></div>
+      <div class="zone zone-pos"><p class="zone-k">Positions open</p>
+        <div class="mini mini-set" aria-label="Positions set by your team"><span class="on">Your team</span><span class="on">Sign-off</span><span class="on">Agent</span></div>
+        <p class="zone-note">Your team chooses one per step, and can change it back.</p>
+        <div class="step-status"><span class="meter" data-level="4"><i></i><i></i><i></i><i></i></span><span class="st-word">live</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Evaluation -->
+<section class="sec evaluation" id="evaluation" aria-labelledby="ev-title">
+  <div class="ev">
+    <div class="ev-title">
+      <h2 id="ev-title">What has to match before a position opens</h2>
+      <p>Before: what your team recorded on a past case. After: what the agent produced on the same case, without having seen it. A step is tested only when every case matches.</p>
+      <p class="demo-label">Illustrative workflow, sample data</p>
+    </div>
+    <div class="ev-table" data-demo>
+      <div class="ev-bar">
+        <p class="ev-cap">Past order changes run again through steps 1 to 5</p>
+        <div class="seg seg-filter" role="radiogroup" aria-label="Rows">
+          <button type="button" role="radio" aria-checked="true" data-filter="all">All cases</button>
+          <button type="button" role="radio" aria-checked="false" data-filter="diff">Differences only</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Case</th><th scope="col">Step and field</th><th scope="col">Before: your team recorded</th><th scope="col">After: the agent produced</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">OC-1841</td><td><span class="num">1</span>Change asked for</td><td>Quantity <span class="mono">120</span></td><td>Quantity <span class="mono">120</span></td><td>match</td></tr>
+          <tr><td class="mono">OC-1852</td><td><span class="num">4</span>Price change</td><td>Approved by team lead</td><td>Prepared for sign-off</td><td>match</td></tr>
+          <tr><td class="mono">OC-1866</td><td><span class="num">3</span>Delivery slot</td><td>Next free slot</td><td>Next free slot</td><td>match</td></tr>
+          <tr class="is-held"><td class="mono">OC-1880</td><td><span class="num">2</span>Order status</td><td>Already dispatched, passed to dispatch</td><td>Held for a person</td><td><span class="mark mark-held" aria-hidden="true"></span>held, as your team did</td></tr>
+          <tr class="is-diff"><td class="mono">OC-1873</td><td><span class="num">5</span>Reply to customer</td><td>Offered a split delivery</td><td>Offered the whole order later</td><td><span class="mark mark-diff" aria-hidden="true"></span>differs</td></tr>
+          <tr><td class="mono">OC-1894</td><td><span class="num">1</span>Change asked for</td><td>Quantity <span class="mono">30</span></td><td>Quantity <span class="mono">30</span></td><td>match</td></tr>
+          <tr><td class="mono">OC-1902</td><td><span class="num">5</span>Reply to customer</td><td>Confirmed the new date</td><td>Confirmed the new date</td><td>match</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="ev-key"><span><span class="mark mark-diff" aria-hidden="true"></span>differs: the case goes to your team and the step stays proposed</span><span><span class="mark mark-held" aria-hidden="true"></span>held: the agent stopped and passed the case to a person, matching what your team did</span></p>
+      <p class="ev-verdict"><span class="mono">Step 5</span> Update and reply stays <strong>proposed</strong>: one past case differs, so its Sign-off and Agent positions stay locked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Proof -->
+<section class="sec proof" id="proof" aria-labelledby="pr-title">
+  <div class="pr">
+    <div class="pr-cell">
+      <h2 id="pr-title">Customer results and the context they need</h2>
+      <p>A result only means something next to its context: which workflow, which team, what it was measured against, over what period, and who approved it for publication.</p>
+    </div>
+    <div class="pr-plate" data-placeholder="customer evidence">
+      <p class="ph-k">Placeholder: approved customer evidence</p>
+      <dl class="pr-fields">
+        <div><dt>Workflow</dt><dd></dd></div>
+        <div><dt>Team and volume</dt><dd></dd></div>
+        <div><dt>Measured against</dt><dd></dd></div>
+        <div><dt>Period</dt><dd></dd></div>
+        <div><dt>Result</dt><dd></dd></div>
+        <div><dt>Approved by</dt><dd></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Control -->
+<section class="sec control" id="control" aria-labelledby="ct-title">
+  <div class="ct-head">
+    <h2 id="ct-title">&ldquo;We learn the work, never the person.&rdquo;</h2>
+    <p>Subliminal's own policy for what its discovery app may see. Some things have a switch your team controls. Some have no switch at all.</p>
+  </div>
+  <div class="cap">
+    <div class="cap-cell cap-obs">
+      <p class="cap-k">Observed</p>
+      <p class="cap-chan"><span class="lit" aria-hidden="true"></span>How the work gets done</p>
+      <p>The steps your team repeats, to map what to automate.</p>
+    </div>
+    <div class="cap-cell cap-excl">
+      <p class="cap-k">Filtered out before anything is stored</p>
+      <ul class="chans">
+        <li><span class="noswitch" aria-hidden="true"></span><span>Personal tabs</span><span class="chan-note">no switch</span></li>
+        <li><span class="noswitch" aria-hidden="true"></span><span>Messages</span><span class="chan-note">no switch</span></li>
+        <li><span class="noswitch" aria-hidden="true"></span><span>Idle time</span><span class="chan-note">no switch</span></li>
+      </ul>
+    </div>
+    <div class="cap-cell cap-keys">
+      <p class="cap-k">Who can open a recording</p>
+      <ol class="keys">
+        <li><span class="num">1</span>Ask to open</li>
+        <li><span class="num">2</span>Confirm</li>
+        <li><span class="num">3</span>Written to the audit log</li>
+      </ol>
+      <p>Opening a recording needs a confirmation and goes into an audit log.</p>
+    </div>
+    <div class="cap-cell cap-region">
+      <p class="cap-k">Where the data is held</p>
+      <p class="cap-read">In a data region chosen for you</p>
+    </div>
+    <div class="cap-cell cap-stop">
+      <p class="cap-k">Where people step in</p>
+      <p>Your team decides where each workflow stops, signs off where it chose to, and sees everything the agents do.</p>
+    </div>
+  </div>
+  <p class="ph-line ph-wide" data-placeholder="security language">Placeholder: exact privacy and security language, including any compliance wording</p>
+</section>
+
+<!-- Engagement -->
+<section class="sec engagement" id="engagement" aria-labelledby="en-title">
+  <div class="en">
+    <div class="en-state">
+      <h2 id="en-title">Start with a free assessment</h2>
+      <p>The first step costs nothing. Work after it is paid on an outcomes-based approach.</p>
+    </div>
+    <div class="en-block en-first">
+      <p class="en-k">First</p>
+      <h3>A free assessment</h3>
+      <p class="ph-line ph-on-hand" data-placeholder="assessment agenda">Placeholder: assessment agenda and where the request goes</p>
+      <a class="btn btn-paper" href="#assessment" data-route="assessment">Book a free assessment<span class="arrow" aria-hidden="true"></span></a>
+    </div>
+    <div class="en-block en-then">
+      <p class="en-k">Then</p>
+      <h3>Outcomes-based work</h3>
+      <p>Subliminal describes its commercial approach as outcomes-based.</p>
+      <p class="ph-line ph-on-ink" data-placeholder="commercial model">Placeholder: commercial model, pricing and terms</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq" aria-labelledby="fq-title">
+  <div class="sec-head">
+    <div class="sec-title"><h2 id="fq-title">Questions before you book</h2></div>
+  </div>
+  <div class="fq">
+    <div class="fq-col">
+      <h3>From operations</h3>
+      <details><summary>What happens during discovery?</summary><p>A lightweight desktop app learns how your company runs, to map what to automate. Personal tabs, messages and idle time are filtered out before anything is stored.</p></details>
+      <details><summary>How do we know an automation works before it goes live?</summary><p>Each workflow is rebuilt for agents, run on past cases it has never seen and checked against your team's own results, until every case matches.</p></details>
+      <details><summary>Can we keep a person on some steps?</summary><p>Yes. Your team decides where each workflow stops and sees everything it does.</p></details>
+      <details><summary>Which tools does it work in?</summary><p>It runs the work in the tools your team already uses.</p></details>
+      <details><summary>What does it cost?</summary><p>The assessment is free. Work after it is outcomes-based.</p><p class="ph-line" data-placeholder="commercial model">Placeholder: commercial model details</p></details>
+    </div>
+    <div class="fq-col">
+      <h3>From security review</h3>
+      <details><summary>What is kept out of what the app sees?</summary><p>Personal tabs, messages and idle time are filtered out before anything is stored.</p></details>
+      <details><summary>Who can open a recording?</summary><p>Opening a recording needs a confirmation and goes into an audit log.</p></details>
+      <details><summary>Where is our data held?</summary><p>In a data region chosen for you.</p></details>
+      <details><summary>Is this employee monitoring?</summary><p>Subliminal's stated policy is that it learns the work, never the person.</p></details>
+      <details><summary>Which security terms and compliance wording apply?</summary><p class="ph-line" data-placeholder="security language">Placeholder: exact privacy and security language, including any compliance wording</p></details>
+      <details><summary>What does the assessment cover?</summary><p class="ph-line" data-placeholder="assessment agenda">Placeholder: assessment agenda</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Assessment handoff -->
+<section class="close" id="assessment" aria-labelledby="as-title">
+  <div class="close-copy">
+    <h2 id="as-title">Book a free assessment</h2>
+    <p>Tell us which work your team repeats. Subliminal starts from how that work really runs.</p>
+    <p class="ph-line ph-on-ink" data-placeholder="assessment agenda">Placeholder: assessment agenda and CTA destination</p>
+  </div>
+  <form class="form" id="form" novalidate>
+    <fieldset class="form-type">
+      <legend>What would you like?</legend>
+      <label><input type="radio" name="type" value="A free assessment" checked> A free assessment</label>
+      <label><input type="radio" name="type" value="A conversation with the team"> Talk to the team</label>
+    </fieldset>
+    <div class="field">
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+      <p class="err" id="e-name" hidden>Enter your name.</p>
+    </div>
+    <div class="field">
+      <label for="f-email">Work email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+      <p class="err" id="e-email" hidden>Enter a work email we can reply to.</p>
+    </div>
+    <div class="field field-wide">
+      <label for="f-company">Company</label>
+      <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company">
+      <p class="err" id="e-company" hidden>Enter your company.</p>
+    </div>
+    <div class="field field-wide">
+      <label for="f-work">Which work repeats most?</label>
+      <textarea id="f-work" name="work" rows="3" required aria-describedby="e-work h-work"></textarea>
+      <p class="hint" id="h-work">A sentence is enough, for example how order changes or claims reach your team.</p>
+      <p class="err" id="e-work" hidden>Describe the work in a few words.</p>
+    </div>
+    <div class="form-foot">
+      <button type="submit" class="btn btn-hand" id="send">Send request</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="form-error" id="form-error" hidden>
+      <p><strong>The request did not go through.</strong> Your answers are kept.</p>
+      <button type="button" class="btn btn-paper" id="again">Send again</button>
+    </div>
+  </form>
+  <div class="form-done" id="form-done" hidden tabindex="-1">
+    <p class="done-k">Request received</p>
+    <h3>Thank you. Here is what you sent.</h3>
+    <dl id="readback"></dl>
+    <p class="ph-line ph-on-ink" data-placeholder="assessment agenda">Placeholder: what happens next, from the assessment agenda</p>
+    <button type="button" class="btn-text btn-text-ink" id="another">Send another request</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-name">Subliminal <span class="ph-tag ph-tag-ink" data-placeholder="logo">Placeholder: logo</span></p>
+  <p class="foot-legal">Subliminal Labs Inc.</p>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="#workflow">Sample workflow</a>
+    <a href="#control">Control</a>
+    <a href="#faq">FAQ</a>
+    <a href="#top">Back to top</a>
+  </nav>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

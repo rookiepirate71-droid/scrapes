@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/a680b42d8d506c1f5224/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/a680b42d8d506c1f5224/index.html"><script data-fdbh="10">(function(){var ID="a680b42d8d506c1f5224",P="/frontierdesign/o/a680b42d8d506c1f5224/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autology: continuous biologic telemetry and control</title>
+<meta name="description" content="Autology works on continuous biologic telemetry and control. Read its graph from the whole view down to one node.">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="name" href="index.html">Autology</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#mission">Mission</a>
+      <a href="#reading">How to read it</a>
+      <a href="#approach">Approach</a>
+      <a href="science.html">Science</a>
+      <a href="about.html">Team</a>
+      <a href="explore.html">Graph explorer</a>
+      <a class="btn btn-ink" href="about.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="sheet with-rail">
+  <aside class="rail" aria-label="Reading distance">
+    <div class="rail-in">
+      <p class="rail-title mono">Reading distance</p>
+      <ol>
+        <li><a href="#mission" data-rail="mission" aria-current="true">The mission <span class="fov-mark" aria-hidden="true"><i style="width:100%"></i></span></a></li>
+        <li><a href="#reading" data-rail="reading">How to read a mark <span class="fov-mark" aria-hidden="true"><i style="width:42%"></i></span></a></li>
+        <li><a href="#explorer" data-rail="explorer">One node <span class="fov-mark" aria-hidden="true"><i style="width:14%"></i></span></a></li>
+        <li><a href="#approach" data-rail="approach">Approach <span class="fov-mark" aria-hidden="true"><i style="width:56%"></i></span></a></li>
+        <li><a href="#without" data-rail="without">Without the canvas <span class="fov-mark" aria-hidden="true"><i style="width:0%"></i></span></a></li>
+        <li><a href="#contact" data-rail="contact">Contact <span class="fov-mark" aria-hidden="true"><i style="width:0%"></i></span></a></li>
+      </ol>
+      <p class="rail-note small">A bar's fill is the share of the graph in frame in that part.</p>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="hero" id="mission" aria-labelledby="h-mission" data-section="mission">
+      <h1 id="h-mission">Continuous biologic telemetry and control</h1>
+      <p class="lead">Autology brings cells together into a living cluster, measures its biologic signal continually, and ends with a biochemical interrogation that codifies what was learned. Start with the whole graph, then move closer.</p>
+      <div class="hero-actions">
+        <a class="btn btn-act" href="explore.html">Open the graph explorer</a>
+        <a class="link" href="#reading">How to read a mark</a>
+      </div>
+      <figure class="hero-figure" data-demo>
+        <div class="stage" id="hero-stage">
+          <p class="corner tl mono">Whole view</p>
+          <p class="corner tr mono demo-tag">Illustrative data</p>
+          <img crossorigin="anonymous" src="img/whole.svg" width="1040" height="470" alt="The illustrative graph at the whole view: four groups of nodes in four colours, with a frame drawn around one group, the next view.">
+          <p class="corner bl mono">Field of view: the whole graph. The frame marks the next view.</p>
+        </div>
+        <figcaption class="figcap small">
+          <span>A synthetic graph with four groups stands in for the real one.</span>
+          <span class="ph inline" data-placeholder="dataset schema"><b>Placeholder:</b> the dataset, its schema and definitions</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" aria-labelledby="h-works" data-section="mission">
+      <div class="sec-head">
+        <h2 id="h-works">What Autology works on</h2>
+        <p class="meta mono">Distance: the whole view</p>
+      </div>
+      <p class="statement">Autology works on continuous biologic telemetry and control. <span class="quiet">Its public site names three steps, in its own words.</span></p>
+      <div class="two-col">
+        <ol class="steps-said">
+          <li><span class="k">Initiate</span><span>Cells are brought together into a living cluster.</span></li>
+          <li><span class="k">Observe</span><span>We continually measure biologic signal.</span></li>
+          <li><span class="k">Understand</span><span>Final biochemical interrogation to codify insights.</span></li>
+        </ol>
+        <div class="ph" data-placeholder="scientific narrative">
+          <b>Placeholder: the approved scientific narrative.</b> What is measured, what is controlled and why it matters will be written here in Autology's approved words. Until then the site keeps to the public line and the three steps.
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="reading" aria-labelledby="h-reading" data-section="reading">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-reading">How to read a mark</h2>
+          <p class="lead">Each mark in the graph stands for something in the dataset. Choose a label to light the marks it describes.</p>
+        </div>
+        <p class="meta mono">Distance: one neighbourhood</p>
+      </div>
+      <div class="specimen" data-demo>
+        <div class="pins-l">
+          <button class="pin" type="button" data-pin="node" aria-pressed="false"><span class="mono">Node</span><span class="d">One entity in the dataset. What an entity is waits on the schema.</span></button>
+          <button class="pin" type="button" data-pin="link" aria-pressed="false"><span class="mono">Link</span><span class="d">A relation between two entities.</span></button>
+          <button class="pin" type="button" data-pin="colour" aria-pressed="false"><span class="mono">Colour</span><span class="d">The group a node belongs to. This sample has four groups.</span></button>
+        </div>
+        <div class="fig">
+          <div class="stage" id="spec-stage">
+            <p class="corner tl mono">One neighbourhood: Group B</p>
+            <p class="corner tr mono demo-tag">Illustrative data</p>
+            <div id="spec-svg"><img crossorigin="anonymous" src="img/neighbourhood.svg" width="760" height="520" alt="One neighbourhood of the illustrative graph: the nodes of Group B and their links, with one large node at its centre."></div>
+          </div>
+        </div>
+        <div class="pins-r">
+          <button class="pin" type="button" data-pin="size" aria-pressed="false"><span class="mono">Size</span><span class="d">How many links a node has. The largest node here is the best connected.</span></button>
+          <button class="pin" type="button" data-pin="position" aria-pressed="false"><span class="mono">Position</span><span class="d">Nodes that share many links sit close. The axes carry no meaning.</span></button>
+          <button class="pin" type="button" data-pin="fov" aria-pressed="false"><span class="mono">Field of view</span><span class="d">How much of the graph is in frame. This frame is the one marked on the whole view.</span></button>
+        </div>
+      </div>
+      <div class="spec-foot">
+        <p class="body"><strong>Is the data real?</strong> No. Every view here uses illustrative data: a synthetic graph with the same kind of structure as a real one. When the dataset arrives, each view will say whether it is recorded, simulated or live.</p>
+        <div class="ph" data-placeholder="dataset schema"><b>Placeholder: the dataset, its schema and definitions.</b> Once supplied, the six labels above will name what a node, a link, a colour and a size stand for.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="explorer" aria-labelledby="h-explorer" data-section="explorer">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-explorer">Follow one node</h2>
+          <p class="lead">The explorer lets you search by name, filter by group, zoom and reset, and read any node's links in a side panel. The way back to this page stays in view.</p>
+        </div>
+        <p class="meta mono">Distance: one node</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="What you can do in the explorer">
+        <button class="tab" role="tab" type="button" id="tab-select" aria-controls="panel-snap" aria-selected="true" data-tab="select">Select a node</button>
+        <button class="tab" role="tab" type="button" id="tab-search" aria-controls="panel-snap" aria-selected="false" data-tab="search" tabindex="-1">Search</button>
+        <button class="tab" role="tab" type="button" id="tab-filter" aria-controls="panel-snap" aria-selected="false" data-tab="filter" tabindex="-1">Filter by group</button>
+      </div>
+      <div class="snap" id="panel-snap" role="tabpanel" aria-labelledby="tab-select">
+        <div>
+          <h3 id="snap-title">A node's links, named in a panel</h3>
+          <p class="body" id="snap-body">Select a node and the rest of the graph steps back. Its links stay lit, its neighbours are named, and the panel lists them so you can move along a link to the next node.</p>
+          <div class="actions">
+            <a class="btn btn-act" href="explore.html">Open the graph explorer</a>
+            <a class="link" href="explore.html#list">Read it as a list</a>
+          </div>
+        </div>
+        <figure class="snap-fig" data-demo style="margin:0">
+          <div class="stage">
+            <p class="corner tl mono" id="snap-corner">One node: B-01</p>
+            <p class="corner tr mono demo-tag">Illustrative data</p>
+            <img crossorigin="anonymous" id="snap-img" src="img/select.svg" width="800" height="500" alt="A selected node in the illustrative graph, with its links lit and the rest dimmed.">
+          </div>
+          <div class="detail-peek mono" id="snap-peek">
+            <span>Side panel</span>
+            <dl>
+              <div><dt>Name</dt><dd>B-01</dd></div>
+              <div><dt>Group</dt><dd>Group B</dd></div>
+              <div><dt>Links</dt><dd>21</dd></div>
+            </dl>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="approach" aria-labelledby="h-approach" data-section="approach">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-approach">Initiate, Observe, Understand</h2>
+          <p class="lead">Autology's three public steps, set beside the graph at three distances.</p>
+        </div>
+        <p class="meta mono">Distance: all three</p>
+      </div>
+      <figure class="dist-fig wide-only" data-demo>
+        <img crossorigin="anonymous" src="img/distances.svg" width="1040" height="380" alt="The illustrative graph at three distances, left to right: the whole view, one neighbourhood, one node. Lines join each frame to the view it opens.">
+        <figcaption class="figcap small on-light"><span>Each frame opens the view to its right.</span><span class="mono demo-tag">Illustrative data</span></figcaption>
+      </figure>
+      <div class="dist-text">
+        <div>
+          <img crossorigin="anonymous" class="phone-only" src="img/distance-1.svg" width="720" height="420" alt="Whole view of the illustrative graph." data-demo>
+          <h3>Initiate</h3>
+          <p>Cells are brought together into a living cluster.</p>
+          <p class="graph-line small">In the graph: the whole view, every node and every link at once.</p>
+        </div>
+        <div>
+          <img crossorigin="anonymous" class="phone-only" src="img/distance-2.svg" width="720" height="420" alt="One neighbourhood of the illustrative graph." data-demo>
+          <h3>Observe</h3>
+          <p>We continually measure biologic signal.</p>
+          <p class="graph-line small">In the graph: one neighbourhood, a group and the links around it.</p>
+        </div>
+        <div>
+          <img crossorigin="anonymous" class="phone-only" src="img/distance-3.svg" width="720" height="420" alt="One node of the illustrative graph and its links." data-demo>
+          <h3>Understand</h3>
+          <p>Final biochemical interrogation to codify insights.</p>
+          <p class="graph-line small">In the graph: one node, its links named and listed.</p>
+        </div>
+      </div>
+      <p class="further"><a class="link" href="science.html">Read the platform overview</a> <span class="small">Draft, waiting on the approved narrative.</span></p>
+    </section>
+
+    <section class="sec" id="without" aria-labelledby="h-without" data-section="without">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-without">Without the canvas</h2>
+          <p class="lead">The graph is one way in. When it can't run, or you would rather not use it, each case has its own view.</p>
+        </div>
+        <p class="meta mono">Distance: off the canvas</p>
+      </div>
+      <table class="table">
+        <thead><tr><th scope="col">Case</th><th scope="col">What you see</th><th scope="col">What you can do</th></tr></thead>
+        <tbody>
+          <tr><td>On a phone</td><td>A still picture of the whole graph and a short summary.</td><td>Choose Explore to open the graph full screen. Close brings you back to the same place.</td></tr>
+          <tr><td>Reduced motion</td><td>The graph arrives settled and views change without animation.</td><td>Switch motion on or off in the explorer.</td></tr>
+          <tr><td>Loading</td><td>A progress line while the layout settles.</td><td>Read the list while you wait.</td></tr>
+          <tr><td>No results</td><td>Your search term and a way to clear it.</td><td>Try a group name or a node name.</td></tr>
+          <tr><td>Data unavailable</td><td>A plain message and a static picture.</td><td>Try again, or use the list.</td></tr>
+          <tr><td>No canvas at all</td><td>A static picture with the same legend.</td><td>Use the list of nodes and their links.</td></tr>
+          <tr><td>Keyboard or screen reader</td><td>A table of every node, its group and its links.</td><td>Sort by links, search by name.</td></tr>
+        </tbody>
+      </table>
+      <p class="further"><a class="link" href="explore.html#states">See each state in the explorer</a></p>
+    </section>
+
+    <section class="sec" id="contact" aria-labelledby="h-contact" data-section="contact">
+      <div class="close-up">
+        <div>
+          <p class="meta mono" style="color:var(--ink-3);margin-bottom:var(--s4)">Distance: the people behind the graph</p>
+          <h2 id="h-contact">Talk to the team</h2>
+          <p class="lead" style="margin-top:var(--s4)">The site is written first for two kinds of visitor. Both are still to be confirmed with Autology.</p>
+          <ul class="audiences">
+            <li><span>Scientific collaborators</span><span class="small">To be confirmed</span></li>
+            <li><span>Prospective technical hires</span><span class="small">To be confirmed</span></li>
+          </ul>
+        </div>
+        <div class="cta-col">
+          <a class="btn btn-act" href="about.html#contact">Contact the team</a>
+          <div class="ph" data-placeholder="conversion action"><b>Placeholder: the desired conversion action.</b> Where a message goes, and what happens next, waits on Autology.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div>
+    <h2>Autology</h2>
+    <p>Continuous biologic telemetry and control.</p>
+    <p class="ph" style="margin-top:var(--s4)" data-placeholder="logo"><b>Placeholder: logo and brand assets.</b> The name is set in plain type until they are supplied.</p>
+  </div>
+  <div>
+    <h2>Pages</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Graph explorer</a></li>
+      <li><a href="science.html">Science</a></li>
+      <li><a href="about.html">Team and contact</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>The graph</h2>
+    <p>Every view uses illustrative data. The explorer keeps a list view and a static view for when the canvas is not wanted.</p>
+  </div>
+  <div>
+    <h2>Waiting on Autology</h2>
+    <p>The dataset and its schema, the approved scientific narrative, team biographies and affiliations, contact routes and the desired conversion action.</p>
+  </div>
+  <div class="fine mono"><span>Autology</span><span>Graph views: illustrative data</span></div>
+</footer>
+<script src="js/graph.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

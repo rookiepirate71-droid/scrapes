@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/07ff29aa2f3c96d8ba21/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/07ff29aa2f3c96d8ba21/index.html"><script data-fdbh="10">(function(){var ID="07ff29aa2f3c96d8ba21",P="/frontierdesign/o/07ff29aa2f3c96d8ba21/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Labs · Longevity survey</title>
+<meta name="description" content="A short longevity survey from Gravity Labs, with a reading in plain words.">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M10 5.5v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-req" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="currentColor"/></symbol>
+  <symbol id="i-opt" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#intro" aria-label="Gravity Labs, back to the start">
+      <span class="logo-ph" data-placeholder="logo: brand files not supplied">logo</span>
+      <span class="brand-name">Gravity Labs</span>
+    </a>
+    <p class="phase" id="phase" data-phase="before"><span class="dot" aria-hidden="true"></span><span>Longevity survey:</span> <b id="phase-name">before you start</b></p>
+    <nav class="bar-actions" aria-label="Survey">
+      <a class="bar-link" href="#states">States</a>
+      <button class="pill pill-quiet pill-small" type="button" data-leave>Leave</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- 1 intro: the lines sit on the blue field of the first phase -->
+  <section class="screen split" data-screen="intro" data-phase="before" aria-labelledby="intro-h">
+    <div class="field sea" aria-hidden="true"></div>
+    <div class="wrap split-grid">
+      <div class="split-left intro-text">
+        <div class="resume" id="resume" role="status" hidden>
+          <h2>You stopped at <span id="resume-where">question two</span></h2>
+          <p class="fine">Your answers so far are still on this device. Pick up there, or clear them and start again.</p>
+          <div class="actions">
+            <button class="pill pill-ink" type="button" id="resume-go">Pick up where I stopped</button>
+            <button class="pill pill-quiet" type="button" id="resume-clear">Clear and start again</button>
+          </div>
+        </div>
+        <h1 id="intro-h">A short longevity survey, read back to you in plain words</h1>
+        <p class="lede">Answer a few questions about yourself. Each answer becomes a line you can read, change or take back. At the end you get a reading in words, with how unsure it is and which answers shaped it.</p>
+        <div class="actions">
+          <a class="pill pill-ink" href="#before">Start</a>
+          <button class="pill pill-quiet" type="button" data-leave>Not now</button>
+        </div>
+      </div>
+      <div class="split-right sea" aria-label="What to expect">
+        <p class="panel-head"><b>What to expect</b></p>
+        <ol class="lines">
+          <li class="line">It asks about you, one question at a time.</li>
+          <li class="line">Some questions are optional. Skip any of those.</li>
+          <li class="line"><span class="ph" data-placeholder="questionnaire effort"><b>Placeholder: effort</b>How many questions there are and how long they take comes from the approved questionnaire.</span></li>
+          <li class="line">You can change any answer before you see a result.</li>
+          <li class="line">You get an illustrative result: a reading in words, with how unsure it is.</li>
+          <li class="line">It cannot tell you when you will die, and it is not medical advice.</li>
+          <li class="line now">Ready when you are.</li>
+        </ol>
+        <a class="pill pill-on-sea start-here" href="#before">Start</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 before you start -->
+  <section class="screen" data-screen="before" data-phase="before" aria-labelledby="before-h" hidden>
+    <div class="wrap narrow before">
+      <h1 id="before-h">Before you start</h1>
+      <p class="lede">Two choices about your answers. You can change them later, and you can leave at any point.</p>
+      <ul class="controls">
+        <li class="control">
+          <div>
+            <label for="c-keep">Keep my answers on this device</label>
+            <p>So you can stop and pick up later. Turn it off and they go when you close the page.</p>
+          </div>
+          <div><input class="switch" type="checkbox" role="switch" id="c-keep" checked><span class="switch-state" id="c-keep-state">On</span></div>
+        </li>
+        <li class="control">
+          <div>
+            <label for="c-opt">Ask me the optional questions</label>
+            <p>Turn it off to skip every optional question. The reading will have less to go on.</p>
+          </div>
+          <div><input class="switch" type="checkbox" role="switch" id="c-opt" checked><span class="switch-state" id="c-opt-state">On</span></div>
+        </li>
+      </ul>
+      <p class="ph" data-placeholder="data retention and save behaviour"><b>Placeholder: what happens to answers</b>How long answers are kept, where they are kept, and whether they leave this device has not been decided.</p>
+      <p class="ph" data-placeholder="intended audience"><b>Placeholder: audience and eligibility</b>Who the survey is for, in which market and language, is still to be confirmed.</p>
+      <div class="actions">
+        <button class="pill pill-ink" type="button" id="begin">Go to the first question</button>
+        <button class="textbtn" type="button" data-leave>Leave without starting</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 the question component, reused for every question; your lines sit on the mist field -->
+  <section class="screen split" data-screen="question" data-phase="questions" aria-labelledby="q-prompt" hidden>
+    <div class="field mist" aria-hidden="true"></div>
+    <div class="wrap split-grid">
+      <div class="split-left q-main">
+        <div class="progress">
+          <p class="progress-text">Question <b id="q-num">1</b> of <span id="q-total">4</span></p>
+          <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" id="q-track"><span class="fill" id="q-fill"></span></div>
+        </div>
+        <div class="prev" id="q-prev" data-demo hidden></div>
+        <p class="need" id="q-need"></p>
+        <h2 class="q-prompt" id="q-prompt" tabindex="-1"></h2>
+        <form class="q-body" id="q-form" novalidate></form>
+        <p class="subtitle" id="q-sub"></p>
+        <p class="msg" id="q-msg" role="alert" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span id="q-msg-text"></span></p>
+        <div class="q-actions">
+          <button class="pill pill-quiet" type="button" id="q-back"><svg width="16" height="16" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+          <button class="textbtn" type="button" id="q-skip" hidden>Skip this one</button>
+          <button class="pill pill-ink" type="button" id="q-next">Continue</button>
+        </div>
+      </div>
+      <aside class="split-right mist q-side" data-demo aria-label="Your answers so far">
+        <p class="panel-head"><b>Demo answers</b><span>Tap a line to change it</span></p>
+        <ol class="lines" id="q-lines"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4 review -->
+  <section class="screen split" data-screen="review" data-phase="questions" aria-labelledby="review-h" hidden>
+    <div class="field mist" aria-hidden="true"></div>
+    <div class="wrap split-grid">
+      <div class="split-left">
+        <h1 id="review-h">Read it through once</h1>
+        <p class="lede">These are the lines you gave. Change any of them, then ask for your reading.</p>
+        <p class="msg" id="review-msg" role="alert" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span id="review-msg-text"></span></p>
+        <div class="actions">
+          <button class="pill pill-ink" type="button" id="make">Make my reading</button>
+          <button class="pill pill-quiet" type="button" id="review-back">Back to the questions</button>
+        </div>
+      </div>
+      <div class="split-right mist" data-demo>
+        <p class="panel-head"><b>Demo answers</b><span>Tap a line to change it</span></p>
+        <ol class="lines review-lines" id="review-lines"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 processing -->
+  <section class="screen split" data-screen="processing" data-phase="reading" aria-labelledby="proc-h" hidden>
+    <div class="field blush" aria-hidden="true"></div>
+    <div class="wrap split-grid">
+      <div class="split-left">
+        <h1 id="proc-h">Reading your lines</h1>
+        <p class="lede">This takes a few seconds. You can stop at any point and your answers stay as they are.</p>
+        <div class="proc-status">
+          <div class="track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" id="proc-track"><span class="fill" id="proc-fill" style="width:0"></span></div>
+          <p id="proc-text" aria-live="polite">Starting</p>
+        </div>
+        <div class="actions" style="margin-top:24px"><button class="textbtn" type="button" id="proc-stop">Stop and go back to my answers</button></div>
+      </div>
+      <div class="split-right blush" data-demo>
+        <p class="panel-head"><b>Demo answers</b></p>
+        <ol class="lines proc-lines" id="proc-lines"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b calculation unavailable (recoverable) -->
+  <section class="screen" data-screen="unavailable" data-phase="reading" aria-labelledby="un-h" hidden>
+    <div class="wrap narrow">
+      <p class="msg" style="margin:0 0 16px"><svg aria-hidden="true"><use href="#i-alert"/></svg><span>Calculation unavailable</span></p>
+      <h1 id="un-h">We could not make your reading just now</h1>
+      <p class="lede">Your answers are all still here. Try again in a moment, or go back and look over them first.</p>
+      <div class="actions" style="margin-top:32px">
+        <button class="pill pill-ink" type="button" id="retry">Try again</button>
+        <button class="pill pill-quiet" type="button" id="un-review">Back to my answers</button>
+        <button class="textbtn" type="button" data-leave>Leave and keep them</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 result: the reading on a full-width blush band -->
+  <section class="screen result" data-screen="result" data-phase="reading" aria-labelledby="res-h" hidden>
+    <div class="band blush" data-demo>
+      <div class="wrap band-grid">
+        <div>
+          <p class="panel-head"><b>Illustrative result</b></p>
+          <div id="res-enough">
+            <ol class="lines res-lines">
+              <li class="line now" id="res-h">A sketch to think with, made from your <span id="res-count">four</span> lines.</li>
+              <li class="line">For answers like these, this illustration gives a lifespan of roughly <span id="res-lo">79</span> to <span id="res-hi">91</span>.</li>
+              <li class="line">The range is wide on purpose. A few answers can only say so much.</li>
+              <li class="line">It cannot tell you when you will die, and it leaves out most of what shapes a life.</li>
+            </ol>
+          </div>
+          <div id="res-thin" hidden>
+            <ol class="lines res-lines">
+              <li class="line now" id="res-thin-h">There is not enough here for a reading yet.</li>
+              <li class="line">You skipped or declined <span id="thin-count">two</span> of the questions, so any range would be guesswork.</li>
+              <li class="line">Answer one more and the reading can be made. Or leave it here; that is fine too.</li>
+            </ol>
+            <div class="actions" style="margin-top:32px">
+              <button class="pill pill-ink" type="button" id="thin-answer">Answer a skipped question</button>
+              <button class="pill pill-quiet pill-on-blush" type="button" id="thin-done">Leave it here</button>
+            </div>
+          </div>
+        </div>
+        <div class="res-side" id="res-side">
+          <dl class="result-label">
+            <dt>Shown as</dt><dd>A range of ages, never a date</dd>
+            <dt>Lines used</dt><dd id="res-used">Four of four</dd>
+            <dt>How sure</dt><dd>Not very: read it as a sketch</dd>
+          </dl>
+          <div class="range" aria-hidden="true"><span class="range-axis"></span><span class="range-band" id="res-band"></span></div>
+          <div class="range-ends" aria-hidden="true"><span>Age 60</span><span>80</span><span>100</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="result-cols">
+        <div>
+          <h3>Which lines shaped it</h3>
+          <ul class="shaped" id="res-shaped" data-demo></ul>
+        </div>
+        <div>
+          <h3>How to read it</h3>
+          <p>The range comes from your answers alone. A different answer can move it, and a skipped one widens it. It says nothing certain about you.</p>
+          <p class="ph" data-placeholder="prediction methodology and validation"><b>Placeholder: method and validation</b>How answers become a range, and whether the method has been tested, has not been supplied.</p>
+          <p class="ph" data-placeholder="approved result language"><b>Placeholder: approved result language</b>Whether the result is a range, a scenario or a date is not decided. Any date would be framed as hypothetical and explained.</p>
+        </div>
+      </div>
+
+      <div class="next">
+        <div><h2>What next</h2></div>
+        <div>
+          <div class="actions">
+            <button class="pill pill-ink" type="button" id="res-edit">Change my answers</button>
+            <button class="pill pill-quiet" type="button" id="res-after">Done</button>
+          </div>
+          <p class="ph" data-placeholder="save and share, data retention"><b>Placeholder: save and share</b>Saving the reading or sharing it waits on the retention and sharing decisions. A share card would never show health answers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 follow-up -->
+  <section class="screen" data-screen="after" data-phase="reading" aria-labelledby="after-h" hidden>
+    <div class="wrap narrow">
+      <h1 id="after-h">Your answers are yours</h1>
+      <p class="lede">Keep them, change them or delete them. Each choice takes one tap.</p>
+      <ul class="after-list">
+        <li><div><h3>Change an answer</h3><p>Go back to your lines and see the reading again.</p></div><button class="pill pill-quiet" type="button" id="after-edit">Change answers</button></li>
+        <li><div><h3>Delete my answers</h3><p>Removes every answer from this device straight away.</p></div><button class="pill pill-quiet" type="button" id="after-delete">Delete answers</button></li>
+        <li><div><h3>Back to Gravity Labs</h3><p>Close the survey and return to where you came from.</p></div><button class="pill pill-ink" type="button" id="after-home">Return</button></li>
+      </ul>
+      <p class="done-note" id="deleted-note" role="status" hidden><svg aria-hidden="true"><use href="#i-check"/></svg>Your answers are deleted.</p>
+      <p class="ph" style="margin-top:24px" data-placeholder="product relationship"><b>Placeholder: where Return goes</b>How this survey sits inside the existing product is still to be confirmed.</p>
+    </div>
+  </section>
+
+  <!-- left -->
+  <section class="screen" data-screen="left" data-phase="before" aria-labelledby="left-h" hidden>
+    <div class="wrap narrow">
+      <h1 id="left-h">You have left the survey</h1>
+      <p class="lede" id="left-text">Nothing else happens. Your answers are kept on this device until you delete them.</p>
+      <div class="actions" style="margin-top:32px">
+        <a class="pill pill-quiet" href="#intro">Back to the start</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- state map, set like a timetable -->
+  <section class="screen" data-screen="states" data-phase="before" aria-labelledby="map-h" hidden>
+    <div class="wrap map-grid">
+      <div class="map-title">
+        <h1 id="map-h">Every screen and state</h1>
+        <p class="lede">Open any frame of the flow, or one of its other states, with demo answers filled in.</p>
+        <ul class="legend">
+          <li><span class="sw sea"></span>Before you start: blue field</li>
+          <li><span class="sw mist"></span>Questions: mist field</li>
+          <li><span class="sw blush"></span>Your reading: blush field</li>
+        </ul>
+      </div>
+      <table class="timetable">
+        <thead><tr><th scope="col">Frame</th><th scope="col">Field</th><th scope="col">What it answers</th><th scope="col">Open</th></tr></thead>
+        <tbody>
+          <tr><td>Intro</td><td><span class="sw sea"></span>Blue</td><td>Purpose, effort, what is asked, limits</td><td class="go"><button data-go="intro">Intro</button><button data-go="interrupted">Interrupted session</button></td></tr>
+          <tr><td>Before you start</td><td><span class="sw paper"></span>None</td><td>Controls for answers and a way out</td><td class="go"><button data-go="before">Before you start</button><button data-go="leave">Leave</button></td></tr>
+          <tr><td>Single choice</td><td><span class="sw mist"></span>Mist</td><td>Required question</td><td class="go"><button data-go="q1">Question</button><button data-go="q1-incomplete">Incomplete input</button></td></tr>
+          <tr><td>Number entry</td><td><span class="sw mist"></span>Mist</td><td>Required question, typed</td><td class="go"><button data-go="q2">Question</button><button data-go="q2-invalid">Invalid value</button></td></tr>
+          <tr><td>Optional</td><td><span class="sw mist"></span>Mist</td><td>Skippable question</td><td class="go"><button data-go="q3">Question</button><button data-go="q3-skipped">Skipped optional</button></td></tr>
+          <tr><td>Review</td><td><span class="sw mist"></span>Mist</td><td>Every answer with a way to change it</td><td class="go"><button data-go="review">Review</button><button data-go="review-missing">Missing answer</button></td></tr>
+          <tr><td>Processing</td><td><span class="sw blush"></span>Blush</td><td>Bounded, honest progress</td><td class="go"><button data-go="processing">Processing</button><button data-go="unavailable">Calculation unavailable</button></td></tr>
+          <tr><td>Result</td><td><span class="sw blush"></span>Blush</td><td>Reading, uncertainty, inputs</td><td class="go"><button data-go="result">Result</button><button data-go="thin">Not enough information</button></td></tr>
+          <tr><td>Follow-up</td><td><span class="sw paper"></span>None</td><td>Change, delete, return</td><td class="go"><button data-go="after">Follow-up</button><button data-go="deleted">Deleted</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="leave-dialog" aria-labelledby="leave-h">
+  <h2 id="leave-h">Leave the survey?</h2>
+  <p>You can come back later. Choose what happens to the answers you have given so far.</p>
+  <div class="actions">
+    <button class="pill pill-ink" type="button" id="leave-keep">Leave and keep my answers</button>
+    <button class="pill pill-quiet" type="button" id="leave-delete">Leave and delete my answers</button>
+    <button class="textbtn" type="button" id="leave-stay">Stay</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

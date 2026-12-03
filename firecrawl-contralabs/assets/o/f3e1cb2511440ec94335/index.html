@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/f3e1cb2511440ec94335/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/f3e1cb2511440ec94335/index.html"><script data-fdbh="10">(function(){var ID="f3e1cb2511440ec94335",P="/frontierdesign/o/f3e1cb2511440ec94335/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier Health: from intake to intelligence</title>
+<meta name="description" content="Fourier Health turns incoming faxes, PDFs, scans and HL7 messages into structured clinical information, reviewed and cited to its source.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Fourier Health, home">
+      <b>Fourier Health</b>
+      <span class="ph-inline" data-placeholder>Logo placeholder</span>
+    </a>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#offerings">Offerings</a></li>
+      <li><a href="#who">Who it serves</a></li>
+      <li><a href="#workspace">Workspace</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#demo">Request a demo</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="hero-copy">
+    <h1 id="h-hero">From intake to intelligence</h1>
+    <p class="lede">Fourier turns incoming faxes, PDFs, scans and HL7 messages into structured clinical information. Every output is reviewed with a clinician in the loop, and every value is cited to the page it came from.</p>
+    <div class="hero-cta">
+      <a class="btn btn-onnight" href="#demo">Request a demo</a>
+      <a class="textlink" href="app.html">Open the review workspace
+        <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    </div>
+  </div>
+
+  <div class="stage" id="hero-stage" data-demo>
+    <svg class="threads" id="hero-threads" aria-hidden="true"></svg>
+
+    <article class="sheet" aria-label="Synthetic referral, page 1">
+      <span class="synth sheet-label"><i></i>Synthetic record</span>
+      <div class="faxhead"><span>Inbound fax</span><span>Page 1 of 3</span><span>Received 09:12</span></div>
+      <h4>Referral for nephrology consultation</h4>
+      <p class="ln"><span class="n">1</span><span class="k">Patient</span><span>Demo Patient A</span></p>
+      <p class="ln"><span class="n">2</span><span class="k">Date of birth</span><span class="src" data-k="dob" tabindex="-1"><span class="mark">A</span>03/14/1961</span></p>
+      <p class="ln"><span class="n">3</span><span class="k">Referred by</span><span>Referring clinic</span></p>
+      <p class="ln"><span class="n">4</span><span class="k">Reason</span><span>Declining kidney function, please evaluate</span></p>
+      <div class="bar" style="width:62%"></div>
+      <p class="ln"><span class="n">5</span><span class="k">Diagnoses</span><span><span class="src" data-k="dx" tabindex="-1"><span class="mark">C</span>Type 2 diabetes mellitus</span>; hypertension</span></p>
+      <p class="ln"><span class="n">6</span><span class="k">Medications</span><span class="src is-conflict" data-k="med" tabindex="-1"><span class="mark">B</span>Metformin 500 mg twice daily</span></p>
+      <p class="ln"><span class="n">7</span><span class="k"></span><span>Lisinopril 1O mg daily</span></p>
+      <p class="ln"><span class="n">8</span><span class="k"></span><span>Atorvastatin 20 mg nightly</span></p>
+      <div class="bar" style="width:78%"></div>
+      <div class="bar" style="width:54%"></div>
+      <p class="ln"><span class="n">9</span><span class="k">Labs</span><span>See attached lab report</span></p>
+      <div class="bar" style="width:70%"></div>
+      <div class="bar" style="width:40%"></div>
+      <p class="ln"><span class="n">10</span><span class="k">Allergies</span><span>None known</span></p>
+      <div class="bar" style="width:66%"></div>
+      <div class="bar" style="width:72%"></div>
+      <div class="bar" style="width:30%"></div>
+      <p class="ln"><span class="n">11</span><span class="k">Signed</span><span>Referring clinician</span></p>
+    </article>
+
+    <button class="vcard" type="button" data-k="dob" aria-label="Date of birth, machine-extracted, from referral page 1 line 2">
+      <span class="fl"><span class="fname"><span class="mark">A</span>Date of birth</span><span class="st st-machine"><i class="mk"></i>Machine-extracted</span></span>
+      <span class="fval">03/14/1961</span>
+      <span class="cite"><i class="pg"></i>Referral, p.1, line 2</span>
+    </button>
+    <button class="vcard is-conflict" type="button" data-k="med" aria-label="Metformin dose, conflict between referral and medication list">
+      <span class="fl"><span class="fname"><span class="mark">B</span>Medication</span><span class="st st-conflict"><i class="mk"></i>Conflict</span></span>
+      <span class="fval">Metformin 500 mg</span>
+      <span class="note">The medication list, p.1, says 850 mg.</span>
+      <span class="cite"><i class="pg"></i>Referral, p.1, line 6</span>
+    </button>
+    <button class="vcard" type="button" data-k="dx" aria-label="Diagnosis, reviewed, from referral page 1 line 5">
+      <span class="fl"><span class="fname"><span class="mark">C</span>Diagnosis</span><span class="st st-reviewed"><i class="mk"></i>Reviewed</span></span>
+      <span class="fval">Type 2 diabetes mellitus</span>
+      <span class="cite"><i class="pg"></i>Referral, p.1, line 5</span>
+    </button>
+  </div>
+</section>
+
+<section class="statement" aria-label="The intake journey">
+  <p>Records arrive as faxes, PDFs, scans and HL7 messages. Your teams need structured clinical information they can check against the page.</p>
+  <div class="flow">
+    <span><b>Ingest</b> parse, classify, match, dedupe</span>
+    <span><b>Extract</b> diagnoses, medications, labs</span>
+    <span><b>Verify</b> clinician in the loop</span>
+    <span><b>Deliver</b> schema-aligned and cited</span>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-how">Follow one record from fax to reviewed output</h2>
+      <p>Each stage keeps the link between a value and its page, so the output can still point back to the fax it started as.</p>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-grid" id="dgrid">
+        <svg class="dg-lines" id="dg-lines" aria-hidden="true"></svg>
+        <div class="inputs">
+          <span class="lbl">Inbound</span>
+          <span class="node">Fax</span><span class="node">PDF</span><span class="node">Scan</span><span class="node">HL7 message</span>
+        </div>
+        <div class="track-wrap">
+          <div class="track" id="track">
+            <div class="rail"></div><div class="fill" id="track-fill"></div>
+            <div class="ticks" aria-hidden="true"></div>
+            <div class="stops" role="tablist" aria-label="Stages of a record">
+              <button class="stop" style="left:0%" role="tab" data-i="0" aria-selected="true" aria-controls="sv-0"><span class="num"><span class="ghost0">0</span>0</span><span class="dot"></span><span class="nm">Received</span><span class="sub">Fax, PDF, scan, HL7</span></button>
+              <button class="stop" style="left:25%" role="tab" data-i="1" aria-selected="false" aria-controls="sv-1"><span class="num"><span class="ghost0">0</span>1</span><span class="dot"></span><span class="nm">Ingest</span><span class="sub">Parse, classify, match, dedupe</span></button>
+              <button class="stop" style="left:50%" role="tab" data-i="2" aria-selected="false" aria-controls="sv-2"><span class="num"><span class="ghost0">0</span>2</span><span class="dot"></span><span class="nm">Extract</span><span class="sub">Diagnoses, medications, labs</span></button>
+              <button class="stop" style="left:75%" role="tab" data-i="3" aria-selected="false" aria-controls="sv-3"><span class="num"><span class="ghost0">0</span>3</span><span class="dot"></span><span class="nm">Verify</span><span class="sub">Clinician in the loop</span></button>
+              <button class="stop" style="left:100%" role="tab" data-i="4" aria-selected="false" aria-controls="sv-4"><span class="num"><span class="ghost0">0</span>4</span><span class="dot"></span><span class="nm">Deliver</span><span class="sub">Schema-aligned and cited</span></button>
+            </div>
+            <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Move the record through the stages" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Received"></div>
+          </div>
+        </div>
+        <div class="outputs">
+          <span class="lbl">Leaves as</span>
+          <span class="node">Reviewed output</span>
+          <div data-placeholder><span class="ph-tag">Placeholder</span><p>Downstream systems: integration and handoff context to confirm.</p></div>
+        </div>
+      </div>
+
+      <div data-demo>
+        <div class="stage-view" id="sv-0" role="tabpanel">
+          <div class="sv-text">
+            <h3>A referral arrives by fax</h3>
+            <p>Three pages, no labels and no patient match yet. PDFs, scans and HL7 messages start down the same path.</p>
+            <p class="said">On the page: <b>nothing is structured yet</b></p>
+          </div>
+          <div class="sv-vis">
+            <span class="synth"><i></i>Synthetic record</span>
+            <div class="pages">
+              <div class="pg-col"><div class="pg-thumb"><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div><div class="pg-meta"><span class="mono">Page 1</span></div></div>
+              <div class="pg-col"><div class="pg-thumb"><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div><div class="pg-meta"><span class="mono">Page 2</span></div></div>
+              <div class="pg-col"><div class="pg-thumb noisy"><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i></div><div class="pg-meta"><span class="mono">Page 3</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-view" id="sv-1" role="tabpanel" hidden>
+          <div class="sv-text">
+            <h3>Ingest: parse, classify, match, dedupe</h3>
+            <p>Each page is parsed and classified, the packet is matched to its patient, and repeated pages are set aside. A page that cannot be read is flagged.</p>
+            <p class="said">On the page: <b>labels and a patient match</b></p>
+          </div>
+          <div class="sv-vis">
+            <span class="synth"><i></i>Synthetic record</span>
+            <div class="pages">
+              <div class="pg-col"><div class="pg-thumb"><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div><div class="pg-meta"><span class="mono">Referral letter</span><span class="st st-machine"><i class="mk"></i>Classified</span></div></div>
+              <div class="pg-col"><div class="pg-thumb"><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div><div class="pg-meta"><span class="mono">Referral, continued</span><span class="st st-machine"><i class="mk"></i>Classified</span></div></div>
+              <div class="pg-col"><div class="pg-thumb noisy"><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i></div><div class="pg-meta"><span class="mono">Page 3</span><span class="st st-fail"><i class="mk"></i>Unreadable</span></div></div>
+            </div>
+            <div class="rows"><div class="row"><span class="k">Matched to</span><span class="v">Demo Patient A</span><span class="side"><span class="st st-machine"><i class="mk"></i>Machine match</span></span></div></div>
+          </div>
+        </div>
+
+        <div class="stage-view" id="sv-2" role="tabpanel" hidden>
+          <div class="sv-text">
+            <h3>Extract: diagnoses, medications, labs</h3>
+            <p>Values come out of the pages, and each one keeps the document and page it was read from. Nothing here has been reviewed yet.</p>
+            <p class="said">On the page: <b>every value cited</b></p>
+          </div>
+          <div class="sv-vis">
+            <span class="synth"><i></i>Synthetic record</span>
+            <div class="rows">
+              <div class="row"><span class="k">Date of birth</span><span class="v">03/14/1961</span><span class="side"><span class="cite"><i class="pg"></i>Referral, p.1, line 2</span><span class="st st-machine"><i class="mk"></i>Machine-extracted</span></span></div>
+              <div class="row"><span class="k">Diagnosis</span><span class="v">Type 2 diabetes mellitus</span><span class="side"><span class="cite"><i class="pg"></i>Referral, p.1, line 5</span><span class="st st-machine"><i class="mk"></i>Machine-extracted</span></span></div>
+              <div class="row"><span class="k">Medication</span><span class="v">Metformin 500 mg twice daily</span><span class="side"><span class="cite"><i class="pg"></i>Referral, p.1, line 6</span><span class="st st-machine"><i class="mk"></i>Machine-extracted</span></span></div>
+              <div class="row"><span class="k">Medication</span><span class="v">Atorvastatin 20 mg nightly</span><span class="side"><span class="cite"><i class="pg"></i>Referral, p.1, line 8</span><span class="st st-low"><i class="mk"></i>Low confidence</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-view" id="sv-3" role="tabpanel" hidden>
+          <div class="sv-text">
+            <h3>Verify: a clinician in the loop</h3>
+            <p>A reviewer checks each value beside its page. Where two sources disagree, the conflict stays open until a person decides, and a low-confidence value stays marked until someone checks it.</p>
+            <p class="said">On the page: <b>reviewed, edited or still open</b></p>
+          </div>
+          <div class="sv-vis">
+            <span class="synth"><i></i>Synthetic record</span>
+            <div class="rows">
+              <div class="row"><span class="k">Diagnosis</span><span class="v">Type 2 diabetes mellitus</span><span class="side"><span class="st st-reviewed"><i class="mk"></i>Reviewed</span></span></div>
+              <div class="row"><span class="k">Date of birth</span><span class="v">03/14/1961 or 08/14/1961</span><span class="side"><span class="st st-conflict"><i class="mk"></i>Conflict</span></span></div>
+              <div class="row"><span class="k">Medication</span><span class="v">Metformin 500 mg or 850 mg</span><span class="side"><span class="st st-conflict"><i class="mk"></i>Conflict</span></span></div>
+              <div class="row"><span class="k">Medication</span><span class="v">Lisinopril 10 mg daily</span><span class="side"><span class="st st-edited"><i class="mk"></i>Edited</span></span></div>
+              <div class="row"><span class="k">Medication</span><span class="v">Atorvastatin 20 mg nightly</span><span class="side"><span class="st st-low"><i class="mk"></i>Low confidence, not reviewed</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-view" id="sv-4" role="tabpanel" hidden>
+          <div class="sv-text">
+            <h3>Deliver: schema-aligned and cited</h3>
+            <p>The reviewed record goes downstream as structured clinical information, and every value still points to its page.</p>
+            <p class="said">On the page: <b>the source travels with the value</b></p>
+          </div>
+          <div class="sv-vis">
+            <span class="synth"><i></i>Synthetic record</span>
+<div class="out-code">{
+  <span class="g">"patient":</span> "Demo Patient A",
+  <span class="g">"diagnoses":</span> [{
+    "value": "Type 2 diabetes mellitus",
+    <span class="c">"source": "Referral, page 1, line 5"</span>,
+    "status": "reviewed"
+  }],
+  <span class="g">"medications":</span> [{
+    "value": "Lisinopril 10 mg daily",
+    <span class="c">"source": "Referral, page 1, line 7"</span>,
+    "status": "edited, reviewed"
+  }]
+}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="offerings" aria-labelledby="h-off">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-off">Three offerings</h2>
+    </div>
+    <div class="offers">
+      <article class="offer">
+        <h3>Fourier Intake</h3>
+        <div><p class="what">Ingest, classify, label and validate every inbound record.</p><p class="hands">Your team receives <b>a labelled, validated record</b> in place of a stack of pages.</p></div>
+        <div class="mini" data-demo>
+          <span class="synth"><i></i>Synthetic record</span>
+          <div class="doc-chips">
+            <div class="doc-chip"><span class="t">Referral packet <span class="mono">fax, 3 pages</span></span><span class="st st-machine"><i class="mk"></i>Labelled</span></div>
+            <div class="doc-chip"><span class="t">Lab report <span class="mono">PDF, 2 pages</span></span><span class="st st-machine"><i class="mk"></i>Labelled</span></div>
+            <div class="doc-chip"><span class="t">Medication list <span class="mono">scan, 1 page</span></span><span class="st st-machine"><i class="mk"></i>Labelled</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="offer">
+        <h3>Fourier Insights</h3>
+        <div><p class="what">Specialty-specific summaries for clinicians.</p><p class="hands">A clinician reads <b>a short summary for their specialty</b>, and each line still names its source.</p></div>
+        <div class="mini" data-demo>
+          <span class="synth"><i></i>Synthetic record</span>
+          <div class="summary">
+            <h5>Nephrology summary</h5>
+            <p>Referred for declining kidney function.<span class="cite"><i class="pg"></i>Referral, p.1</span></p>
+            <p>Type 2 diabetes mellitus and hypertension.<span class="cite"><i class="pg"></i>Referral, p.1</span></p>
+            <p>Most recent kidney labs attached.<span class="cite"><i class="pg"></i>Lab report, p.1</span></p>
+          </div>
+        </div>
+      </article>
+      <article class="offer">
+        <h3>Fourier Infrastructure</h3>
+        <div><p class="what">Clean, structured clinical data via API.</p><p class="hands">Your systems and models receive <b>structured fields with their citations attached</b>.</p></div>
+        <div class="mini" data-demo>
+          <span class="synth"><i></i>Synthetic record</span>
+<div class="out-code">{ "field": "medication",
+  "value": "Lisinopril 10 mg daily",
+  <span class="c">"source": { "document": "Referral", "page": 1 }</span> }</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="who" aria-labelledby="h-who">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-who">For the teams who receive the records</h2>
+      <p>Operations and clinical informatics leaders choose how inbound records reach the people who act on them.</p>
+    </div>
+    <div class="aud">
+      <ul class="aud-list" role="tablist" aria-label="Who Fourier serves">
+        <li><button class="aud-tab" role="tab" id="t-hs" aria-controls="p-hs" aria-selected="true">Health systems and academic medical centres</button></li>
+        <li><button class="aud-tab" role="tab" id="t-sn" aria-controls="p-sn" aria-selected="false" tabindex="-1">Specialty networks and MSOs</button></li>
+        <li><button class="aud-tab" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1">AI and research partners</button></li>
+      </ul>
+      <div>
+        <div class="aud-panel" id="p-hs" role="tabpanel" aria-labelledby="t-hs">
+          <p class="big">Referrals, outside records and results come in by fax, PDF, scan and HL7. Fourier Intake ingests, classifies, labels and validates each one before your team opens it.</p>
+          <dl><div><dt>What arrives</dt><dd>Faxes, PDFs, scans and HL7 messages</dd></div><div><dt>What your team works from</dt><dd>A matched, structured record, every value cited to its page</dd></div><div><dt>Offering</dt><dd>Fourier Intake</dd></div></dl>
+        </div>
+        <div class="aud-panel" id="p-sn" role="tabpanel" aria-labelledby="t-sn" hidden>
+          <p class="big">Specialists need the part of the record that matters to them. Fourier Insights provides specialty-specific summaries for clinicians.</p>
+          <dl><div><dt>What arrives</dt><dd>Referral packets and outside records</dd></div><div><dt>What clinicians read</dt><dd>A specialty-specific summary, each line cited</dd></div><div><dt>Offering</dt><dd>Fourier Insights</dd></div></dl>
+        </div>
+        <div class="aud-panel" id="p-ai" role="tabpanel" aria-labelledby="t-ai" hidden>
+          <p class="big">Models and studies need clinical data that is clean and traceable. Fourier Infrastructure delivers structured clinical data via API, schema-aligned and cited.</p>
+          <dl><div><dt>What arrives</dt><dd>Clinical documents in the formats they come in</dd></div><div><dt>What your systems receive</dt><dd>Structured clinical data with its source attached</dd></div><div><dt>Offering</dt><dd>Fourier Infrastructure</dd></div></dl>
+        </div>
+        <p class="aud-foot"><span class="ph-inline" data-placeholder>Placeholder: primary buyer and buyer priority to confirm</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="workspace" aria-labelledby="h-ws">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-ws">Review with the page beside the value</h2>
+      <p>In the review workspace, each extracted value sits next to the line it came from. Pick a value and its line lights up on the page; pick a line and its value answers.</p>
+    </div>
+    <div class="preview" data-demo>
+      <div class="app-frame" id="preview">
+        <div class="af-bar"><b>Review workspace</b><span>Queue</span><span>Demo Patient A</span><span class="synth" style="margin-left:auto"><i></i>Synthetic record</span></div>
+        <div class="af-id"><span class="who">Demo Patient A</span><span class="st st-conflict"><i class="mk"></i>Two open conflicts</span><span class="mono">Record FH-<span class="ghost0">000</span>142</span><span class="mono">Referral packet, page 1 of 3</span></div>
+        <div class="af-body">
+          <div class="af-src">
+            <article class="sheet" aria-label="Synthetic referral, page 1">
+              <div class="faxhead"><span>Inbound fax</span><span>Page 1 of 3</span><span>Received 09:12</span></div>
+              <h4>Referral for nephrology consultation</h4>
+              <p class="ln"><span class="n">1</span><span class="k">Patient</span><span>Demo Patient A</span></p>
+              <p class="ln"><span class="n">2</span><span class="k">Date of birth</span><span class="src is-conflict" data-k="p-dob">03/14/1961</span></p>
+              <p class="ln"><span class="n">3</span><span class="k">Referred by</span><span>Referring clinic</span></p>
+              <p class="ln"><span class="n">4</span><span class="k">Reason</span><span>Declining kidney function, please evaluate</span></p>
+              <div class="bar" style="width:62%"></div>
+              <p class="ln"><span class="n">5</span><span class="k">Diagnoses</span><span><span class="src" data-k="p-dx">Type 2 diabetes mellitus</span>; <span class="src" data-k="p-htn">hypertension</span></span></p>
+              <p class="ln"><span class="n">6</span><span class="k">Medications</span><span class="src is-conflict" data-k="p-met">Metformin 500 mg twice daily</span></p>
+              <p class="ln"><span class="n">7</span><span class="k"></span><span class="src" data-k="p-lis">Lisinopril 1O mg daily</span></p>
+              <p class="ln"><span class="n">8</span><span class="k"></span><span class="src" data-k="p-ator">Atorvastatin 20 mg nightly</span></p>
+              <div class="bar" style="width:78%"></div>
+              <p class="ln"><span class="n">9</span><span class="k">Labs</span><span>See attached lab report</span></p>
+              <div class="bar" style="width:52%"></div>
+            </article>
+          </div>
+          <div class="af-fields">
+            <h4>Demographics</h4>
+            <div class="frow is-conflict" data-k="p-dob" tabindex="0"><span class="k">Date of birth</span><span class="v">03/14/1961</span><span class="cite"><i class="pg"></i>Referral, p.1, line 2</span><span class="st st-conflict"><i class="mk"></i>Conflict</span></div>
+            <div class="resolve">
+              <span class="opt"><span class="cite"><i class="pg"></i>Referral, p.1, line 2</span><b>03/14/1961</b></span>
+              <span class="opt"><span class="cite"><i class="pg"></i>Lab report, p.1, line 3</span><b>08/14/1961</b></span>
+              <a class="btn btn-line" href="app.html#resolve">Resolve</a>
+            </div>
+            <h4>Diagnoses</h4>
+            <div class="frow" data-k="p-dx" tabindex="0"><span class="k">Diagnosis</span><span class="v">Type 2 diabetes mellitus</span><span class="cite"><i class="pg"></i>Referral, p.1, line 5</span><span class="st st-reviewed"><i class="mk"></i>Reviewed</span></div>
+            <div class="frow" data-k="p-htn" tabindex="0"><span class="k">Diagnosis</span><span class="v">Hypertension</span><span class="cite"><i class="pg"></i>Referral, p.1, line 5</span><span class="st st-reviewed"><i class="mk"></i>Reviewed</span></div>
+            <h4>Medications</h4>
+            <div class="frow is-conflict" data-k="p-met" tabindex="0"><span class="k">Metformin</span><span class="v">500 mg twice daily</span><span class="cite"><i class="pg"></i>Referral, p.1, line 6</span><span class="st st-conflict"><i class="mk"></i>Conflict</span></div>
+            <div class="frow" data-k="p-lis" tabindex="0"><span class="k">Lisinopril</span><span class="v">10 mg daily <s>1O mg</s></span><span class="cite"><i class="pg"></i>Referral, p.1, line 7</span><span class="st st-edited"><i class="mk"></i>Edited</span></div>
+            <div class="frow" data-k="p-ator" tabindex="0"><span class="k">Atorvastatin</span><span class="v">20 mg nightly</span><span class="cite"><i class="pg"></i>Referral, p.1, line 8</span><span class="st st-low"><i class="mk"></i>Low confidence</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="preview-foot">
+      <p>Queue, record, source and fields, conflict resolution and handoff history, on one synthetic record.</p>
+      <a class="btn btn-line" href="app.html">Open the review workspace
+        <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trust" aria-labelledby="h-trust">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-trust">Evidence, integration and trust</h2>
+    </div>
+    <div class="trust">
+      <div class="t-evidence" data-placeholder>
+        <div><span class="ph-tag">Placeholder</span><h3>Approved customer evidence</h3><p>Case studies, quotes or results, once approved for publication. Customer names and logos appear only with written approval.</p></div>
+      </div>
+      <div class="t-int" data-placeholder>
+        <span class="ph-tag">Placeholder</span><h3>Integration and handoff context</h3><p>Which downstream systems Fourier delivers to, and how.</p>
+      </div>
+      <div class="t-sec" data-placeholder>
+        <span class="ph-tag">Placeholder</span><h3>Approved trust and security information</h3><p>How patient information is protected, in approved wording.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <div class="faq-side">
+      <h2 id="h-faq">Questions buyers ask first</h2>
+      <p>Anything else is best answered on a call, with a record in front of us.</p>
+      <a class="btn btn-line" href="#demo">Request a demo</a>
+    </div>
+    <div class="faq-list">
+      <details open><summary>What kinds of records can Fourier take in?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Faxes, PDFs, scans and HL7 messages.</p></div></details>
+      <details><summary>What does Fourier pull out of a record?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Diagnoses, medications and labs, delivered as structured clinical information that is schema-aligned and cited to its source.</p></div></details>
+      <details><summary>Who checks the extracted information?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Verification keeps a clinician in the loop. Every output is reviewed and cited to its source, so a reviewer can open the page behind any value.</p></div></details>
+      <details><summary>How do Intake, Insights and Infrastructure differ?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Fourier Intake ingests, classifies, labels and validates every inbound record. Fourier Insights writes specialty-specific summaries for clinicians. Fourier Infrastructure provides clean, structured clinical data via API.</p></div></details>
+      <details><summary>Which systems does Fourier deliver to?<span class="pm" aria-hidden="true"></span></summary><div class="a"><div data-placeholder><span class="ph-tag">Placeholder</span><p>Integration and handoff context: which systems, and how.</p></div></div></details>
+      <details><summary>How is patient information protected?<span class="pm" aria-hidden="true"></span></summary><div class="a"><div data-placeholder><span class="ph-tag">Placeholder</span><p>Approved trust and security information.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="demo" aria-labelledby="h-demo">
+  <div class="wrap final-grid">
+    <div>
+      <h2 id="h-demo">Watch a record go from fax to reviewed output</h2>
+      <p class="sub">Request a demo and walk through intake, extraction, review and delivery on a synthetic record.</p>
+    </div>
+    <div class="form-box" id="form-box">
+      <form class="form" id="demo-form" novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name">Enter your name.</span></div>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email">Enter a work email address.</span></div>
+        <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="org" autocomplete="organization" required><span class="err" id="e-org">Enter your organisation.</span></div>
+        <div class="field"><label for="f-type">Organisation type</label>
+          <select id="f-type" name="type" required>
+            <option value="">Choose one</option>
+            <option>Health system or academic medical centre</option>
+            <option>Specialty network or MSO</option>
+            <option>AI or research partner</option>
+            <option>Other</option>
+          </select><span class="err" id="e-type">Choose the closest match.</span></div>
+        <button class="btn btn-onnight" type="submit">Request a demo</button>
+      </form>
+      <div class="form-ok" role="status" aria-live="polite" tabindex="-1" id="form-ok"><h3>Request received</h3><p>Thank you. The Fourier Health team will be in touch to arrange a time.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div><b>Fourier Health</b><p>From intake to intelligence</p></div>
+      <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#offerings">Offerings</a></li><li><a href="app.html">Review workspace</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#who">Who it serves</a></li><li><a href="#trust">Trust</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Next step</h4><ul><li><a href="#demo">Request a demo</a></li></ul></div>
+    </div>
+    <div class="fine"><span>&copy; Fourier Health</span><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script src="home.js"></script>
+</body>
+</html>

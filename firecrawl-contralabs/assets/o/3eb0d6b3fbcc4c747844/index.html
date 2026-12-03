@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/3eb0d6b3fbcc4c747844/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/3eb0d6b3fbcc4c747844/index.html"><script data-fdbh="10">(function(){var ID="3eb0d6b3fbcc4c747844",P="/frontierdesign/o/3eb0d6b3fbcc4c747844/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha.sh: open-weight models on reserved US and EU capacity</title>
+<meta name="description" content="Alpha.sh runs open-weight models on reserved US and EU capacity, from compute to an OpenAI-compatible API.">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk-shared" viewBox="0 0 16 16"><rect x="0" y="0" width="4" height="4"/><rect x="6" y="0" width="4" height="4"/><rect x="12" y="0" width="4" height="4"/><rect x="0" y="6" width="4" height="4"/><rect x="6" y="6" width="4" height="4"/><rect x="12" y="6" width="4" height="4"/><rect x="0" y="12" width="4" height="4"/><rect x="6" y="12" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/></symbol>
+  <symbol id="mk-reserved" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14"/></symbol>
+  <symbol id="mk-own" viewBox="0 0 16 16"><path d="M8 1a7 7 0 0 1 0 14z"/><path d="M8 1.6a6.4 6.4 0 0 0 0 12.8" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="mk-arrow" viewBox="0 0 14 10"><path d="M0 5h12M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Alpha.sh home">
+      <span class="brand-name">Alpha.sh</span>
+      <span class="ph" data-placeholder="logo">Logo placeholder</span>
+    </a>
+    <ul class="nav">
+      <li><a href="#path">Platform</a></li>
+      <li><a href="#options">Run options</a></li>
+      <li><a href="console.html">Console</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <div class="top-actions">
+      <a class="text" href="#capacity">Discuss capacity</a>
+      <a class="btn btn-primary btn-sm" href="#start" data-cta="start">Start building</a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Site">
+  <ul>
+    <li><a href="#path">Platform <svg class="arrow" aria-hidden="true"><use href="#mk-arrow"/></svg></a></li>
+    <li><a href="#options">Run options <svg class="arrow" aria-hidden="true"><use href="#mk-arrow"/></svg></a></li>
+    <li><a href="console.html">Console <svg class="arrow" aria-hidden="true"><use href="#mk-arrow"/></svg></a></li>
+    <li><a href="#faq">Questions <svg class="arrow" aria-hidden="true"><use href="#mk-arrow"/></svg></a></li>
+    <li><a href="#capacity">Discuss reserved capacity <svg class="arrow" aria-hidden="true"><use href="#mk-arrow"/></svg></a></li>
+  </ul>
+  <a class="btn btn-primary" href="#start">Start building</a>
+</nav>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-split">
+      <div class="hero-copy">
+        <h1 id="h1">Run open-weight models by the token or by the minute</h1>
+        <p class="lead">Shared pools are priced per token and reserved GPUs per minute, on US and EU capacity.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#start" data-cta="start">Start building</a>
+          <a class="link-arrow" href="#capacity">Discuss reserved capacity <svg class="arrow" aria-hidden="true"><use href="#mk-arrow"/></svg></a>
+        </div>
+      </div>
+
+      <figure class="fig night" data-demo aria-label="A sample request and the label it carries">
+        <div class="fig-cap">
+          <span class="fine"><b>1</b>A sample request</span>
+          <span class="demo-tag">Demo data</span>
+        </div>
+<pre class="code"><code>client = OpenAI(
+    base_url=<span class="s">"https://alpha.sh/v1"</span>)
+reply = client.chat.completions.create(
+    model=<span class="s">"sample-model-a"</span>, messages=msgs)</code></pre>
+        <div class="switch" role="tablist" aria-label="Where the request runs">
+          <button type="button" role="tab" aria-selected="true" data-mode="shared"><svg class="mark" aria-hidden="true"><use href="#mk-shared"/></svg>Shared</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="reserved"><svg class="mark" aria-hidden="true"><use href="#mk-reserved"/></svg>Reserved</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="own"><svg class="mark" aria-hidden="true"><use href="#mk-own"/></svg>Custom</button>
+        </div>
+        <div class="label" role="tabpanel" aria-live="polite">
+          <dl>
+            <dt>Runs on</dt><dd data-f="runs"><b>Shared pool</b>, serverless</dd>
+            <dt>Counted in</dt><dd data-f="unit">Tokens: 412 in, 128 out</dd>
+          </dl>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="path" aria-labelledby="path-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="path-h">From a model in the catalogue to traffic in production</h2>
+        <p>The first steps happen on a shared pool and are counted in tokens. The last one decides where steady traffic runs.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">A</span>
+          <h3>Pick a model</h3>
+          <p>Open-weight models from the catalogue, each with its specification and the ways it can run.</p>
+          <div class="runs"><span><svg class="mark" aria-hidden="true"><use href="#mk-shared"/></svg>Shared pool, tokens</span><a href="console.html#models">Console: Models</a></div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">B</span>
+          <h3>Create a key</h3>
+          <p>A key scoped to one project, under the proposed credential lifecycle.</p>
+          <div class="runs"><span>Nothing counted yet</span><a href="console.html#credentials">Console: API credentials</a></div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">C</span>
+          <h3>Point your client at Alpha</h3>
+          <p>An OpenAI-compatible client changes its base URL to <code class="mono">https://alpha.sh/v1</code>.</p>
+          <div class="runs"><span>Your code, one line</span></div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">D</span>
+          <h3>Send a test request</h3>
+          <p>Try it in the playground first, then from your own code. The response says where it ran.</p>
+          <div class="runs"><span><svg class="mark" aria-hidden="true"><use href="#mk-shared"/></svg>Shared pool, tokens</span><a href="console.html#playground">Console: Playground</a></div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">E</span>
+          <h3>Trace it into usage</h3>
+          <p>The same request id appears in usage, with its model, endpoint and status.</p>
+          <div class="runs"><span><svg class="mark" aria-hidden="true"><use href="#mk-shared"/></svg>Tokens, by the hour</span><a href="console.html#usage">Console: Usage</a></div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">F</span>
+          <h3>Choose where production runs</h3>
+          <p>Keep spiky traffic on shared pools, reserve GPUs for steady traffic, or bring your own fine-tuned model.</p>
+          <div class="runs"><span><svg class="mark" aria-hidden="true"><use href="#mk-reserved"/></svg>Reserved GPUs, minutes</span><span><svg class="mark" aria-hidden="true"><use href="#mk-own"/></svg>Custom model</span><a href="#options">Run options</a></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="example" aria-labelledby="ex-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ex-h">A request, its answer and its label <span class="quiet">in the console</span></h2>
+        <p>Every response comes back with the model, the endpoint and the units it used, so a test request can be followed into usage.</p>
+      </div>
+      <div class="console-fig">
+        <div class="cf-frame" data-demo>
+          <div class="cf-bar">
+            <span class="who">Playground</span>
+            <div class="cf-tabs" role="tablist" aria-label="Request format">
+              <button type="button" role="tab" aria-selected="true" data-lang="py">Python</button>
+              <button type="button" role="tab" aria-selected="false" data-lang="curl">curl</button>
+            </div>
+            <span class="demo-tag">Demo data</span>
+          </div>
+          <div class="cf-body">
+            <div class="cf-pane">
+              <h3>Request</h3>
+<pre class="code" data-code="py"><code><span class="k">from</span> openai <span class="k">import</span> OpenAI
+<span class="k">import</span> os
+
+client = OpenAI(
+    base_url=<span class="s">"https://alpha.sh/v1"</span>,
+    api_key=os.environ[<span class="s">"ALPHA_API_KEY"</span>],
+)
+reply = client.chat.completions.create(
+    model=<span class="s">"sample-model-a"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>,
+               <span class="s">"content"</span>: <span class="s">"Summarise this ticket."</span>}],
+    max_tokens=256,
+)</code></pre>
+<pre class="code" data-code="curl" hidden><code>curl https://alpha.sh/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer $ALPHA_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "model": "sample-model-a",
+    "messages": [{"role": "user",
+                  "content": "Summarise this ticket."}],
+    "max_tokens": 256
+  }'</span></code></pre>
+            </div>
+            <div class="cf-pane">
+              <h3>Response</h3>
+<pre class="code"><code>{
+  <span class="s">"id"</span>: <span class="s">"req_demo_7Q2"</span>,
+  <span class="s">"model"</span>: <span class="s">"sample-model-a"</span>,
+  <span class="s">"choices"</span>: [ ... ],
+<span class="hl">  <span class="s">"usage"</span>: {
+    <span class="s">"prompt_tokens"</span>: 412,
+    <span class="s">"completion_tokens"</span>: 128
+  }</span>
+}</code></pre>
+              <div class="cf-label">
+                <dl>
+                  <dt>Status</dt><dd><span class="status ok">200 Completed</span></dd>
+                  <dt>Endpoint</dt><dd>Serverless, shared pool</dd>
+                  <dt>Counted in</dt><dd>Tokens: 540 in total</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="cf-foot">
+            <span class="fine">Sample model, sample request, sample usage</span>
+            <a href="console.html#playground">Open the console journey <svg class="arrow" style="display:inline-block;vertical-align:middle" aria-hidden="true"><use href="#mk-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="platform" aria-labelledby="pl-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pl-h">The performance layer for open intelligence</h2>
+        <p>One platform from compute to API delivery. A request enters at the gateway and is served on hardware Alpha runs.</p>
+      </div>
+      <div class="drawing">
+        <figure aria-label="The platform drawn as six stacked layers, numbered from the gateway down to hardware">
+          <svg viewBox="0 0 700 600" role="img" aria-labelledby="dr-t">
+            <title id="dr-t">Six layers of the platform, exploded: 1 gateway at the top down to 6 hardware</title>
+            <g id="plates"></g>
+          </svg>
+        </figure>
+        <div class="legend">
+          <ol>
+            <li><span>1</span><span>Gateway</span></li>
+            <li><span>2</span><span>Orchestration</span></li>
+            <li><span>3</span><span>Serving</span></li>
+            <li><span>4</span><span>Cache and transport</span></li>
+            <li><span>5</span><span>Trust and telemetry</span></li>
+            <li><span>6</span><span>Hardware</span></li>
+          </ol>
+          <h3>Where it runs</h3>
+          <div class="places">
+            <div><span>A</span><b>Managed cloud</b></div>
+            <div><span>B</span><b>Your VPC</b></div>
+            <div><span>C</span><b>Self-hosted</b></div>
+          </div>
+          <div class="ph" data-placeholder="regions and deployment modes"><b>Placeholder:</b> supported regions and deployment modes in detail, from the company's dataset.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="options" aria-labelledby="op-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="op-h">Three ways to run a model</h2>
+        <p>Each option says where the model runs and what is counted. The code that calls it stays OpenAI-compatible.</p>
+      </div>
+      <ul class="opt-legend" aria-hidden="true">
+        <li><svg class="mark" aria-hidden="true"><use href="#mk-shared"/></svg>Serverless</li>
+        <li><svg class="mark" style="color:var(--cobalt)" aria-hidden="true"><use href="#mk-reserved"/></svg>Dedicated</li>
+        <li><svg class="mark" aria-hidden="true"><use href="#mk-own"/></svg>Custom</li>
+      </ul>
+      <table class="spec">
+        <caption class="skip">Serverless, dedicated and custom compared</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="skip">Property</span></th>
+            <th scope="col"><div class="opt"><svg class="mark mark-lg" aria-hidden="true"><use href="#mk-shared"/></svg><span class="cond">Serverless endpoints</span></div></th>
+            <th scope="col"><div class="opt"><svg class="mark mark-lg" style="color:var(--cobalt)" aria-hidden="true"><use href="#mk-reserved"/></svg><span class="cond">Dedicated endpoints</span></div></th>
+            <th scope="col"><div class="opt"><svg class="mark mark-lg" aria-hidden="true"><use href="#mk-own"/></svg><span class="cond">Custom models</span></div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Runs on</th><td data-col="Serverless">Shared pools</td><td data-col="Dedicated">GPUs reserved for your organization</td><td data-col="Custom">Alpha's cloud or your VPC</td></tr>
+          <tr><th scope="row">Counted in</th><td data-col="Serverless">Tokens</td><td data-col="Dedicated">Minutes</td><td data-col="Custom">Set with the deployment</td></tr>
+          <tr><th scope="row">You manage</th><td data-col="Serverless">No infrastructure</td><td data-col="Dedicated">How much capacity you reserve</td><td data-col="Custom">Your fine-tuned model</td></tr>
+          <tr><th scope="row">Isolation</th><td data-col="Serverless">Shared with other customers</td><td data-col="Dedicated">Isolated to your organization</td><td data-col="Custom">Follows where it runs</td></tr>
+          <tr><th scope="row">Suits</th><td data-col="Serverless">First requests and spiky traffic</td><td data-col="Dedicated">Steady production traffic</td><td data-col="Custom">A model you have tuned yourself</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4"><div class="ph" data-placeholder="billing model and pricing"><b>Placeholder:</b> billing model and pricing for each option, from the company's approved price list.</div></td></tr>
+        </tfoot>
+      </table>
+      <div class="spec-actions">
+        <a class="btn btn-primary" href="#start" data-cta="start">Start on a shared pool</a>
+        <a class="link" href="#capacity">Discuss reserved capacity</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="evidence" aria-labelledby="evi-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="evi-h">Customer proof and performance claims</h2>
+        <p>Customer stories and any comparison of speed or cost appear here once they are approved, each with its basis.</p>
+      </div>
+      <div class="evidence">
+        <div class="ph ev-proof" data-placeholder="customer proof">
+          <span class="big">Approved customer proof: a quote, a named team and what they run on Alpha.</span>
+          <span><b>Placeholder:</b> approved customer evidence. Nothing is published here until the customer has cleared it.</span>
+        </div>
+        <div class="ev-claims">
+          <h3>What a comparison has to state</h3>
+          <p class="muted">A speed or cost claim is published with the conditions it was measured under.</p>
+          <ul>
+            <li><span>1</span>The baseline it is compared with</li>
+            <li><span>2</span>The model, the request shape and the load</li>
+            <li><span>3</span>Where it ran: shared pool or reserved GPUs</li>
+            <li><span>4</span>When it was measured, and by whom</li>
+          </ul>
+          <div class="ph" data-placeholder="comparison basis"><b>Placeholder:</b> approved comparison basis for any performance or cost claim.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-h">Questions before you move traffic</h2>
+        <p>Migration first, then how it is run once it is live.</p>
+      </div>
+      <div class="faq">
+        <div class="faq-group">
+          <h3>Migration</h3>
+          <details open>
+            <summary>What changes in our code?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="ans">The API is OpenAI-compatible. An existing client points its base URL at <code class="mono">https://alpha.sh/v1</code>, uses an Alpha key and names a model from the Alpha catalogue.</div>
+          </details>
+          <details>
+            <summary>Can we bring our own fine-tuned model?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="ans">Yes. A custom model runs in Alpha's cloud or in your VPC.</div>
+          </details>
+          <details>
+            <summary>Can Alpha run inside our own environment?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="ans">Alpha runs in its managed cloud, in a customer's VPC, or self-hosted.<div class="ph" data-placeholder="deployment modes"><b>Placeholder:</b> supported deployment modes and their requirements.</div></div>
+          </details>
+        </div>
+        <div class="faq-group">
+          <h3>Operations</h3>
+          <details>
+            <summary>How is usage counted?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="ans">Serverless endpoints count tokens on shared pools. Dedicated endpoints count minutes on GPUs reserved for your organization.<div class="ph" data-placeholder="billing model and pricing"><b>Placeholder:</b> billing model and pricing.</div></div>
+          </details>
+          <details>
+            <summary>Who else uses the GPUs we reserve?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="ans">Dedicated endpoints run on reserved GPUs isolated to your organization.</div>
+          </details>
+          <details>
+            <summary>Where is the capacity?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="ans">Capacity is reserved in the US and the EU.<div class="ph" data-placeholder="regions"><b>Placeholder:</b> supported regions in detail.</div></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night final" id="start" aria-labelledby="fin-h">
+    <div class="wrap final-grid">
+      <div class="final-copy">
+        <h2 id="fin-h">Send a first request on a shared pool and reserve GPUs when traffic is steady</h2>
+        <p>Create a key, point your client at Alpha and send a test request. The console shows where it ran and what it used.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="console.html" data-cta="start">Start building</a>
+        </div>
+        <div class="ph on-night" data-placeholder="CTA destination" style="margin-top:16px"><b>Placeholder:</b> sign-up destination for Start building; it opens the console journey for now.</div>
+<pre class="code"><code>base_url=<span class="s">"https://alpha.sh/v1"</span></code></pre>
+      </div>
+
+      <form class="form" id="capacity" novalidate aria-labelledby="form-h">
+        <h3 id="form-h">Discuss reserved capacity</h3>
+        <p class="sub">Tell us what you plan to run. We reply to the work email you give.</p>
+        <div class="field" data-field="email">
+          <label for="f-email">Work email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email">
+          <p class="err-msg" id="e-email">Enter a work email so we can reply.</p>
+        </div>
+        <div class="field" data-field="company">
+          <label for="f-company">Company</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization" aria-describedby="e-company">
+          <p class="err-msg" id="e-company">Enter your company's name.</p>
+        </div>
+        <fieldset class="field" data-field="region">
+          <legend>Where should it run?</legend>
+          <div class="seg">
+            <label><input type="radio" name="region" value="us"><span>US</span></label>
+            <label><input type="radio" name="region" value="eu"><span>EU</span></label>
+            <label><input type="radio" name="region" value="both"><span>Both</span></label>
+          </div>
+          <p class="err-msg">Choose where the capacity should be.</p>
+        </fieldset>
+        <div class="field">
+          <label for="f-notes">What will run on it? <span style="font-weight:400;color:var(--night-dim)">Optional</span></label>
+          <textarea id="f-notes" name="notes"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Send</button>
+        </div>
+        <div class="form-state ok" id="sent" role="status"><b>Sent</b>We have your request and will reply to the work email you gave.</div>
+        <div class="form-state bad" id="notsent" role="alert"><b>Not sent</b>The request did not go through. Your answers are kept; try again in a moment.</div>
+        <div class="ph on-night" data-placeholder="form destination CTA destination">
+          <b>Placeholder:</b> where this form sends, and the sales route for reserved capacity.
+          <div class="state-links"><button type="button" data-preview="sent">See sent</button><button type="button" data-preview="notsent">See not sent</button></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="night foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-name">Alpha.sh</span>
+      <p>The performance layer for open intelligence.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul><li><a href="#platform">Platform</a></li><li><a href="#options">Run options</a></li><li><a href="console.html">Console</a></li></ul>
+    </div>
+    <div class="foot-col">
+      <h4>Start</h4>
+      <ul><li><a href="#start">Start building</a></li><li><a href="#capacity">Discuss capacity</a></li><li><a href="#faq">Questions</a></li></ul>
+    </div>
+    <div class="foot-col">
+      <h4>Console</h4>
+      <ul><li><a href="console.html#models">Models</a></li><li><a href="console.html#playground">Playground</a></li><li><a href="console.html#usage">Usage</a></li></ul>
+    </div>
+    <div class="foot-fine fine">
+      <span>Alpha.sh</span>
+      <span>Open-weight models on reserved US and EU capacity</span>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

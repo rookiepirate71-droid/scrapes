@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/854582bf0e6229c6bbec/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/854582bf0e6229c6bbec/index.html"><script data-fdbh="10">(function(){var ID="854582bf0e6229c6bbec",P="/frontierdesign/o/854582bf0e6229c6bbec/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longevity survey · Gravity Labs</title>
+<meta name="description" content="A short longevity survey from Gravity Labs. Your answers make an illustrative draft you can read, question and revise.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the survey</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#/intro" aria-label="Gravity Labs, back to the start">
+      <span class="brand-name">Gravity Labs</span>
+      <span class="hold hold-chip" data-placeholder="logo">Hold: logo</span>
+    </a>
+    <p class="where" aria-live="polite"><span class="where-k">Longevity survey</span><span class="where-v" id="where">Before you start</span></p>
+    <nav class="bar-nav" aria-label="Survey">
+      <a class="navlink" href="#/states">States</a>
+      <button class="btn btn-small" id="leave-open" type="button">Leave</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- 1. Intro -->
+<section class="screen" data-screen="intro" aria-labelledby="intro-h">
+  <div class="sheet-grid intro-top">
+    <p class="side-label">Survey and draft</p>
+    <div class="intro-main">
+      <h1 id="intro-h">Draft a longevity estimate from the answers you give, then revise it whenever you like</h1>
+      <p class="lede">This short survey from Gravity Labs turns a few answers into Draft A: a band of ages, read out in words, with how unsure it is and which answers shaped it. Change an answer later and Draft B shows what moved.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#/before">Start</a>
+        <a class="textlink" href="#/left/intro">Not now</a>
+      </div>
+    </div>
+    <aside class="slip" aria-labelledby="slip-h">
+      <h2 class="slip-h" id="slip-h">Your draft so far</h2>
+      <dl class="slip-rows">
+        <div><dt>Draft</dt><dd>None yet</dd></div>
+        <div><dt>Made from</dt><dd>No answers yet</dd></div>
+        <div><dt>Status</dt><dd>Illustrative result. An estimate to think with, never a fact about you.</dd></div>
+        <div><dt>Kept</dt><dd><span class="hold hold-inline" data-placeholder="retention">Hold: data retention and save behaviour</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <ol class="cells" aria-label="What to expect">
+    <li class="cell">
+      <span class="cell-no" aria-hidden="true">1</span>
+      <h3>What it asks</h3>
+      <p>A few questions about you, one at a time. Each one says whether it is required or optional, and optional ones can be skipped.</p>
+      <p class="hold" data-placeholder="questionnaire">Hold: the approved questionnaire, its question wording and answer options</p>
+    </li>
+    <li class="cell">
+      <span class="cell-no" aria-hidden="true">2</span>
+      <h3>How long it takes</h3>
+      <p>Stopping partway keeps your place for when you come back.</p>
+      <p class="hold" data-placeholder="effort">Hold: number of questions and time to finish, from the approved questionnaire</p>
+    </li>
+    <li class="cell">
+      <span class="cell-no" aria-hidden="true">3</span>
+      <h3>What you get</h3>
+      <p>A draft: a band of ages with a reading in words, how unsure it is, and which answers it used. Every draft keeps a record of what changed since the last one.</p>
+    </li>
+    <li class="cell">
+      <span class="cell-no" aria-hidden="true">4</span>
+      <h3>What it cannot do</h3>
+      <p>Tell you when you will die. It is not medical advice, and the method behind it has not been validated.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- 2. Participation and privacy -->
+<section class="screen" data-screen="before" aria-labelledby="before-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Before you start</p>
+    <div class="col-main">
+      <h2 class="h-screen" id="before-h">Two choices before the first draft</h2>
+      <p class="lede">Nothing here is final. Both choices can be changed later, and Leave, at the top of every screen, ends the survey at any point.</p>
+
+      <form class="form" id="before-form" novalidate>
+        <fieldset class="field">
+          <legend class="field-q">Where should your answers stay?</legend>
+          <div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="keep" value="visit" checked><span class="dot" aria-hidden="true"></span><span class="choice-t">For this visit only<span class="choice-s">Cleared when you leave or close the page</span></span></label>
+            <label class="choice"><input type="radio" name="keep" value="device"><span class="dot" aria-hidden="true"></span><span class="choice-t">On this device until I delete them<span class="choice-s">So you can come back to a draft and revise it</span></span></label>
+          </div>
+          <p class="hold" data-placeholder="retention-detail">Hold: how long answers are kept, where they are stored and who can see them, from the approved data retention and save behaviour</p>
+        </fieldset>
+
+        <fieldset class="field" id="understand-field">
+          <legend class="field-q">How to read the result</legend>
+          <label class="check"><input type="checkbox" name="understand" id="understand"><span class="box" aria-hidden="true"></span><span>I understand the result is an illustrative estimate made from my answers, and is not a prediction of when I will die</span></label>
+          <p class="msg" id="understand-msg" hidden><span class="mark mark-flag" aria-hidden="true"></span><span>Tick this box to continue, or leave without starting.</span></p>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Begin entry 1</button>
+          <a class="textlink" href="#/left/before">Leave without starting</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Survey: one reusable question component -->
+<section class="screen" data-screen="entry" aria-labelledby="q-label" hidden>
+  <div class="sheet-grid entry-grid">
+    <div class="entry-side">
+      <p class="entry-no" aria-hidden="true"><span id="q-num">1</span></p>
+      <p class="entry-of" id="q-of">of 4</p>
+    </div>
+
+    <div class="col-main entry-main">
+      <div class="progress" aria-label="Progress">
+        <ol class="ticks" id="ticks"></ol>
+        <p class="progress-t" id="progress-t">Entry 1 of 4</p>
+      </div>
+
+      <form class="form" id="q-form" novalidate>
+        <p class="need" id="q-need"><span class="mark mark-filled" aria-hidden="true"></span><span>Required</span></p>
+        <h2 class="q-label" id="q-label">Question 1</h2>
+        <p class="hold" data-placeholder="questionnaire-item" id="q-hold">Hold: approved question wording</p>
+        <p class="q-help" id="q-help">Choose one.</p>
+
+        <div class="q-body" id="q-body"></div>
+
+        <p class="msg" id="q-msg" role="alert" hidden><span class="mark mark-flag" aria-hidden="true"></span><span id="q-msg-t"></span></p>
+
+        <div class="actions actions-bar" id="q-actions">
+          <button class="btn" type="button" id="q-back">Back</button>
+          <button class="btn" type="button" id="q-skip" hidden>Skip this question</button>
+          <button class="btn btn-primary" type="submit" id="q-next">Continue</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="schedule" aria-labelledby="sched-h">
+      <details class="sched-details" id="sched-details" open>
+        <summary class="sched-sum"><span id="sched-h">Your answers</span><span class="sched-count" id="sched-count"></span></summary>
+        <p class="demo-label">Demo answers</p>
+        <ol class="sched" id="sched" data-demo></ol>
+        <p class="sched-note">Tap an entry to go back to it. Every other answer stays as it is.</p>
+      </details>
+    </aside>
+  </div>
+</section>
+
+<!-- 4. Review -->
+<section class="screen" data-screen="review" aria-labelledby="review-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Review</p>
+    <div class="col-wide">
+      <h2 class="h-screen" id="review-h">Check your answers before <span id="review-draft">Draft A</span></h2>
+      <p class="lede" id="review-lede">Each line is one entry. Edit any of them; the others stay as they are.</p>
+      <p class="demo-label">Demo answers</p>
+      <table class="table" data-demo>
+        <thead><tr><th scope="col">No.</th><th scope="col">Entry</th><th scope="col">Your answer</th><th scope="col">State</th><th scope="col"><span class="sr">Edit</span></th></tr></thead>
+        <tbody id="review-rows"></tbody>
+      </table>
+      <p class="msg" id="review-msg" role="alert" hidden><span class="mark mark-flag" aria-hidden="true"></span><span id="review-msg-t"></span></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="make-draft">Make Draft A</button>
+        <a class="textlink" href="#/entry/1">Back to entry 1</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Processing and its recoverable error -->
+<section class="screen" data-screen="making" aria-labelledby="making-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Making the draft</p>
+    <div class="col-main">
+      <h2 class="h-screen" id="making-h">Making <span class="making-draft">Draft A</span></h2>
+      <p class="lede">This takes a few seconds. Stopping returns to your answers with nothing lost.</p>
+      <div class="meter" role="progressbar" aria-label="Making the draft" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="meter"><span class="meter-fill" id="meter-fill"></span></div>
+      <ol class="steps" id="steps">
+        <li data-step="1"><span class="mark" aria-hidden="true"></span><span class="step-t">Reading your answers</span><span class="step-s">Waiting</span></li>
+        <li data-step="2"><span class="mark" aria-hidden="true"></span><span class="step-t">Applying the method</span><span class="step-s">Waiting</span></li>
+        <li data-step="3"><span class="mark" aria-hidden="true"></span><span class="step-t">Writing the draft in words</span><span class="step-s">Waiting</span></li>
+      </ol>
+      <div class="actions"><button class="btn" type="button" id="making-stop">Stop and go back to my answers</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-screen="unavailable" aria-labelledby="unavail-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Making the draft</p>
+    <div class="col-main">
+      <h2 class="h-screen" id="unavail-h"><span class="making-draft">Draft A</span> could not be made just now</h2>
+      <p class="lede">The calculation is unavailable at the moment. Your answers are still here, exactly as you left them, and trying again will not ask for them twice.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="retry">Try again</button>
+        <a class="btn" href="#/review">Back to my answers</a>
+      </div>
+      <p class="fine">If it keeps failing, leave and come back later; your answers stay where you chose to keep them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Result -->
+<section class="screen" data-screen="result" aria-labelledby="result-h" hidden>
+  <div class="block" data-demo>
+    <dl class="title-block" aria-label="About this draft">
+      <div class="tb-cell tb-draft"><dt>Draft</dt><dd id="tb-draft">A</dd></div>
+      <div class="tb-cell"><dt>Made from</dt><dd id="tb-made">3 of 4 answers</dd></div>
+      <div class="tb-cell"><dt>Status</dt><dd>Illustrative result</dd></div>
+      <div class="tb-cell"><dt>Method</dt><dd><span class="hold hold-inline" data-placeholder="method">Hold: prediction method and validation</span></dd></div>
+    </dl>
+
+    <div class="sheet-grid result-grid">
+      <p class="side-label">Reading</p>
+      <div class="col-main">
+        <h2 class="h-reading" id="result-h">This draft sketches a long life ending somewhere in a wide band of ages. It is a prompt for thought, drawn from the answers you gave, and it says nothing certain about you.</h2>
+
+        <figure class="band" aria-labelledby="band-cap">
+          <svg class="band-svg" id="band-svg" viewBox="0 0 640 120" role="img" aria-labelledby="band-cap"></svg>
+          <figcaption id="band-cap" class="band-cap">Band of ages for <span class="band-name">Draft A</span>: from <strong id="band-lo">age 78</strong> to <strong id="band-hi">age 93</strong>. The middle carries no special weight.</figcaption>
+        </figure>
+
+        <div class="changed" id="changed" hidden>
+          <h3 class="h-small">What changed since <span id="changed-from">Draft A</span></h3>
+          <p id="changed-t"></p>
+        </div>
+      </div>
+
+      <div class="col-side read-notes">
+        <h3 class="h-small">Why the band is this wide</h3>
+        <ul class="list" id="why-wide"></ul>
+        <h3 class="h-small">How to read it</h3>
+        <ul class="list">
+          <li>Read the words first and the ages second.</li>
+          <li>A narrower band means the answers agreed with each other more, not that the draft knows more about you.</li>
+          <li>If an answer was a guess, change it and compare the drafts.</li>
+        </ul>
+        <h3 class="h-small">What it cannot tell you</h3>
+        <p>A date, a cause, or anything a clinician would tell you after seeing you.</p>
+      </div>
+    </div>
+
+    <div class="sheet-grid used-grid">
+      <p class="side-label">Inputs</p>
+      <div class="col-wide">
+        <h3 class="h-sub">Which answers informed it</h3>
+        <p class="demo-label">Demo answers</p>
+        <table class="table">
+          <thead><tr><th scope="col">No.</th><th scope="col">Entry</th><th scope="col">Your answer</th><th scope="col">Used in this draft</th><th scope="col"><span class="sr">Edit</span></th></tr></thead>
+          <tbody id="used-rows"></tbody>
+        </table>
+        <p class="legend"><span class="lg"><span class="mark mark-filled" aria-hidden="true"></span>Used</span><span class="lg"><span class="mark mark-skip" aria-hidden="true"></span>Not used, skipped</span><span class="lg"><span class="mark" aria-hidden="true"></span>Not used, no answer</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-grid holds-grid">
+    <p class="side-label">Pending</p>
+    <div class="col-wide holds-two">
+      <p class="hold" data-placeholder="result-language">Hold: approved result language. Exact date, range or scenario framing is still to be decided; if a calendar date is kept, it must be framed as hypothetical and explained.</p>
+      <p class="hold" data-placeholder="methodology">Hold: prediction method and its validation, and how each answer moves the band</p>
+    </div>
+  </div>
+
+  <div class="sheet-grid next-grid">
+    <p class="side-label">Next</p>
+    <div class="col-wide">
+      <h3 class="h-sub">What you can do now</h3>
+      <div class="actions actions-wrap">
+        <a class="btn btn-primary" href="#/review/revise">Revise an answer</a>
+        <a class="btn" href="#/revisions" id="compare-link">Compare drafts</a>
+        <a class="btn" href="#/left/done">Return to the app</a>
+        <button class="btn btn-small btn-quietline" type="button" id="delete-open">Delete my answers and drafts</button>
+      </div>
+      <p class="hold" data-placeholder="save-share">Hold: save and share. Whether sharing is wanted is undecided; any share card would leave out every health answer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6b. Revisions: compare drafts -->
+<section class="screen" data-screen="revisions" aria-labelledby="rev-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Revisions</p>
+    <div class="col-wide">
+      <h2 class="h-screen" id="rev-h">Compare your drafts</h2>
+      <p class="lede">Each draft keeps the answers it was made from. Pick two to see what moved.</p>
+      <form class="compare" id="compare-form">
+        <label>From <select id="cmp-a"></select></label>
+        <label>To <select id="cmp-b"></select></label>
+      </form>
+      <div data-demo>
+        <p class="demo-label">Illustrative result</p>
+        <svg class="band-svg band-compare" id="cmp-svg" viewBox="0 0 640 170" role="img" aria-labelledby="cmp-cap"></svg>
+        <p class="band-cap" id="cmp-cap"></p>
+        <table class="table">
+          <thead><tr><th scope="col">Draft</th><th scope="col">Made from</th><th scope="col">Band</th><th scope="col">Change from the draft before</th></tr></thead>
+          <tbody id="rev-rows"></tbody>
+        </table>
+      </div>
+      <div class="actions"><a class="btn btn-primary" href="#/result">Back to the latest draft</a><a class="textlink" href="#/review/revise">Revise an answer</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Alternate: not enough information -->
+<section class="screen" data-screen="notenough" aria-labelledby="ne-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Not enough yet</p>
+    <div class="col-main">
+      <h2 class="h-screen" id="ne-h">There is not enough to make a draft yet</h2>
+      <p class="lede">A draft needs an answer to every required entry. Without them it would be a guess with nothing behind it, so no band is drawn.</p>
+      <p class="demo-label">Demo answers</p>
+      <ul class="list list-ruled" id="ne-list" data-demo></ul>
+      <div class="actions"><a class="btn btn-primary" href="#/entry/2" id="ne-go">Answer entry 2</a><a class="textlink" href="#/review">See all answers</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Alternate: interrupted session -->
+<section class="screen" data-screen="resume" aria-labelledby="resume-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Welcome back</p>
+    <div class="col-main">
+      <h2 class="h-screen" id="resume-h">You stopped partway through</h2>
+      <p class="lede">Your earlier answers are still on this device. Pick up at the entry you were on, or clear them and start again.</p>
+      <p class="demo-label">Demo answers</p>
+      <ul class="list list-ruled" id="resume-list" data-demo></ul>
+      <div class="actions"><a class="btn btn-primary" href="#/entry/3" id="resume-go">Resume at entry 3</a><button class="btn" type="button" id="resume-clear">Clear answers and start again</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Left the flow -->
+<section class="screen" data-screen="left" aria-labelledby="left-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">Left</p>
+    <div class="col-main">
+      <h2 class="h-screen" id="left-h">You have left the survey</h2>
+      <p class="lede" id="left-t">Nothing was kept.</p>
+      <p class="hold" data-placeholder="return-destination">Hold: where Return to the app leads, from the decision on how this feature relates to the product it ships in</p>
+      <div class="actions"><a class="btn btn-primary" href="#/intro">Start again</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- State map -->
+<section class="screen" data-screen="states" aria-labelledby="states-h" hidden>
+  <div class="sheet-grid">
+    <p class="side-label">State map</p>
+    <div class="col-wide">
+      <h2 class="h-screen" id="states-h">Every frame and state of the flow</h2>
+      <p class="lede">Open any row to see that frame with demo answers filled in. Alternate states open on the frame where they happen.</p>
+      <h3 class="h-sub">Core frames</h3>
+      <ol class="map">
+        <li><a href="#/intro"><span class="map-no">1</span><span class="map-t">Intro</span><span class="map-s">Purpose, effort, what is asked, limits</span></a></li>
+        <li><a href="#/before"><span class="map-no">2</span><span class="map-t">Before you start</span><span class="map-s">Where answers stay, how to read the result, a way out</span></a></li>
+        <li><a href="#/state/single"><span class="map-no">3</span><span class="map-t">Entry: single choice</span><span class="map-s">Required, with progress and your answers beside it</span></a></li>
+        <li><a href="#/state/numeric"><span class="map-no">4</span><span class="map-t">Entry: numeric</span><span class="map-s">Typed number with steppers</span></a></li>
+        <li><a href="#/state/optional"><span class="map-no">5</span><span class="map-t">Entry: optional</span><span class="map-s">Skip this question sits beside Continue</span></a></li>
+        <li><a href="#/state/review"><span class="map-no">6</span><span class="map-t">Review</span><span class="map-s">Every answer with an edit link</span></a></li>
+        <li><a href="#/state/making"><span class="map-no">7</span><span class="map-t">Making the draft</span><span class="map-s">Bounded steps and a way to stop</span></a></li>
+        <li><a href="#/state/result"><span class="map-no">8</span><span class="map-t">Result: Draft A</span><span class="map-s">Reading, band, limits, inputs used</span></a></li>
+        <li><a href="#/state/revised"><span class="map-no">9</span><span class="map-t">Result: Draft B and compare</span><span class="map-s">What changed after a revision</span></a></li>
+      </ol>
+      <h3 class="h-sub">Alternate states</h3>
+      <ol class="map">
+        <li><a href="#/state/incomplete"><span class="map-no">a</span><span class="map-t">Incomplete input</span><span class="map-s">Continue pressed on a required entry with no answer</span></a></li>
+        <li><a href="#/state/invalid"><span class="map-no">b</span><span class="map-t">Invalid value</span><span class="map-s">A number outside the accepted range</span></a></li>
+        <li><a href="#/state/skipped"><span class="map-no">c</span><span class="map-t">Skipped optional question</span><span class="map-s">Marked skipped in review and not used in the draft</span></a></li>
+        <li><a href="#/state/interrupted"><span class="map-no">d</span><span class="map-t">Interrupted session</span><span class="map-s">Coming back after leaving partway</span></a></li>
+        <li><a href="#/state/unavailable"><span class="map-no">e</span><span class="map-t">Calculation unavailable</span><span class="map-s">The draft fails; answers are kept</span></a></li>
+        <li><a href="#/state/not-enough"><span class="map-no">f</span><span class="map-t">Not enough information</span><span class="map-s">A required answer is missing, so no band is drawn</span></a></li>
+        <li><a href="#/state/delete"><span class="map-no">g</span><span class="map-t">Delete answers</span><span class="map-s">Confirmation before anything is removed</span></a></li>
+      </ol>
+      <h3 class="h-sub">Copy still to come</h3>
+      <ul class="list list-ruled">
+        <li class="hold" data-placeholder="copy-questionnaire">Hold: questionnaire wording, answer options, accepted ranges and units</li>
+        <li class="hold" data-placeholder="copy-result">Hold: approved result language, including the interpretation lines and the limits</li>
+        <li class="hold" data-placeholder="copy-method">Hold: method summary and validation statement</li>
+        <li class="hold" data-placeholder="copy-audience">Hold: intended audience, language and eligibility</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="dialog" id="leave-dialog" aria-labelledby="leave-h">
+  <form method="dialog" class="dialog-in">
+    <h2 class="h-sub" id="leave-h">Leave the survey?</h2>
+    <p>Keep your answers on this device to come back to them, or delete them now.</p>
+    <div class="actions actions-col">
+      <button class="btn" value="keep">Keep my answers and leave</button>
+      <button class="btn" value="delete">Delete my answers and leave</button>
+      <button class="btn btn-primary" value="stay">Stay</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-h">
+  <form method="dialog" class="dialog-in">
+    <h2 class="h-sub" id="delete-h">Delete your answers and drafts?</h2>
+    <p>This removes every answer and every draft from this device. It cannot be undone.</p>
+    <div class="actions actions-col">
+      <button class="btn btn-danger" value="delete">Delete everything</button>
+      <button class="btn btn-primary" value="cancel">Keep them</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

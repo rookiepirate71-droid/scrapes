@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/47e3853108bc98cb484c/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/47e3853108bc98cb484c/index.html"><script data-fdbh="10">(function(){var ID="47e3853108bc98cb484c",P="/frontierdesign/o/47e3853108bc98cb484c/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha.sh: the performance layer for open intelligence</title>
+<meta name="description" content="Alpha.sh runs open-weight models on reserved US and EU capacity, behind an OpenAI-compatible API.">
+<meta name="theme-color" content="#F3F4F6">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" data-placeholder="logo" aria-label="Alpha.sh home (logo placeholder)">Alpha.sh <small>logo placeholder</small></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#path">Platform</a>
+      <a href="console.html">Console</a>
+      <a href="#deploy">Deployment</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-cta">
+      <a class="link" href="#contact">Discuss capacity</a>
+      <a class="btn btn-primary btn-sm" href="console.html">Start building</a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet-head">
+    <span class="wordmark" data-placeholder="logo">Alpha.sh <small>logo placeholder</small></span>
+    <button class="menu-btn" type="button" data-close style="display:inline-flex">Close</button>
+  </div>
+  <ul>
+    <li><a href="#path"><span>platform</span><small>model to production, the stack</small></a></li>
+    <li><a href="console.html"><span>console</span><small>models, playground, usage</small></a></li>
+    <li><a href="#deploy"><span>deployment</span><small>serverless, dedicated, custom</small></a></li>
+    <li><a href="#faq"><span>questions</span><small>migration and operations</small></a></li>
+  </ul>
+  <div class="sheet-cta">
+    <a class="btn btn-primary" href="console.html">Start building</a>
+    <a class="btn btn-quiet" href="#contact">Discuss reserved capacity</a>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="hero night ruled" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1">The performance layer for open intelligence.</h1>
+    <div class="hero-band">
+      <div>
+        <p class="lead"><strong>Open-weight models on reserved US and EU capacity.</strong> Point your OpenAI-compatible client at a new base URL, then follow each request from the first call to usage.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="console.html">Start building</a>
+          <a class="btn btn-quiet" href="#contact">Discuss reserved capacity</a>
+        </div>
+      </div>
+
+      <figure class="fig" data-demo aria-label="One sample request, from base URL to usage">
+        <div class="fig-cap">
+          <span class="mono">[ fig. 1 ] one request</span>
+          <span class="demo-tag">Demo data</span>
+        </div>
+        <div class="pane">
+<pre class="code"><code><span class="k">client</span> = OpenAI(
+    base_url=<mark>"https://alpha.sh/v1"</mark>,
+    api_key=os.environ[<span class="s">"ALPHA_API_KEY"</span>])</code></pre>
+        </div>
+        <div class="scrub">
+          <div class="ticks" id="ticks" role="slider" tabindex="0" aria-label="Follow the request" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Model"></div>
+          <div class="scrub-labels" id="scrub-labels">
+            <button type="button" data-step="0">model</button>
+            <button type="button" data-step="1">key</button>
+            <button type="button" data-step="2">request</button>
+            <button type="button" data-step="3">response</button>
+            <button type="button" data-step="4">status</button>
+            <button type="button" data-step="5">usage</button>
+          </div>
+        </div>
+        <dl class="readout" aria-live="polite">
+          <dt>Request</dt><dd><code class="trace-id">req_8f3kq2</code></dd>
+          <dt>Now</dt><dd class="swap" id="readout">Picked <code>demo/chat-small</code> in the catalogue</dd>
+        </dl>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-surface ruled" id="path" aria-labelledby="path-h">
+  <div class="wrap">
+    <h2 class="h2" id="path-h">From a model in the catalogue to traffic in production. <span>The request you send first is the one you trace last.</span></h2>
+    <div class="ruler" aria-hidden="false">
+      <div class="ruler-line" id="ruler-line" aria-hidden="true"><span class="dot"></span></div>
+      <ol class="stops">
+        <li><span class="n">01</span><h3>Choose a model</h3><p>Browse the catalogue of open-weight models, or register your own fine-tune.</p><a class="link" href="console.html#models">Model catalogue</a></li>
+        <li><span class="n">02</span><h3>Create a key</h3><p>Make an API credential in the console. Its lifecycle is shown as a proposal.</p><a class="link" href="console.html#credentials">API credentials</a></li>
+        <li><span class="n">03</span><h3>Change the base URL</h3><p>Keep the OpenAI-compatible client you have and set <code>base_url</code> to <code>https://alpha.sh/v1</code>.</p><a class="link" href="console.html#credentials">Quickstart</a></li>
+        <li><span class="n">04</span><h3>Send a test request</h3><p>From the playground or from your own code, with the same model and key.</p><a class="link" href="console.html#playground">Playground</a></li>
+        <li><span class="n">05</span><h3>Read the status</h3><p>Success, invalid credentials, rate limits and capacity limits each get their own state.</p><a class="link" href="console.html#playground">Response states</a></li>
+        <li><span class="n">06</span><h3>Trace it into usage</h3><p>Find the request by its id, next to the model and endpoint that served it.</p><a class="link" href="console.html#usage">Usage and performance</a></li>
+      </ol>
+    </div>
+    <p class="after-ruler">Ready for production traffic? <a class="link" href="#deploy">Choose serverless, dedicated or custom capacity</a></p>
+  </div>
+</section>
+
+<section class="sec ruled" id="example" aria-labelledby="ex-h">
+  <div class="wrap">
+    <h2 class="h2" id="ex-h">What one request looks like. <span>The code you send, the answer you get, the usage row it leaves.</span></h2>
+    <div class="example" data-demo>
+      <div class="example-bar">
+        <div class="tabs" role="tablist" aria-label="Request view">
+          <button role="tab" aria-selected="true" aria-controls="ex-pane" data-view="request">Request</button>
+          <button role="tab" aria-selected="false" aria-controls="ex-pane" data-view="response">Response</button>
+          <button role="tab" aria-selected="false" aria-controls="ex-pane" data-view="usage">In usage</button>
+        </div>
+        <div class="toggle" id="lang" role="group" aria-label="Language">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-lang="py">Python</button>
+          <button type="button" aria-pressed="false" data-lang="curl">curl</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="pane" id="ex-pane" role="tabpanel">
+          <div class="pane-bar"><span class="mono" id="ex-file">request.py</span><span class="demo-tag">Demo data</span></div>
+          <pre class="code" id="ex-code"></pre>
+        </div>
+        <div class="card" id="ex-card">
+          <h3>Response</h3>
+          <p class="big"><span class="st st-ok">200</span></p>
+          <dl>
+            <dt>Request id</dt><dd><code class="trace-id">req_8f3kq2</code></dd>
+            <dt>Model</dt><dd><code>demo/chat-small</code></dd>
+            <dt>Endpoint</dt><dd>Serverless</dd>
+            <dt>Tokens in, out</dt><dd>24, 61</dd>
+            <dt>Time to first token</dt><dd>180 ms</dd>
+          </dl>
+          <p class="row-hl">Listed in usage at 14:02:11 under <code class="trace-id">req_8f3kq2</code></p>
+        </div>
+      </div>
+      <div class="example-foot">
+        <a class="btn btn-quiet btn-sm" href="console.html#playground">Open it in the playground</a>
+        <span>Sample code and figures. Model names, regions and prices will come from Alpha's own catalogue.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec night ruled" id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <h2 class="h2" id="stack-h">One platform, from compute to API delivery. <span>The stack, in Alpha's own terms.</span></h2>
+    <div class="stack">
+      <ol class="layers" aria-label="Platform layers, from the request's entry to the hardware">
+        <li><span class="ln">01</span><span class="lname">Gateway</span></li>
+        <li><span class="ln">02</span><span class="lname">Orchestration</span></li>
+        <li><span class="ln">03</span><span class="lname">Serving</span></li>
+        <li><span class="ln">04</span><span class="lname">Cache and transport</span></li>
+        <li><span class="ln">05</span><span class="lname">Trust and telemetry</span></li>
+        <li><span class="ln">06</span><span class="lname">Hardware</span></li>
+      </ol>
+      <div class="stack-side">
+        <p><strong>Reserved capacity in the US and EU.</strong> Alpha runs open-weight models for its customers, with one inference platform spanning the hardware up to the API your code calls.</p>
+        <p>The line through the layers is the path of a request like <code class="trace-id">req_8f3kq2</code>. What it records along the way shows up in the console.</p>
+        <div class="runs">
+          <div><b>Managed cloud</b><small>Alpha operates it</small></div>
+          <div><b>Your VPC</b><small>inside your network</small></div>
+          <div><b>Self-hosted</b><small>on your own hardware</small></div>
+        </div>
+        <div class="ph" data-placeholder="regions and deployment modes"><b>Placeholder: supported regions and deployment modes</b>The detailed list of regions and modes, from Alpha's own dataset.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ruled" id="evidence" aria-labelledby="ev-h">
+  <div class="wrap">
+    <h2 class="h2" id="ev-h">Proof from teams running production traffic. <span>Every claim will carry the basis it was measured on.</span></h2>
+    <div class="evidence">
+      <div class="ph proof" data-placeholder="customer proof">
+        <p class="q">An approved customer quote, with the team's name, workload and logo.</p>
+        <div><b>Placeholder: approved customer proof</b>Customer names, logos and quotes are not cleared yet.</div>
+      </div>
+      <div class="claim">
+        <h3>Speed and cost comparisons</h3>
+        <p>Each comparison will be published with its basis next to it.</p>
+        <dl data-placeholder="comparison basis">
+          <dt>Claim</dt><dd><span class="ph-inline">Placeholder: approved comparison basis</span></dd>
+          <dt>Compared with</dt><dd>Provider or setup used as the baseline</dd>
+          <dt>Workload</dt><dd>Model, prompt and output lengths, concurrency</dd>
+          <dt>Measured on</dt><dd>Hardware, region and date of the run</dd>
+          <dt>Method</dt><dd>Who ran it and how to reproduce it</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-surface ruled" id="deploy" aria-labelledby="dep-h">
+  <div class="wrap">
+    <h2 class="h2" id="dep-h">Capacity that fits the traffic. <span>Start on shared pools, reserve GPUs when load settles, or bring your own model.</span></h2>
+    <div class="picker">
+      <div>
+        <span class="q" id="q1">Which model will you run?</span>
+        <div class="toggle" role="group" aria-labelledby="q1" data-q="model">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-v="catalogue">From the catalogue</button>
+          <button type="button" aria-pressed="false" data-v="own">Our own fine-tune</button>
+        </div>
+      </div>
+      <div>
+        <span class="q" id="q2">How should it be isolated?</span>
+        <div class="toggle" role="group" aria-labelledby="q2" data-q="iso">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-v="shared">Shared pools</button>
+          <button type="button" aria-pressed="false" data-v="reserved">Reserved GPUs</button>
+        </div>
+      </div>
+      <p class="st st-idle" id="fit-note" aria-live="polite">Suggested: Serverless endpoints</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare" id="compare">
+        <thead>
+          <tr><th scope="col"><span class="vh">Option</span></th>
+            <th scope="col" data-col="serverless" class="fit">Serverless endpoints<small>shared pools</small></th>
+            <th scope="col" data-col="dedicated">Dedicated endpoints<small>reserved GPUs</small></th>
+            <th scope="col" data-col="custom">Custom models<small>your fine-tune</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">What you get</th>
+            <td data-col="Serverless endpoints" class="fit">Shared pools with no infrastructure to manage</td>
+            <td data-col="Dedicated endpoints">GPUs reserved and isolated to your organization</td>
+            <td data-col="Custom models">Your own fine-tuned model, served by Alpha</td></tr>
+          <tr><th scope="row">Where it runs</th>
+            <td data-col="Serverless endpoints" class="fit">Alpha's managed cloud</td>
+            <td data-col="Dedicated endpoints">Alpha's managed cloud</td>
+            <td data-col="Custom models">Alpha's cloud or your VPC</td></tr>
+          <tr><th scope="row">Priced by</th>
+            <td data-col="Serverless endpoints" class="fit">Token</td>
+            <td data-col="Dedicated endpoints">Minute</td>
+            <td data-col="Custom models"><span class="ph-inline" data-placeholder="custom pricing basis">Placeholder: pricing basis</span></td></tr>
+          <tr><th scope="row">Next step</th>
+            <td data-col="Serverless endpoints" class="fit"><a class="btn btn-primary btn-sm" href="console.html#models">Start building</a></td>
+            <td data-col="Dedicated endpoints"><a class="btn btn-quiet btn-sm" href="#contact">Discuss reserved capacity</a></td>
+            <td data-col="Custom models"><a class="btn btn-quiet btn-sm" href="#contact">Discuss reserved capacity</a></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4"><div class="ph" data-placeholder="billing and pricing"><b>Placeholder: billing model and pricing</b>Rates per token and per minute, plan terms and limits, from Alpha's own pricing.</div></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec ruled" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 class="h2" id="faq-h">Moving over, and running it. <span>Migration and operations.</span></h2>
+    <div class="faq">
+      <details open>
+        <summary>What changes in our code?</summary>
+        <div class="a"><p>The base URL. The API is OpenAI-compatible, so a client that already speaks it points at <code>https://alpha.sh/v1</code> and keeps everything else. Model names change to the ones in your catalogue.</p></div>
+      </details>
+      <details>
+        <summary>Which models can we run?</summary>
+        <div class="a"><p>Open-weight models from Alpha's catalogue, or your own fine-tuned model as a custom model.</p><span class="ph-inline" data-placeholder="model catalogue">Placeholder: current model catalogue and availability</span></div>
+      </details>
+      <details>
+        <summary>Where does inference run?</summary>
+        <div class="a"><p>On reserved capacity in the US and EU: in Alpha's managed cloud, in your VPC, or self-hosted.</p><span class="ph-inline" data-placeholder="regions">Placeholder: supported regions and deployment modes</span></div>
+      </details>
+      <details>
+        <summary>How do we find out what happened to a request?</summary>
+        <div class="a"><p>In the console journey, every response shows its request id, and the usage view lists that id beside the model and endpoint that served it. A failed request reads as invalid credentials, a rate limit or a capacity limit, each with its next step.</p></div>
+      </details>
+      <details>
+        <summary>What if we hit a rate or capacity limit?</summary>
+        <div class="a"><p>The console shows it as its own state, apart from credential errors, so the fix is clear: wait and retry, or move steady load to dedicated endpoints.</p><span class="ph-inline" data-placeholder="limits">Placeholder: rate limits and capacity terms</span></div>
+      </details>
+      <details>
+        <summary>How is it billed?</summary>
+        <div class="a"><p>Serverless endpoints are priced per token and dedicated endpoints per minute.</p><span class="ph-inline" data-placeholder="pricing">Placeholder: billing model and pricing</span></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-surface ruled" id="contact" aria-labelledby="final-h">
+  <div class="wrap final">
+    <div>
+      <h2 class="h2" id="final-h">Send the first request, then plan the capacity.</h2>
+      <p class="sec-lede">Start building in the console with a sample model, or tell us about the workload you want reserved.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="console.html">Start building</a>
+      </div>
+      <div class="ph" data-placeholder="CTA destinations"><b>Placeholder: CTA destinations</b>Start building opens the console journey here. The sign-up route and the sales route are not supplied yet.</div>
+    </div>
+
+    <form class="form" id="lead" novalidate>
+      <h3>Discuss reserved capacity</h3>
+      <p>We reply about capacity, regions and deployment options.</p>
+      <div class="two">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name">Add your name</p></div>
+        <div class="field"><label for="f-mail">Work email</label><input id="f-mail" name="mail" type="email" autocomplete="email" required><p class="err" id="e-mail">Add a work email we can reply to</p></div>
+      </div>
+      <div class="field"><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization" required><p class="err" id="e-co">Add your company</p></div>
+      <div class="field"><label for="f-kind">Deployment you are considering</label>
+        <select id="f-kind" name="kind" required>
+          <option value="">Choose one</option>
+          <option>Dedicated endpoints</option>
+          <option>Custom models</option>
+          <option>Serverless endpoints</option>
+          <option>Not sure yet</option>
+        </select><p class="err" id="e-kind">Choose a deployment, or Not sure yet</p></div>
+      <div class="field"><label for="f-notes">Workload <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label><textarea id="f-notes" name="notes"></textarea></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Request a capacity call</button>
+        <span class="ph-inline" data-placeholder="lead form destination">Placeholder: lead-form destination</span>
+      </div>
+      <div class="form-state ok" id="state-ok" role="status"><h4><span class="st st-ok">Request received</span></h4><p>Thanks. The capacity team will reply to the address you gave.</p></div>
+      <div class="form-state bad" id="state-bad" role="alert"><h4><span class="st st-err">Not sent</span></h4><p>The request could not reach the sales route. Your answers are kept; try again in a moment.</p></div>
+      <div class="preview"><span>Form states</span>
+        <div class="toggle" id="form-preview" role="group" aria-label="Preview form state">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-s="default">Default</button>
+          <button type="button" aria-pressed="false" data-s="invalid">Invalid</button>
+          <button type="button" aria-pressed="false" data-s="error">Error</button>
+          <button type="button" aria-pressed="false" data-s="success">Success</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="wordmark" data-placeholder="logo">Alpha.sh <small>logo placeholder</small></span>
+        <p style="margin-top:var(--s3);max-width:30ch">The performance layer for open intelligence.</p>
+      </div>
+      <div><h4>Platform</h4><ul><li><a href="#deploy">Serverless endpoints</a></li><li><a href="#deploy">Dedicated endpoints</a></li><li><a href="#deploy">Custom models</a></li><li><a href="#stack">The stack</a></li></ul></div>
+      <div><h4>Console</h4><ul><li><a href="console.html#overview">Overview</a></li><li><a href="console.html#models">Models</a></li><li><a href="console.html#playground">Playground</a></li><li><a href="console.html#usage">Usage</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="#contact">Discuss reserved capacity</a></li><li><a href="#faq">Migration questions</a></li></ul></div>
+    </div>
+    <div class="fine"><span>Alpha.sh</span><span>API base URL <code>https://alpha.sh/v1</code></span></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

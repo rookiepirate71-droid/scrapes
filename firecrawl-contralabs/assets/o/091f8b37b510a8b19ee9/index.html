@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/091f8b37b510a8b19ee9/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/091f8b37b510a8b19ee9/index.html"><script data-fdbh="10">(function(){var ID="091f8b37b510a8b19ee9",P="/frontierdesign/o/091f8b37b510a8b19ee9/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autology: continuous biologic telemetry and control</title>
+<meta name="description" content="Autology brings cells together into a living cluster, measures its biologic signal continually, and ends with a biochemical interrogation.">
+<meta name="theme-color" content="#F4F6F7">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Autology</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#mission">Mission</a>
+      <a href="#key">Reading the graph</a>
+      <a href="explore.html">Explore the graph</a>
+      <a href="science.html">Science</a>
+      <a href="about.html">Team</a>
+    </nav>
+    <a class="btn btn-line btn-sm head-cta" href="about.html#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- first screen: the mission line, and the graph stamped with its step and its status -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="display">Continuous biologic telemetry and control</h1>
+      <p class="lead">Cells are brought together into a living cluster. Its biologic signal is measured continually. A final biochemical interrogation codifies what was learned.</p>
+      <div class="actions">
+        <a class="btn btn-signal" href="explore.html">Explore the graph
+          <svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a class="link" href="#key">How to read it</a>
+      </div>
+    </div>
+
+    <figure class="hero-fig" data-demo>
+      <div class="fig-top">
+        <span class="fig-tag"><span class="no">Fig. 1</span><span>The cluster at the <b data-phase-name>Observe</b> step</span></span>
+        <span class="stamp">Illustrative data</span>
+      </div>
+      <div class="stage hero-stage">
+        <canvas id="hero-canvas" role="img" aria-label="Illustrative graph: about one hundred and seventy points in four coloured groups, joined by grey links. Orange marks travel along the links while the Observe step runs."></canvas>
+        <noscript><img crossorigin="anonymous" src="img/graph-static.svg" alt="Illustrative graph at the Observe step: four coloured groups of points joined by grey links"></noscript>
+        <div class="legend hero-legend" aria-label="Key">
+          <h4>Key</h4>
+          <dl>
+            <dt><span class="sw-dot"></span></dt><dd>Node: one entity in the dataset</dd>
+            <dt><span class="sw-line"></span></dt><dd>Link: a relation between two nodes</dd>
+            <dt><span class="sw-sq sw-a"></span><span class="sw-sq sw-b"></span><span class="sw-sq sw-c"></span><span class="sw-sq sw-d"></span></dt><dd>Colour: the node's group</dd>
+            <dt><span class="sw-size" style="width:5px;height:5px"></span><span class="sw-size" style="width:8px;height:8px"></span><span class="sw-size" style="width:12px;height:12px"></span></dt><dd>Size: how many links it has</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="ruler" data-ruler aria-label="Steps">
+        <input type="range" min="0" max="1000" value="500" aria-label="Move the graph through the three steps">
+        <div class="ruler-track"><div class="ruler-ticks" aria-hidden="true"></div><div class="ruler-head"></div></div>
+        <div class="ruler-steps">
+          <button type="button" data-step="0" aria-pressed="false"><span class="mono">1</span>Initiate</button>
+          <button type="button" data-step="1" aria-pressed="true"><span class="mono">2</span>Observe</button>
+          <button type="button" data-step="2" aria-pressed="false"><span class="mono">3</span>Understand</button>
+        </div>
+      </div>
+      <figcaption class="caption hero-cap">A synthetic graph drawn for this design. The ruler moves it through Autology's three steps.
+        <span class="ph-inline" data-placeholder="dataset">Placeholder: the real dataset, its schema and definitions</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- mission and biological context -->
+  <section id="mission" class="sec wrap mission" aria-labelledby="mission-title">
+    <h2 id="mission-title" class="statement mission-statement">Autology works with living cells over time. <span class="quiet">It brings them together, measures them continually, and examines them once at the end.</span></h2>
+    <figure class="loop-fig">
+      <div class="fig-top">
+        <span class="fig-tag"><span class="no">Fig. 2</span><span>The platform as a loop: a cluster is read, acted on, and finally examined</span></span>
+      </div>
+      <div class="stage diagram loop-stage">
+        <svg viewBox="0 0 1200 520" role="img" aria-labelledby="loop-t loop-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="loop-t">Platform diagram</title>
+        <desc id="loop-d">Three stages from left to right. Initiate: cells are brought together into a living cluster. Observe: biologic signal is measured continually; telemetry leaves the cluster and control returns to it. Understand: a final biochemical interrogation codifies insights. Labels for the signal, the control and the outputs are drafts awaiting approval.</desc>
+        <defs>
+          <marker id="lah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E1316"/></marker>
+          <marker id="lah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF8A00"/></marker>
+        </defs>
+        <!-- step ruler across the top -->
+        <g font-family="Archivo, sans-serif" font-size="15" fill="#0E1316">
+          <line x1="60" y1="64" x2="1140" y2="64" stroke="#0E1316"/>
+          <line x1="60" y1="52" x2="60" y2="64" stroke="#0E1316"/><line x1="420" y1="52" x2="420" y2="64" stroke="#0E1316"/><line x1="780" y1="52" x2="780" y2="64" stroke="#0E1316"/><line x1="1140" y1="52" x2="1140" y2="64" stroke="#0E1316"/>
+          <text x="60" y="40" font-weight="600">1  Initiate</text>
+          <text x="420" y="40" font-weight="600">2  Observe</text>
+          <text x="780" y="40" font-weight="600">3  Understand</text>
+        </g>
+        <!-- initiate: separate cells come together -->
+        <g fill="#5E6A75">
+          <circle cx="104" cy="196" r="7"/><circle cx="150" cy="150" r="7"/><circle cx="96" cy="282" r="7"/><circle cx="168" cy="318" r="7"/><circle cx="212" cy="176" r="7"/>
+        </g>
+        <path d="M206 250 C 240 250, 252 262, 276 262" fill="none" stroke="#0E1316" stroke-width="1.5" marker-end="url(#lah)"/>
+        <g fill="#2449D8">
+          <circle cx="330" cy="250" r="8"/><circle cx="350" cy="230" r="8"/><circle cx="352" cy="262" r="8"/><circle cx="328" cy="280" r="8"/><circle cx="306" cy="262" r="8"/><circle cx="310" cy="232" r="8"/><circle cx="332" cy="214" r="8"/><circle cx="370" cy="248" r="8"/>
+        </g>
+        <g font-family="Archivo, sans-serif" fill="#3D464D" font-size="14">
+          <text x="60" y="400">Cells are brought together</text>
+          <text x="60" y="420">into a living cluster.</text>
+        </g>
+        <!-- observe: telemetry out, control in -->
+        <circle cx="560" cy="250" r="64" fill="none" stroke="#0E1316" stroke-width="1"/>
+        <g fill="#2449D8"><circle cx="560" cy="250" r="8"/><circle cx="580" cy="232" r="8"/><circle cx="582" cy="266" r="8"/><circle cx="558" cy="284" r="8"/><circle cx="536" cy="266" r="8"/><circle cx="540" cy="234" r="8"/><circle cx="562" cy="216" r="8"/></g>
+        <path d="M624 228 C 654 200, 680 186, 716 182" fill="none" stroke="#FF8A00" stroke-width="2" marker-end="url(#lah-s)"/>
+        <path d="M716 322 C 680 318, 654 300, 624 272" fill="none" stroke="#0E1316" stroke-width="1.5" marker-end="url(#lah)"/>
+        <g font-family="Archivo, sans-serif" font-size="14" fill="#0E1316">
+          <text x="728" y="176" font-weight="600">Telemetry</text>
+          <text x="728" y="318" font-weight="600">Control</text>
+        </g>
+        <g data-placeholder="draft label: signal measured">
+          <rect x="728" y="184" width="104" height="26" fill="none" stroke="#5C6670" stroke-dasharray="3 3"/>
+          <text x="736" y="202" font-family="Fragment Mono, monospace" font-size="12" fill="#3D464D">draft: signal</text>
+        </g>
+        <g data-placeholder="draft label: control applied">
+          <rect x="728" y="326" width="104" height="26" fill="none" stroke="#5C6670" stroke-dasharray="3 3"/>
+          <text x="736" y="344" font-family="Fragment Mono, monospace" font-size="12" fill="#3D464D">draft: input</text>
+        </g>
+        <g font-family="Archivo, sans-serif" fill="#3D464D" font-size="14">
+          <text x="420" y="400">We continually measure</text>
+          <text x="420" y="420">biologic signal.</text>
+        </g>
+        <!-- understand: final interrogation -->
+        <path d="M640 250 C 720 250, 790 250, 850 250" fill="none" stroke="#0E1316" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#lah)"/>
+        <rect x="860" y="196" width="120" height="108" fill="#FFFFFF" stroke="#0E1316"/>
+        <g fill="#D9DEE2"><circle cx="892" cy="236" r="8"/><circle cx="920" cy="226" r="8"/><circle cx="946" cy="248" r="8"/><circle cx="910" cy="268" r="8"/></g>
+        <circle cx="920" cy="250" r="9" fill="#2449D8"/><circle cx="920" cy="250" r="14" fill="none" stroke="#0E1316" stroke-width="1.5"/>
+        <path d="M988 250 L 1036 250" fill="none" stroke="#0E1316" stroke-width="1.5" marker-end="url(#lah)"/>
+        <g data-placeholder="draft label: codified insights">
+          <rect x="1046" y="232" width="110" height="36" fill="none" stroke="#5C6670" stroke-dasharray="3 3"/>
+          <text x="1056" y="255" font-family="Fragment Mono, monospace" font-size="12" fill="#3D464D">draft: output</text>
+        </g>
+        <g font-family="Archivo, sans-serif" fill="#3D464D" font-size="14">
+          <text x="780" y="400">Final biochemical interrogation</text>
+          <text x="780" y="420">to codify insights.</text>
+        </g>
+        <g font-family="Fragment Mono, monospace" font-size="12" fill="#5C6670">
+          <text x="60" y="484">Words under each step are Autology's own. Dashed labels are drafts.</text>
+        </g>
+      </svg>
+      </div>
+    </figure>
+    <div class="mission-cols">
+      <div class="m-col">
+        <p class="m-no mono">1</p>
+        <h3 class="h3">Telemetry</h3>
+        <p class="body">Reading a living cluster while it lives. In Autology's words: we continually measure biologic signal.</p>
+        <ul class="hl">
+          <li>Belongs to the Observe step</li>
+          <li>What is measured <span class="ph-inline" data-placeholder>Placeholder: approved narrative</span></li>
+        </ul>
+      </div>
+      <div class="m-col">
+        <p class="m-no mono">2</p>
+        <h3 class="h3">Control</h3>
+        <p class="body">The public line pairs telemetry with control: the cluster is read, and something is done in return.</p>
+        <ul class="hl">
+          <li>Named in the public line</li>
+          <li>What is controlled <span class="ph-inline" data-placeholder>Placeholder: approved narrative</span></li>
+        </ul>
+      </div>
+      <div class="m-col m-ph">
+        <div data-placeholder="scientific narrative">
+          <span class="ph-label">Placeholder: approved scientific narrative</span>
+          What Autology measures and controls, why it matters, and the words for its diagrams come from the approved scientific narrative, which has not been supplied yet.
+        </div>
+        <a class="link" href="science.html">Science overview, in draft</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- the key before the picture -->
+  <section id="key" class="sec wrap key" aria-labelledby="key-title">
+    <div class="key-copy">
+      <h2 id="key-title" class="statement">Read the key before the picture</h2>
+      <p class="body">The graph is where Autology's data will be shown. Each view of it carries this key and a stamp that says whether the data is real, so it can be read before it is explored.</p>
+      <ol class="stops" aria-label="Guided highlight">
+        <li><a href="explore.html?guide=1"><span class="mono">1</span><span><b>Initiate</b> Watch the groups gather</span></a></li>
+        <li><a href="explore.html?guide=2"><span class="mono">2</span><span><b>Observe</b> Follow one node's links</span></a></li>
+        <li><a href="explore.html?guide=3"><span class="mono">3</span><span><b>Understand</b> Find the most connected node in each group</span></a></li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn-signal" href="explore.html?guide=1">Start the guided highlight</a>
+        <a class="link" href="explore.html#list">Read it as a list</a>
+      </div>
+    </div>
+    <figure class="key-fig" data-demo>
+      <div class="fig-top">
+        <span class="fig-tag"><span class="no">Fig. 3</span><span>One neighbourhood, enlarged</span></span>
+      </div>
+      <div class="stage key-stage" id="key-stage">
+        <svg class="key-lines" viewBox="0 0 760 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="key-art" aria-hidden="true"></div>
+        <div class="callout c-node" data-target="node"><b><span class="mono">a</span>Node</b><span>One synthetic entity here. Once the schema arrives: the entity the dataset defines.</span></div>
+        <div class="callout c-link" data-target="link"><b><span class="mono">b</span>Link</b><span>A relation between two nodes. Its meaning comes with the schema.</span></div>
+        <div class="callout c-colour" data-target="colour"><b><span class="mono">c</span>Colour</b><span>The node's group, one of four. The category field is still to be named.</span></div>
+        <div class="callout c-size" data-target="size"><b><span class="mono">d</span>Size</b><span>How many links a node has. A large node is a hub.</span></div>
+        <div class="callout c-stamp" data-target="stamp"><b><span class="mono">e</span>Status</b><span>Illustrative, real, simulated or live. Every view says which.</span></div>
+        <span class="stamp key-stamp">Illustrative data</span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- the graph view's controls, shown with the controls themselves -->
+  <section id="view" class="sec wrap view" aria-labelledby="view-title">
+    <h2 id="view-title" class="statement view-statement">The graph view keeps its controls few and its exit in sight. <span class="quiet">The story and the contact route are one click away, whatever is selected.</span></h2>
+    <div class="panels" data-demo>
+      <div class="panel">
+        <h3 class="panel-name">Search</h3>
+        <div class="widget" aria-hidden="true">
+          <div class="w-field"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.4"/></svg><span>n04</span><i class="caret"></i></div>
+          <div class="w-list">
+            <div class="w-row is-on"><span class="mono">n040</span><span><i class="sw-sq sw-a"></i>Group A</span></div>
+            <div class="w-row"><span class="mono">n041</span><span><i class="sw-sq sw-a"></i>Group A</span></div>
+            <div class="w-row"><span class="mono">n045</span><span><i class="sw-sq sw-a"></i>Group A</span></div>
+          </div>
+        </div>
+        <ul class="hl">
+          <li>Find a node by its id or its group</li>
+          <li>No match: a plain message and a reset</li>
+          <li>Matches also open as a list</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 class="panel-name">Selected node</h3>
+        <div class="widget" aria-hidden="true">
+          <div class="w-detail">
+            <p class="w-id"><span class="mono">n017</span><span class="sw-dot"></span></p>
+            <dl><dt>Group</dt><dd>Group A</dd><dt>Links</dt><dd class="mono">9</dd></dl>
+            <div class="w-chips"><span class="mono">n003</span><span class="mono">n021</span><span class="mono">n038</span></div>
+          </div>
+        </div>
+        <ul class="hl">
+          <li>Click a node to read it</li>
+          <li>Its neighbours stay lit while the rest dim</li>
+          <li>Escape clears the selection</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 class="panel-name">Zoom and reset</h3>
+        <div class="widget w-zoom" aria-hidden="true">
+          <p class="w-hint">Drag to pan. Pinch, or hold Ctrl and scroll, to zoom.</p>
+          <div class="w-tools"><span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="1.5"/></svg></span><span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="w-reset">Reset</span></div>
+        </div>
+        <ul class="hl">
+          <li>Plain scrolling always moves the page</li>
+          <li>Buttons work with a keyboard too</li>
+          <li>Reset brings the whole graph back</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 class="panel-name">Without the canvas</h3>
+        <div class="widget w-still" aria-hidden="true">
+          <img crossorigin="anonymous" src="img/graph-static-square.svg" alt="" width="96" height="96">
+          <div class="w-seg"><span class="is-on">Picture</span><span>List</span></div>
+        </div>
+        <ul class="hl">
+          <li>A still picture and a readable list</li>
+          <li>Reduced motion stops the travelling marks</li>
+          <li>On a phone, the graph waits for Explore</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- is the data real -->
+  <section id="status" class="sec wrap status" aria-labelledby="status-title">
+    <div class="status-copy">
+      <h2 id="status-title" class="statement">Is the data real?</h2>
+      <p class="body">A view of the graph is always in one of four states, and it says which. On this site today every view is illustrative.</p>
+    </div>
+    <ol class="modes" aria-label="Data status">
+      <li class="mode is-now" aria-current="true">
+        <span class="mode-mark" aria-hidden="true"></span>
+        <h3>Illustrative</h3>
+        <p>Synthetic, drawn for this design. Not a measurement.</p>
+        <p class="mode-where">In use now</p>
+      </li>
+      <li class="mode">
+        <h3>Real</h3>
+        <p>Recorded data from Autology's work, with its schema and definitions.</p>
+        <p class="mode-where">Waits on the dataset</p>
+      </li>
+      <li class="mode">
+        <h3>Simulated</h3>
+        <p>Produced by a model, and labelled with the model that made it.</p>
+        <p class="mode-where">If Autology chooses to show it</p>
+      </li>
+      <li class="mode">
+        <h3>Live</h3>
+        <p>Read from a running system, with the time of the last update.</p>
+        <p class="mode-where">Waits on the integration</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- the approach, set as a timetable -->
+  <section id="approach" class="sec wrap approach" aria-labelledby="approach-title">
+    <div class="approach-head">
+      <h2 id="approach-title" class="statement">Initiate, observe, understand</h2>
+      <p class="body">Autology's three public steps, in its own words, beside what the graph does at each one.</p>
+    </div>
+    <div class="approach-table">
+      <table class="tt">
+        <thead>
+          <tr><th scope="col">Step</th><th scope="col">In Autology's words</th><th scope="col">In the graph</th><th scope="col"><span class="vh">Picture at this step</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="mono step-no">1</span><b class="step-name">Initiate</b></td>
+            <td class="quote">Cells are brought together into a living cluster.</td>
+            <td>Points gather from scattered places into four groups.<a class="row-link" href="explore.html?step=initiate">Open the graph at this step</a></td>
+            <td class="thumb" data-demo><div data-thumb="0.07"></div></td>
+          </tr>
+          <tr>
+            <td><span class="mono step-no">2</span><b class="step-name">Observe</b></td>
+            <td class="quote">We continually measure biologic signal.</td>
+            <td>Links appear, and small orange marks travel along them for as long as the step runs.<a class="row-link" href="explore.html?step=observe">Open the graph at this step</a></td>
+            <td class="thumb" data-demo><div data-thumb="0.5"></div></td>
+          </tr>
+          <tr>
+            <td><span class="mono step-no">3</span><b class="step-name">Understand</b></td>
+            <td class="quote">Final biochemical interrogation to codify insights.</td>
+            <td>The most connected node in each group is ringed and listed; the rest fade back.<a class="row-link" href="explore.html?step=understand">Open the graph at this step</a></td>
+            <td class="thumb" data-demo><div data-thumb="0.95"></div></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="foot"><td colspan="4">The second column quotes Autology's public site. The third describes the synthetic graph, labelled illustrative data wherever it appears.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact-cta" class="sec wrap cta" aria-labelledby="cta-title">
+    <div class="cta-main">
+      <h2 id="cta-title" class="display cta-title">Work with the team</h2>
+      <p class="lead">For scientific collaborators and technical hires.</p>
+      <div class="actions">
+        <a class="btn btn-ink" href="about.html#contact">Contact the team</a>
+        <a class="link" href="science.html">Read the science overview</a>
+      </div>
+    </div>
+    <div class="cta-side">
+      <div data-placeholder="conversion action">
+        <span class="ph-label">Placeholder: contact destination</span>
+        The way to reach Autology (a form, an address or a booking route) is still to be chosen, and the audience is still to be confirmed.
+      </div>
+      <ul class="hl next">
+        <li><a href="science.html">Science: what is measured, and why it matters</a></li>
+        <li><a href="about.html">Team and contact</a></li>
+        <li><a href="explore.html">The graph in full view</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-name">Autology</p>
+      <p class="small">Continuous biologic telemetry and control.</p>
+      <div class="foot-ph" data-placeholder="logo"><span class="ph-label">Placeholder: logo</span>Brand assets are not supplied yet, so the name is set in plain type.</div>
+    </div>
+    <ul aria-label="Site">
+      <li><a href="index.html#mission">Mission</a></li>
+      <li><a href="index.html#key">Reading the graph</a></li>
+      <li><a href="explore.html">Explore the graph</a></li>
+    </ul>
+    <ul aria-label="More">
+      <li><a href="science.html">Science</a></li>
+      <li><a href="about.html">Team</a></li>
+      <li><a href="about.html#contact">Contact</a></li>
+    </ul>
+    <p class="small">Every graph on this site shows illustrative data: a synthetic graph drawn for this design, standing in until Autology's dataset is supplied.</p>
+  </div>
+</footer>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

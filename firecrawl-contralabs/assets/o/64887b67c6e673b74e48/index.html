@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/64887b67c6e673b74e48/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/64887b67c6e673b74e48/index.html"><script data-fdbh="10">(function(){var ID="64887b67c6e673b74e48",P="/frontierdesign/o/64887b67c6e673b74e48/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Threatlane: See the lane. Stop the threat.</title>
+    <meta
+      name="description"
+      content="Threatlane connects alerts across endpoints, identity, cloud and email into one attack lane, so security teams stop real threats in minutes, not days."
+    />
+    <meta name="theme-color" content="#10120F" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Avoid a white flash before the stylesheet arrives -->
+    <style>html{color:#f2f0e7;background:#10120f}</style>
+
+    <link rel="icon" href="/frontierdesign/o/64887b67c6e673b74e48/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/frontierdesign/o/64887b67c6e673b74e48/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/frontierdesign/o/64887b67c6e673b74e48/apple-touch-icon.png" />
+    <link rel="manifest" href="/frontierdesign/o/64887b67c6e673b74e48/site.webmanifest" />
+    <link rel="canonical" href="https://threatlane.com/" />
+
+    <link rel="preload" href="/frontierdesign/o/64887b67c6e673b74e48/fonts/mona-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/frontierdesign/o/64887b67c6e673b74e48/brand/logo-h96.webp" as="image" type="image/webp" fetchpriority="high" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Threatlane" />
+    <meta property="og:title" content="Threatlane: See the lane. Stop the threat." />
+    <meta
+      property="og:description"
+      content="Threatlane connects alerts across endpoints, identity, cloud and email into one attack lane, so security teams stop real threats in minutes, not days."
+    />
+    <meta property="og:url" content="https://threatlane.com/" />
+    <meta property="og:image" content="https://threatlane.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Threatlane logo on a dark background with the line: See the lane. Stop the threat." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Threatlane: See the lane. Stop the threat." />
+    <meta
+      name="twitter:description"
+      content="Threatlane connects alerts across endpoints, identity, cloud and email into one attack lane, so security teams stop real threats in minutes, not days."
+    />
+    <meta name="twitter:image" content="https://threatlane.com/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Threatlane",
+        "url": "https://threatlane.com/",
+        "logo": "https://threatlane.com/icon-512.png",
+        "description": "Threat detection and response that connects alerts across endpoints, identity, cloud and email into one attack lane."
+      }
+    </script>
+    <script type="module" crossorigin src="/frontierdesign/o/64887b67c6e673b74e48/assets/index-DsesC0pn.js"></script>
+    <link rel="modulepreload" crossorigin href="/frontierdesign/o/64887b67c6e673b74e48/assets/hooks-DuDRiYVz.js">
+    <link rel="modulepreload" crossorigin href="/frontierdesign/o/64887b67c6e673b74e48/assets/AppLink-ClAz7yUH.js">
+    <link rel="stylesheet" crossorigin href="/frontierdesign/o/64887b67c6e673b74e48/assets/index-6is7eWUz.css">
+      <script>(function(){var m={"/about":"/frontierdesign/o/64887b67c6e673b74e48/assets/About-DkjMeFuT.js","/blog":"/frontierdesign/o/64887b67c6e673b74e48/assets/Blog-B5QgTdsd.js","/blog/":"/frontierdesign/o/64887b67c6e673b74e48/assets/BlogPost-B1AwvGJ2.js","/contact":"/frontierdesign/o/64887b67c6e673b74e48/assets/Contact-BldMXAv7.js","/features":"/frontierdesign/o/64887b67c6e673b74e48/assets/Features-DQZ6TwJ0.js","/pricing":"/frontierdesign/o/64887b67c6e673b74e48/assets/Pricing-CSEOz2yy.js"},p=location.pathname.replace(/\/$/,''),f=m[p]||(p.indexOf('/blog/')===0&&m['/blog/']);if(f){var l=document.createElement('link');l.rel='modulepreload';l.href=f;document.head.appendChild(l)}})()</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 8rem 1.5rem 4rem; max-width: 40rem; margin: 0 auto; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1 style="font-size: 2rem">Threatlane</h1>
+        <p>
+          Threatlane connects alerts across endpoints, identity, cloud and email into one attack lane, so security teams stop real
+          threats in minutes, not days.
+        </p>
+        <p>This site needs JavaScript to display its pages. To talk to us, email <a href="mailto:sales@threatlane.com" style="color: #c8ff19">sales@threatlane.com</a>.</p>
+      </div>
+    </noscript>
+  </body>
+</html>

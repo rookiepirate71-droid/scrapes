@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/7c4d0091845954e73552/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/7c4d0091845954e73552/index.html"><script data-fdbh="10">(function(){var ID="7c4d0091845954e73552",P="/frontierdesign/o/7c4d0091845954e73552/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axes Laboratories</title>
+<meta name="description" content="Axes Laboratories is a frontier research company working at the intersection of disciplines, in an early, private stage.">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="#top" aria-label="Axes Laboratories, back to the top">
+      <span class="brand__mark" data-placeholder="brand files">Logo</span>
+      <span class="brand__name">Axes Laboratories</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#descent">Descent</a>
+      <a href="#approach">Approach</a>
+    </nav>
+    <p class="nav__reading" aria-hidden="true"><span class="lbl">Scale</span><span class="rd" data-nav-reading>10<sup>0</sup> m</span></p>
+    <a class="btn btn--small" href="#contact">Start a conversation</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- human scale -->
+  <section class="hero" aria-labelledby="hero-title" data-scale="0">
+    <svg class="hero__dial" data-dial aria-hidden="true" role="presentation"></svg>
+    <div class="wrap">
+      <div class="hero__copy">
+        <div class="ph" data-placeholder="approved public mission statement">
+          <h1 id="hero-title" class="display">The approved public mission, in one sentence, sits here.</h1>
+          <p class="lbl ph__tag">Placeholder: the approved mission statement</p>
+        </div>
+        <div class="hero__act">
+          <p class="lead hero__lead">A frontier research company working where disciplines meet, at an early and private stage.</p>
+          <a class="btn" href="#contact">Start a conversation</a>
+        </div>
+      </div>
+      <div class="ruler-v" aria-hidden="true">
+        <div class="ruler-v__now">
+          <p><span class="ruler-v__big">10<sup>0</sup></span><span class="ruler-v__unit">m</span></p>
+          <p class="lbl ruler-v__name"><b>You are here:</b> arm&rsquo;s reach</p>
+        </div>
+        <svg data-ruler="v" role="presentation"></svg>
+        <svg class="ruler-h-phone" data-ruler="h" role="presentation"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- the problem -->
+  <section class="problem" id="problem" aria-labelledby="problem-title" data-scale="0">
+    <div class="wrap">
+      <div class="problem__grid">
+        <div class="problem__side">
+          <h2 id="problem-title" class="h-side">The problem</h2>
+        </div>
+        <div class="problem__body ph" data-placeholder="problem statement, marked draft">
+          <p class="statement">Between the scale a person lives at and the scales only instruments can see lie many orders of magnitude. Working across that span with care is still one of the hard problems in research.</p>
+          <p class="lbl ph__tag">Marked draft: awaiting approved wording</p>
+        </div>
+      </div>
+
+      <figure class="span" data-demo>
+        <div class="span__ruler" aria-hidden="true"><svg data-ruler="h" role="presentation"></svg></div>
+        <ol class="span__stops">
+          <li><span class="rd">10<sup>0</sup> m</span><span>Arm&rsquo;s reach</span></li>
+          <li><span class="rd">10<sup>-1</sup> m</span><span>A hand&rsquo;s breadth</span></li>
+          <li><span class="rd">10<sup>-2</sup> m</span><span>A fingertip</span></li>
+          <li><span class="rd">10<sup>-3</sup> m</span><span>A grain of sand</span></li>
+          <li><span class="rd">10<sup>-4</sup> m</span><span>A hair&rsquo;s width</span></li>
+          <li><span class="rd">10<sup>-5</sup> m</span><span>The microscopic</span></li>
+        </ol>
+        <figcaption class="lbl">Illustration: the six stops of the descent on one ruler</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- the descent -->
+  <section class="descent on-night" id="descent" aria-labelledby="descent-title" data-scale="2">
+    <div class="wrap">
+      <div class="descent__top">
+        <h2 id="descent-title">Descend from arm&rsquo;s reach to the microscopic, one order of magnitude at a time.</h2>
+        <div class="descent__tools">
+          <p class="lbl demo-label">Illustration: abstract drawings that show no experimental data</p>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="How to show the descent">
+              <button type="button" data-view="motion" aria-pressed="true">Motion</button>
+              <button type="button" data-view="board" aria-pressed="false">Storyboard</button>
+            </div>
+            <button type="button" class="tbtn" data-pause aria-pressed="false">Pause motion</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" data-demo>
+        <ol class="stops" aria-label="Stops of the descent">
+          <li class="stop" data-stop="0">
+            <figure class="stop__pic" data-pic="0" aria-hidden="true"></figure>
+            <p class="stop__rd rd">10<sup>0</sup> m</p>
+            <span class="stop__dot" aria-hidden="true"><i></i></span>
+            <div class="stop__txt"><h3>Arm&rsquo;s reach</h3><p>The scale of a person: what can be seen, held and measured by hand.</p></div>
+          </li>
+          <li class="stop" data-stop="1">
+            <figure class="stop__pic" data-pic="1" aria-hidden="true"></figure>
+            <p class="stop__rd rd">10<sup>-1</sup> m</p>
+            <span class="stop__dot" aria-hidden="true"><i></i></span>
+            <div class="stop__txt"><h3>A hand&rsquo;s breadth</h3><p>Surfaces and textures are still well within reach of the eye.</p></div>
+          </li>
+          <li class="stop" data-stop="2">
+            <figure class="stop__pic" data-pic="2" aria-hidden="true"></figure>
+            <p class="stop__rd rd">10<sup>-2</sup> m</p>
+            <span class="stop__dot" aria-hidden="true"><i></i></span>
+            <div class="stop__txt"><h3>A fingertip</h3><p>Here the eye begins to lose fine structure.</p></div>
+          </li>
+          <li class="stop" data-stop="3">
+            <figure class="stop__pic" data-pic="3" aria-hidden="true"></figure>
+            <p class="stop__rd rd">10<sup>-3</sup> m</p>
+            <span class="stop__dot" aria-hidden="true"><i></i></span>
+            <div class="stop__txt"><h3>A grain of sand</h3><p>This is the edge of unaided sight, where single grains can still be told apart.</p></div>
+          </li>
+          <li class="stop" data-stop="4">
+            <figure class="stop__pic" data-pic="4" aria-hidden="true"></figure>
+            <p class="stop__rd rd">10<sup>-4</sup> m</p>
+            <span class="stop__dot" aria-hidden="true"><i></i></span>
+            <div class="stop__txt"><h3>A hair&rsquo;s width</h3><p>Below this line, everything is seen through instruments.</p></div>
+          </li>
+          <li class="stop" data-stop="5">
+            <figure class="stop__pic" data-pic="5" aria-hidden="true"></figure>
+            <p class="stop__rd rd">10<sup>-5</sup> m</p>
+            <span class="stop__dot" aria-hidden="true"><i></i></span>
+            <div class="stop__txt"><h3>The microscopic</h3><p>Here everything has to be measured before it can be known.</p></div>
+          </li>
+        </ol>
+
+        <div class="viewer" aria-hidden="true">
+          <div class="viewer__pin">
+            <div class="viewer__frame"><svg viewBox="0 0 600 600" data-viewer role="presentation"></svg></div>
+            <p class="viewer__cap lbl"><span><b data-cap-rd>10<sup>0</sup> m</b> <span data-cap-name>Arm&rsquo;s reach</span></span><span>Stop <span data-cap-n>1</span> of 6</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- approach -->
+  <section class="approach" id="approach" aria-labelledby="approach-title" data-scale="5">
+    <div class="wrap">
+      <div class="approach__grid">
+        <div class="approach__intro">
+          <h2 id="approach-title">Work that sits where several disciplines cross.</h2>
+          <p class="lead">Axes Laboratories is a frontier research company working at the intersection of disciplines. It is early, and it is private.</p>
+        </div>
+        <figure class="axes-fig" aria-hidden="true">
+          <svg data-axes viewBox="0 0 640 400" role="presentation"></svg>
+          <figcaption class="lbl">Four graduated axes that cross at one point</figcaption>
+        </figure>
+      </div>
+
+      <div class="fields ph" data-placeholder="research philosophy and principles, approved wording">
+        <div class="fields__grid">
+          <div class="field field--wide"><p class="lbl field__lbl">Principle 01</p><p class="field__val">Approved wording to come</p></div>
+          <div class="field"><p class="lbl field__lbl">Principle 02</p><p class="field__val">Approved wording to come</p></div>
+          <div class="field"><p class="lbl field__lbl">Principle 03</p><p class="field__val">Approved wording to come</p></div>
+          <div class="field field--row"><p class="lbl field__lbl">Disciplines</p><p class="field__val">They are listed here once they may be named.</p></div>
+        </div>
+        <p class="lbl ph__tag">Placeholder: research philosophy and principles, in approved wording</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- people -->
+  <section class="people" id="people" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="people__top">
+        <h2 id="people-title">Who we would like to hear from</h2>
+      </div>
+      <ul class="aud">
+        <li><h3>Researchers</h3><p>You may want to join the work early, from any of the disciplines it crosses.</p></li>
+        <li><h3>Technical collaborators</h3><p>Your team&rsquo;s expertise sits on another axis and could meet ours.</p></li>
+        <li><h3>Selected partners</h3><p>Your organisation has been invited to talk at an early stage.</p></li>
+      </ul>
+      <div class="ph ph--team" data-placeholder="team and recruiting details">
+        <p class="ph__text">Names, roles and open positions appear here only if identities may be made public.</p>
+        <p class="lbl ph__tag">Placeholder: team and recruiting details</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact__grid">
+        <div class="contact__intro">
+          <h2 id="contact-title">Start a conversation.</h2>
+          <p class="lead">Say who you are and what brought you here. If someone referred you, name them.</p>
+          <ol class="track" aria-label="Where your note is">
+            <li class="is-now" data-track="0"><i aria-hidden="true"></i><div><b>Write</b><span>Fill in four short fields and a note.</span></div></li>
+            <li data-track="1"><i aria-hidden="true"></i><div><b>Check</b><span>Each field is checked as you go.</span></div></li>
+            <li data-track="2"><i aria-hidden="true"></i><div><b>Sent</b><span>You see a receipt of what was sent.</span></div></li>
+          </ol>
+          <div class="ph" data-placeholder="contact destination">
+            <p class="ph__text small">Where notes are delivered is not yet confirmed.</p>
+            <p class="lbl ph__tag">Placeholder: the contact destination</p>
+          </div>
+        </div>
+
+        <div class="form-wrap">
+          <form class="form" id="contact-form" novalidate data-endpoint="">
+            <p class="form__summary" role="alert" data-summary></p>
+            <div class="f">
+              <label class="lbl" for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="m-name">
+              <p class="f__msg" id="m-name"></p>
+            </div>
+            <div class="f">
+              <label class="lbl" for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="m-email">
+              <p class="f__msg" id="m-email"></p>
+            </div>
+            <div class="f">
+              <label class="lbl" for="f-role">You are</label>
+              <div class="sel">
+                <select id="f-role" name="role" required aria-describedby="m-role">
+                  <option value="">Choose one</option>
+                  <option>A researcher</option>
+                  <option>A technical collaborator</option>
+                  <option>A partner</option>
+                  <option>Something else</option>
+                </select>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+              <p class="f__msg" id="m-role"></p>
+            </div>
+            <div class="f">
+              <label class="lbl" for="f-ref">Referred by <em>optional</em></label>
+              <input id="f-ref" name="referral" type="text" autocomplete="off">
+              <p class="f__msg"></p>
+            </div>
+            <div class="f f--full">
+              <label class="lbl" for="f-msg">Your note</label>
+              <textarea id="f-msg" name="message" required minlength="20" maxlength="2000" aria-describedby="m-msg c-msg"></textarea>
+              <p class="f__msg" id="m-msg"></p>
+              <p class="f__count" id="c-msg" aria-live="off">0 of at least 20 characters</p>
+            </div>
+            <div class="form__foot">
+              <button class="btn" type="submit" data-submit>Send note</button>
+            </div>
+          </form>
+
+          <div class="result" data-ok hidden tabindex="-1">
+            <p class="lbl">Sent</p>
+            <h3>Thank you. Your note is on its way.</h3>
+            <p>This is what was sent. Keep it if you like; there is nothing else to do.</p>
+            <dl data-receipt></dl>
+            <button class="btn btn--ghost" type="button" data-again>Write another note</button>
+          </div>
+
+          <div class="result result--fail" data-fail hidden tabindex="-1">
+            <p class="lbl">Not sent</p>
+            <h3>Your note did not go through.</h3>
+            <p>Nothing was lost: what you wrote is still in the form. Check your connection and try again.</p>
+            <button class="btn" type="button" data-retry>Back to the form</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot on-night">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__id">
+        <p class="foot__name">Axes Laboratories</p>
+        <p class="foot__line">Axes Laboratories is a frontier research company at the intersection of disciplines, in an early, private stage.</p>
+      </div>
+      <div class="foot__col foot__col--a">
+        <p class="lbl">Sections</p>
+        <ul>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#descent">Descent</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#people">Who we would like to hear from</a></li>
+        </ul>
+      </div>
+      <div class="foot__col foot__col--b">
+        <p class="lbl">Contact</p>
+        <ul>
+          <li><a href="#contact">Start a conversation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base lbl">
+      <p>&copy; 2026 Axes Laboratories</p>
+      <a href="#top">Back to the top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

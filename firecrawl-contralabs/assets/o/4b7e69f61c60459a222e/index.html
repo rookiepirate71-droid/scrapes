@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/4b7e69f61c60459a222e/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/4b7e69f61c60459a222e/index.html"><script data-fdbh="10">(function(){var ID="4b7e69f61c60459a222e",P="/frontierdesign/o/4b7e69f61c60459a222e/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/frontierdesign/o/4b7e69f61c60459a222e/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/frontierdesign/o/4b7e69f61c60459a222e/favicon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/frontierdesign/o/4b7e69f61c60459a222e/apple-touch-icon.png">
+  <meta name="theme-color" content="#191c17">
+  <link rel="preload" href="/frontierdesign/o/4b7e69f61c60459a222e/fonts/SeasonSans-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/frontierdesign/o/4b7e69f61c60459a222e/fonts/SeasonSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Critical cover, inlined so it is on screen from the very first paint (before the
+       stylesheet or script arrive). The outgoing page's curtain is the same colour, so a
+       page change reads as one continuous wipe instead of a white blink. -->
+  <style>
+    html.js:has(body.is-loading) { background: #f3f0e9; }
+    html.js .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #f3f0e9; }
+    html.js .loader__inner { visibility: hidden; }
+    html.js.first-visit .loader__inner { visibility: visible; }
+    .loader__logo { width: 230px; height: auto; }
+  </style>
+  <script>
+    // Set before first paint so the loader only shows when the motion script will run.
+    document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'js');
+    // The logo + counter only belong to the first visit; later pages get a plain curtain.
+    try { if (!sessionStorage.getItem('range-visited')) document.documentElement.classList.add('first-visit'); } catch (e) { document.documentElement.classList.add('first-visit'); }
+  </script>
+
+  <title>Range | Wildlife research in Kenya’s rangelands</title>
+  <meta name="description" content="Range is a conservation organisation bringing researchers, rangers and local communities together to study wildlife in Kenya’s rangelands.">
+  <link rel="preload" href="/frontierdesign/o/4b7e69f61c60459a222e/img/hero-buffalo.jpg" as="image">
+  <script type="module" crossorigin src="/frontierdesign/o/4b7e69f61c60459a222e/assets/main-DTSHd-eT.js"></script>
+  <link rel="stylesheet" crossorigin href="/frontierdesign/o/4b7e69f61c60459a222e/assets/main-Ckd2pyCu.css">
+</head>
+<body class="is-loading" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Intro curtain (first visit) and page-transition curtain (every navigation) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img crossorigin="anonymous" class="loader__logo" src="/frontierdesign/o/4b7e69f61c60459a222e/img/range-logo-black.png" width="230" height="63" alt="">
+      <span class="loader__count">0</span>
+    </div>
+  </div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="/" aria-label="Range home">
+      <img crossorigin="anonymous" src="/frontierdesign/o/4b7e69f61c60459a222e/img/range-logo-black.png" width="115" height="31" alt="Range">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link u-link" href="/#about" data-nav="home">About</a>
+      <a class="nav__link u-link" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/" data-nav="research">Research</a>
+      <a class="nav__link u-link" href="/frontierdesign/o/4b7e69f61c60459a222e/careers/" data-nav="careers">Careers</a>
+      <a class="nav__link u-link" href="/frontierdesign/o/4b7e69f61c60459a222e/contact/" data-nav="contact">Contact</a>
+    </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-menu-toggle>
+      <span class="menu-button__icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <!-- Phone menu: full-screen panel; links rise in on open and settle back on close -->
+  <div class="menu" id="menu" aria-label="Menu" hidden data-menu>
+    <nav class="menu__nav" aria-label="Main (mobile)">
+      <a class="menu__link" href="/"><span class="menu__text">Home</span></a>
+      <a class="menu__link" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/"><span class="menu__text">Research Lab</span></a>
+      <a class="menu__link" href="/frontierdesign/o/4b7e69f61c60459a222e/careers/"><span class="menu__text">Careers</span></a>
+      <a class="menu__link" href="/frontierdesign/o/4b7e69f61c60459a222e/contact/"><span class="menu__text">Contact</span></a>
+    </nav>
+    <div class="menu__foot">
+      <p class="menu__line">More room for the wild</p>
+      <div class="menu__social">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/" target="_blank" rel="noopener">X</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" data-hero>
+      <div class="hero__media">
+        <img crossorigin="anonymous" class="hero__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/hero-buffalo.jpg" alt="A herd of buffalo moving through golden grassland" style="--focus: 50% 45%">
+      </div>
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <h1 class="hero__title" data-split>Field research for Kenya’s rangelands</h1>
+        <div class="hero__side">
+          <p class="hero__lede" data-split>Range is a conservation organisation. We bring researchers, rangers and local communities together to study wildlife and protect the land it depends on.</p>
+          <a class="btn btn--light" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/" data-fade><span class="btn__label">Explore our research</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro: its button opens the full study process on the Research Lab page -->
+    <section class="intro" id="about">
+      <div class="intro__copy">
+        <h2 class="h-52" data-split>We study wildlife where it lives</h2>
+        <p class="body-18" data-split>Our field teams spend each season on partner land, learning how species live and move. We share what we find with the people who manage that land, so the evidence turns into decisions.</p>
+        <a class="btn btn--dark" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/#process" data-fade>
+          <span class="btn__label">See how a study runs</span>
+        </a>
+      </div>
+      <figure class="frame intro__media" data-reveal>
+        <img crossorigin="anonymous" class="frame__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/deer.jpg" alt="A stag standing in warm evening light" data-parallax style="--focus: 50% 28%">
+      </figure>
+    </section>
+
+    <!-- How we work: pinned story, scrubbed so every state plays through in order -->
+    <section class="steps" id="approach">
+      <h2 class="h-52 steps__title" data-split>How we work</h2>
+      <div class="steps__pin" data-steps>
+        <div class="steps__card">
+          <div class="steps__slides">
+            <img crossorigin="anonymous" class="steps__img is-active" src="/frontierdesign/o/4b7e69f61c60459a222e/img/steps-understand.jpg" alt="A guide watching an elephant herd from an open field vehicle" style="--focus: 50% 55%">
+            <img crossorigin="anonymous" class="steps__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/steps-protect.jpg" alt="Zebra grazing on the crater floor under breaking light" style="--focus: 50% 50%">
+            <img crossorigin="anonymous" class="steps__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/steps-act.jpg" alt="A field team watching wildlife from their open vehicle" style="--focus: 50% 40%">
+            <img crossorigin="anonymous" class="steps__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/steps-share.jpg" alt="Two elephants greeting in evening light below the hills" style="--focus: 60% 62%">
+          </div>
+          <div class="steps__shade" aria-hidden="true"></div>
+          <ol class="steps__texts">
+            <li class="steps__text is-active">
+              <h3 class="h-40">Understand</h3>
+              <p class="body-18">We study how wildlife lives, moves and responds to a changing landscape.</p>
+            </li>
+            <li class="steps__text">
+              <h3 class="h-40">Protect</h3>
+              <p class="body-18">We help partners look after the habitats and corridors that species rely on.</p>
+            </li>
+            <li class="steps__text">
+              <h3 class="h-40">Act</h3>
+              <p class="body-18">We turn evidence into practical conservation with the people on the ground.</p>
+            </li>
+            <li class="steps__text">
+              <h3 class="h-40">Share</h3>
+              <p class="body-18">We publish our methods and findings so others can build on them.</p>
+            </li>
+          </ol>
+          <div class="steps__dots" role="tablist" aria-label="How we work">
+            <button class="dot is-active" role="tab" aria-selected="true" aria-label="Understand"><span class="dot__fill"></span></button>
+            <button class="dot" role="tab" aria-selected="false" aria-label="Protect"><span class="dot__fill"></span></button>
+            <button class="dot" role="tab" aria-selected="false" aria-label="Act"><span class="dot__fill"></span></button>
+            <button class="dot" role="tab" aria-selected="false" aria-label="Share"><span class="dot__fill"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research in progress -->
+    <section class="future">
+      <div class="future__head">
+        <div class="future__lead">
+          <h2 class="h-56" data-split>Research in progress</h2>
+          <a class="btn btn--soft" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/" data-fade>
+            <span class="btn__label">Visit the Research Lab</span>
+          </a>
+        </div>
+        <p class="body-18 future__text" data-split>The Range Research Lab works with scientists, partners and funders on the questions that decide where conservation effort should go next.</p>
+      </div>
+      <div class="future__cards">
+        <a class="card" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/#connectivity">
+          <figure class="frame card__media" data-reveal>
+            <img crossorigin="anonymous" class="frame__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/lion.jpg" alt="A male lion looking towards the camera" data-parallax style="--focus: 47% 34%">
+          </figure>
+          <span class="card__caption">
+            <span class="card__title">Wildlife movement and habitat connectivity</span>
+            <span class="card__meta">Research Lab · Habitat connectivity</span>
+          </span>
+        </a>
+        <a class="card" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/#methods">
+          <figure class="frame card__media" data-reveal>
+            <img crossorigin="anonymous" class="frame__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/owls.jpg" alt="Two little owls perched on a branch" data-parallax style="--focus: 50% 40%">
+          </figure>
+          <span class="card__caption">
+            <span class="card__title">Monitoring biodiversity in changing landscapes</span>
+            <span class="card__meta">Research Lab · Field observation methods</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Partners: a soft band of logo tiles, one row per kind of partner -->
+    <section class="partners" id="partners">
+      <div class="partners__band">
+        <div class="partners__head">
+          <h2 class="h-52" data-split>Who we work with</h2>
+          <p class="body-18" data-split>Every study runs with partners who know the land, the science or the funding behind it.</p>
+        </div>
+        <div class="partners__groups" data-partners><!-- partner marks, built in main.js --></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta">
+      <div class="cta__inner" data-cta>
+        <img crossorigin="anonymous" class="cta__img" src="/frontierdesign/o/4b7e69f61c60459a222e/img/cta-impala.jpg" alt="" style="--focus: 64% 35%">
+        <div class="cta__shade"></div>
+        <div class="cta__content">
+          <h2 class="h-52" data-split>Start a study with us</h2>
+          <p class="cta__text body-18" data-split>Bring us one question about one place, and we will plan the season around it with you.</p>
+          <a class="btn btn--glass" href="/frontierdesign/o/4b7e69f61c60459a222e/contact/" data-fade>
+            <span class="btn__label">Get in touch</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner" data-footer>
+      <div class="footer__top">
+        <div class="footer__id">
+          <a class="footer__brand" href="/" aria-label="Range home"><img crossorigin="anonymous" class="footer__logo" src="/frontierdesign/o/4b7e69f61c60459a222e/img/range-logo-white.png" width="108" height="30" alt="Range"></a>
+          <a class="footer__email u-link" href="mailto:hello@range.example">hello@range.example</a>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <a class="u-link" href="/#about">About</a>
+          <a class="u-link" href="/frontierdesign/o/4b7e69f61c60459a222e/research-lab/">Research</a>
+          <a class="u-link" href="/frontierdesign/o/4b7e69f61c60459a222e/careers/">Careers</a>
+          <a class="u-link" href="/frontierdesign/o/4b7e69f61c60459a222e/contact/">Contact</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="Range on LinkedIn"><img crossorigin="anonymous" src="/frontierdesign/o/4b7e69f61c60459a222e/icons/linkedin.svg" width="16" height="16" alt=""></a>
+          <a href="https://x.com/" target="_blank" rel="noopener" aria-label="Range on X"><img crossorigin="anonymous" src="/frontierdesign/o/4b7e69f61c60459a222e/icons/x.svg" width="16" height="16" alt=""></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="Range on YouTube"><img crossorigin="anonymous" src="/frontierdesign/o/4b7e69f61c60459a222e/icons/youtube.svg" width="16" height="16" alt=""></a>
+        </div>
+        <div class="footer__legal">
+          <span>© 2026 Range Wildlife Conservation Society LLC. All rights reserved.</span>
+          <a class="u-link" href="https://range.example/privacy">Privacy Policy</a>
+          <a class="u-link" href="https://range.example/terms">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>

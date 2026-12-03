@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/6c9e051ebe887f8c098d/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/6c9e051ebe887f8c098d/index.html"><script data-fdbh="10">(function(){var ID="6c9e051ebe887f8c098d",P="/frontierdesign/o/6c9e051ebe887f8c098d/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pine: tasks</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#home">Pine</a>
+    <span class="logo-ph" data-placeholder="logo">Logo<span class="ph-long"> placeholder</span></span>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" aria-current="page">Tasks</a>
+      <a href="#help" data-help>Help</a>
+    </nav>
+    <div class="bar-end">
+      <div class="journey">
+        <button class="j-step" type="button" data-step="-1" aria-label="Previous screen"><svg><use href="#i-left"/></svg></button>
+        <button class="j-open" type="button" aria-expanded="false" aria-controls="j-panel"><span class="j-count">1 of 7</span><span class="j-name">Task home</span><svg><use href="#i-down"/></svg></button>
+        <button class="j-step" type="button" data-step="1" aria-label="Next screen"><svg><use href="#i-right"/></svg></button>
+        <div class="j-panel" id="j-panel" hidden>
+          <div>
+            <h2>Surfaces</h2>
+            <a href="#home"><span>1</span>Task home</a>
+            <a href="#request"><span>2</span>Request</a>
+            <a href="#details"><span>3</span>Details</a>
+            <a href="#review"><span>4</span>Review</a>
+            <a href="#task"><span>5</span>Task</a>
+            <a href="#decision"><span>6</span>Decision</a>
+            <a href="#outcome"><span>7</span>Outcome</a>
+          </div>
+          <div>
+            <h2>Other states</h2>
+            <a href="#home/empty"><span></span>Empty task list</a>
+            <a href="#details/missing"><span></span>Missing information</a>
+            <a href="#details/upload"><span></span>Upload failed</a>
+            <a href="#task/waiting"><span></span>Waiting on the provider</a>
+            <a href="#task/needs"><span></span>Needs your answer</a>
+            <a href="#outcome/failed"><span></span>Didn't work</a>
+            <a href="#task/cancelled"><span></span>Cancelled</a>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-ink btn-new" href="#request" aria-label="New task"><svg><use href="#i-plus"/></svg><span>New task</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 Task home -->
+<section class="screen" data-route="home" data-demo>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <h1 class="d1">Tasks</h1>
+        <p class="lede">Pine needs your answer on one task, is working on two and is waiting for a reply on another.</p>
+      </div>
+      <span class="sample"><i></i>Sample data</span>
+    </div>
+
+    <div class="grid">
+      <article class="tile lead c8 m-first">
+        <div class="corner">
+          <span class="status status-hand"><span class="dot dot-hand"></span>Needs your answer</span>
+          <span class="micro mute">Offer came in at 10:31 today</span>
+        </div>
+        <div>
+          <p class="h4">Lower my internet bill</p>
+          <p class="small mute">Fennick Fiber</p>
+        </div>
+        <p class="d2">Fennick offered $64 a month on your current plan, with no new contract.</p>
+        <div class="lead-answer">
+          <a class="answer answer-mini" href="#decision" aria-label="Accept this offer? Your call. Open the offer" style="width:300px;height:44px">
+            <span class="answer-thumb" style="font-size:13px">Your call</span>
+            <span class="small" style="display:grid;place-items:center;font-weight:600">Decline</span>
+            <span></span>
+            <span class="small" style="display:grid;place-items:center;font-weight:600">Accept</span>
+          </a>
+          <a class="btn btn-ink" href="#decision">Review the offer<svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="limits" aria-label="Your limits">
+          <span class="micro mute" style="width:100%">Pine checked the offer against your limits</span>
+          <span class="limit"><span class="mini" data-v="never"><i></i><i></i><i></i></span><span><b>Never</b> change my plan</span></span>
+          <span class="limit"><span class="mini" data-v="never"><i></i><i></i><i></i></span><span><b>Never</b> sign a new contract</span></span>
+        </div>
+      </article>
+
+      <form class="tile compose c4" data-compose>
+        <h2 class="h3">Hand Pine a task</h2>
+        <div class="field">
+          <label for="home-ask">What needs doing</label>
+          <textarea id="home-ask" class="textarea" rows="3" placeholder="Describe the problem"></textarea>
+        </div>
+        <button class="btn btn-ink" type="submit">Continue</button>
+        <div class="field">
+          <span class="micro mute">Or start from</span>
+          <div class="kinds">
+            <button class="kind" type="button" data-fill="Cancel my subscription to ">Cancel a subscription</button>
+            <button class="kind" type="button" data-fill="Lower my bill from ">Lower a bill</button>
+            <button class="kind" type="button" data-fill="Get my money back for ">Get money back</button>
+            <button class="kind" type="button" data-fill="Fix my trip: ">Fix a trip</button>
+          </div>
+        </div>
+      </form>
+
+      <a class="tile work c4" href="#task">
+        <div class="corner">
+          <span class="status"><span class="shuttle"><i></i></span>Pine is working</span>
+          <span class="micro">Since 9:40 today</span>
+        </div>
+        <p class="h4">Cancel a language-app subscription</p>
+        <p class="small mute">Now: in the app's support chat, asking to cancel before it renews</p>
+        <p class="micro mute" style="display:flex;gap:8px;align-items:center"><span class="mini" data-v="ask"><i></i><i></i><i></i></span>Asks you before it confirms</p>
+      </a>
+      <a class="tile work c4" href="#task">
+        <div class="corner">
+          <span class="status"><span class="shuttle"><i></i></span>Pine is working</span>
+          <span class="micro">Since 10:05 today</span>
+        </div>
+        <p class="h4">Rebook a missed flight connection</p>
+        <p class="small mute">Now: on the phone with the airline, checking later flights</p>
+        <p class="micro mute" style="display:flex;gap:8px;align-items:center"><span class="mini" data-v="ask"><i></i><i></i><i></i></span>Asks you before it picks a flight</p>
+      </a>
+      <a class="tile work c4" href="#task/waiting" style="background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)">
+        <div class="corner">
+          <span class="status"><span class="dot dot-ring"></span>Waiting on a reply</span>
+          <span class="micro">Since Monday</span>
+        </div>
+        <p class="h4">Refund a cancelled concert</p>
+        <p class="small mute">The ticket seller will answer by email. Nothing needed from you.</p>
+        <p class="micro mute" style="display:flex;gap:8px;align-items:center"><span class="mini" data-v="may"><i></i><i></i><i></i></span>Pine may follow up on Friday</p>
+      </a>
+    </div>
+
+    <div class="section-title">
+      <h2 class="h3">Finished</h2>
+    </div>
+    <div class="done-list">
+      <a class="done-row" href="#outcome" style="text-decoration:none">
+        <span>Cancel a cloud storage plan</span>
+        <span class="res status" style="font-weight:500"><span class="dot dot-ink"></span>Settled: cancelled before renewal, confirmation saved</span>
+        <span class="when">Last week</span>
+      </a>
+      <a class="done-row" href="#outcome/failed" style="text-decoration:none">
+        <span>Lower a phone bill</span>
+        <span class="res status" style="font-weight:500"><span class="dot dot-alert"></span>Didn't work: the only offer needed a new contract</span>
+        <span class="when">October</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Empty task list -->
+<section class="screen" data-route="home/empty" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <h1 class="d1">Tasks</h1>
+        <p class="lede">Nothing here yet. Hand Pine something you would rather not spend an afternoon on hold for.</p>
+      </div>
+    </div>
+    <div class="empty">
+      <form class="tile compose" data-compose>
+        <h2 class="d3">What should Pine take care of?</h2>
+        <div class="field">
+          <label for="empty-ask">What needs doing</label>
+          <textarea id="empty-ask" class="textarea" rows="5" placeholder="Describe the problem"></textarea>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-ink" type="submit">Continue</button>
+          <span class="small mute">Pine makes calls, negotiates, fills in forms, cancels subscriptions, asks for refunds and sorts out travel problems.</span>
+        </div>
+        <div class="kinds">
+          <button class="kind" type="button" data-fill="Cancel my subscription to ">Cancel a subscription</button>
+          <button class="kind" type="button" data-fill="Lower my bill from ">Lower a bill</button>
+          <button class="kind" type="button" data-fill="Get my money back for ">Get money back</button>
+          <button class="kind" type="button" data-fill="Fix my trip: ">Fix a trip</button>
+        </div>
+      </form>
+      <div class="tile empty-demo">
+        <h2 class="h3">You decide what Pine may do</h2>
+        <p class="small mute">Every task comes with switches like this one. Try it.</p>
+        <div class="sw-row" style="border-bottom:1px solid var(--line)">
+          <p>Accept an offer</p>
+          <div class="sw" role="radiogroup" aria-label="Accept an offer" data-value="ask" data-explain="demo-explain">
+            <span class="sw-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" data-v="never">Never</button>
+            <button type="button" role="radio" data-v="ask">Ask me</button>
+            <button type="button" role="radio" data-v="may">Pine may</button>
+          </div>
+        </div>
+        <p class="h4" id="demo-explain" aria-live="polite">Pine stops and brings the offer to you.</p>
+        <div class="sw-legend">
+          <span><i style="background:var(--ink)"></i>Never: Pine won't do it</span>
+          <span><i style="background:var(--hand)"></i>Ask me: Pine stops and asks</span>
+          <span><i style="background:var(--pine)"></i>Pine may: Pine goes ahead</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Request -->
+<section class="screen" data-route="request" data-demo hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <p class="crumb"><a href="#home">Tasks</a><span aria-hidden="true">/</span><span>New task</span></p>
+        <h1 class="d1">What should Pine take care of?</h1>
+      </div>
+      <span class="sample"><i></i>Sample data</span>
+    </div>
+    <div class="grid req">
+      <form class="c7 req-main" id="request-form" novalidate>
+        <div class="field req-field" id="request-field">
+          <label for="request-text">Your request, in your own words</label>
+          <textarea id="request-text" class="textarea big-ask" placeholder="Describe the problem">My internet bill from Fennick Fiber went up again. Get the monthly price down, but keep my current plan and don't sign me up for any new contract.</textarea>
+          <p class="err" id="request-err" hidden>Tell Pine what you need first. One or two sentences is enough.</p>
+          <p class="hint">Mention anything Pine must not do. Limits like keeping your plan become switches you can check before Pine starts.</p>
+        </div>
+        <h2 class="h4 req-ex-h" style="margin-top:36px">Examples</h2>
+        <div class="examples req-ex">
+          <button class="example" type="button" data-example="Cancel my meal-kit subscription before the next box ships." data-kind="cancel"><span>Cancel my meal-kit subscription before the next box ships</span><span>Cancel a subscription</span></button>
+          <button class="example" type="button" data-example="A concert I bought tickets for was cancelled. Get my money back to my card, not as a voucher." data-kind="refund"><span>Get my money back for a cancelled concert, to my card</span><span>Get money back</span></button>
+          <button class="example" type="button" data-example="My flight was cancelled. Get me on the next one today, and keep my aisle seat if you can." data-kind="trip"><span>Get me on the next flight after a cancellation</span><span>Fix a trip</span></button>
+          <button class="example" type="button" data-example="Lower my phone bill without changing my number or my plan." data-kind="bill"><span>Lower my phone bill without changing my number or plan</span><span>Lower a bill</span></button>
+        </div>
+      </form>
+      <aside class="tile reading c5 req-read">
+        <h2 class="h3">How Pine reads it</h2>
+        <dl class="reading" style="gap:14px">
+          <div class="read-row"><dt>Pine will try to</dt><dd id="read-goal">Lower your monthly internet price</dd></div>
+          <div class="read-row"><dt>With</dt><dd id="read-who">Fennick Fiber</dd></div>
+        </dl>
+        <div>
+          <h3 class="h4" style="margin-bottom:6px">Switches from your words</h3>
+          <div class="sw-row">
+            <p>Change your plan<span class="micro" id="read-plan-why">You said: keep my current plan</span></p>
+            <div class="sw sw-sm" role="radiogroup" aria-label="Change your plan" data-value="never" id="read-plan">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button>
+              <button type="button" role="radio" data-v="ask">Ask me</button>
+              <button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+          <div class="sw-row">
+            <p>Sign a new contract<span class="micro" id="read-contract-why">You said: no new contract</span></p>
+            <div class="sw sw-sm" role="radiogroup" aria-label="Sign a new contract" data-value="never" id="read-contract">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button>
+              <button type="button" role="radio" data-v="ask">Ask me</button>
+              <button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+          <div class="sw-row">
+            <p>Accept an offer<span class="micro">Proposed: Pine stops and asks you</span></p>
+            <div class="sw sw-sm" role="radiogroup" aria-label="Accept an offer" data-value="ask">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button>
+              <button type="button" role="radio" data-v="ask">Ask me</button>
+              <button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+        </div>
+        <p class="small mute">Still needed: your account number and a recent bill, on the next step.</p>
+        <button class="btn btn-ink" type="submit" form="request-form">Next: details<svg><use href="#i-arrow"/></svg></button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Details (also missing information, upload failed) -->
+<section class="screen" data-route="details" data-demo hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <p class="crumb"><a href="#home">Tasks</a><span aria-hidden="true">/</span><a href="#request">New task</a><span aria-hidden="true">/</span><span>Details</span></p>
+        <h1 class="d1">Add what Pine needs for the call</h1>
+        <p class="lede">Pine reads your bill first, so it knows your plan and price before it speaks to Fennick.</p>
+      </div>
+      <span class="sample"><i></i>Sample data</span>
+    </div>
+    <div class="grid">
+      <form class="form c7" id="details-form" novalidate>
+        <div class="field">
+          <label for="d-provider">Provider</label>
+          <input id="d-provider" class="input" value="Fennick Fiber">
+        </div>
+        <div class="field" id="acct-field">
+          <label for="d-acct">Account number</label>
+          <input id="d-acct" class="input" value="FF-2210-0487" aria-describedby="acct-err">
+          <p class="err" id="acct-err" hidden>Pine needs the account number to talk to Fennick about your bill. It is printed at the top of the bill.</p>
+        </div>
+        <div class="field">
+          <span class="label">Your latest bill</span>
+          <div class="drop ok" id="drop" data-state="ok">
+            <div class="file" data-drop="ok">
+                            <div>
+                <p class="h4">fennick-bill-october.pdf</p>
+                <p class="micro mute">Read by Pine: Home 300, $79.99 a month, month to month</p>
+              </div>
+            </div>
+            <button class="btn btn-quiet btn-sm" type="button" data-drop="ok" data-act="replace">Replace</button>
+            <div class="file" data-drop="busy" hidden>
+              <span class="shuttle shuttle-ink"><i></i></span>
+              <p class="small">Uploading fennick-bill-october.pdf</p>
+            </div>
+            <div data-drop="fail" hidden style="display:grid;gap:12px">
+              <div class="file">
+                                <div>
+                  <p class="h4">fennick-bill-october.pdf didn't upload</p>
+                  <p class="small" style="color:var(--alert-ink)">The connection dropped before the file finished. Nothing was saved.</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-ink btn-sm" type="button" data-act="retry">Try again</button>
+                <button class="btn btn-line btn-sm" type="button" data-act="retry">Choose another file</button>
+              </div>
+              <p class="micro mute">You can also go on without it. Pine will then ask Fennick for your current price on the call.</p>
+            </div>
+          </div>
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin:0">
+          <legend class="label" style="margin-bottom:8px">What you want</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="want" checked><span>A lower monthly price</span></label>
+            <label class="choice"><input type="radio" name="want"><span>A one-time credit</span></label>
+            <label class="choice"><input type="radio" name="want"><span>Either one</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="label">Your limits</span>
+          <div id="limit-rows">
+            <div class="sw-row">
+              <p>Change my plan or speed<span class="micro">From your request</span></p>
+              <div class="sw sw-sm" role="radiogroup" aria-label="Change my plan or speed" data-value="never">
+                <span class="sw-thumb" aria-hidden="true"></span>
+                <button type="button" role="radio" data-v="never">Never</button>
+                <button type="button" role="radio" data-v="ask">Ask me</button>
+                <button type="button" role="radio" data-v="may">Pine may</button>
+              </div>
+            </div>
+            <div class="sw-row">
+              <p>Start a new contract or term<span class="micro">From your request</span></p>
+              <div class="sw sw-sm" role="radiogroup" aria-label="Start a new contract or term" data-value="never">
+                <span class="sw-thumb" aria-hidden="true"></span>
+                <button type="button" role="radio" data-v="never">Never</button>
+                <button type="button" role="radio" data-v="ask">Ask me</button>
+                <button type="button" role="radio" data-v="may">Pine may</button>
+              </div>
+            </div>
+          </div>
+          <div class="add-limit">
+            <label class="vh" for="d-limit">Add a limit</label>
+            <input id="d-limit" class="input" placeholder="Add a limit">
+            <button class="btn btn-quiet btn-sm" type="button" id="add-limit" style="height:40px">Add</button>
+          </div>
+        </div>
+      </form>
+      <aside class="tile side c5">
+        <h2 class="h3">What Pine knows so far</h2>
+        <dl class="known">
+          <div><dt>Provider</dt><dd>Fennick Fiber</dd></div>
+          <div><dt>Plan</dt><dd>Home 300</dd></div>
+          <div><dt>Price now</dt><dd>$79.99 a month</dd></div>
+          <div><dt>Contract</dt><dd>Month to month</dd></div>
+          <div id="known-acct"><dt>Account number</dt><dd>FF-2210-0487</dd></div>
+          <div id="known-bill"><dt>Bill</dt><dd>Read</dd></div>
+        </dl>
+        <p class="privacy"><svg><use href="#i-lock"/></svg><span>Pine's privacy line: your data is encrypted and only you can access it. On a call, Pine uses only the essentials, temporarily and with your approval.</span></p>
+        <p class="err" id="details-sum-err" hidden>One thing is missing before Pine can call: the account number.</p>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-ink" type="submit" form="details-form">Next: review<svg><use href="#i-arrow"/></svg></button>
+          <a class="link" href="#request">Back</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Review and authorization -->
+<section class="screen" data-route="review" data-demo hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <p class="crumb"><a href="#home">Tasks</a><span aria-hidden="true">/</span><a href="#request">New task</a><span aria-hidden="true">/</span><span>Review</span></p>
+        <h1 class="d1">Decide what Pine may do on this task</h1>
+        <p class="lede">Pine will call Fennick Fiber to lower your monthly price. It keeps your plan, agrees to no new contract and stops to ask you before it accepts an offer.</p>
+      </div>
+      <span class="sample"><i></i>Sample data</span>
+    </div>
+    <div class="grid">
+      <div class="c8">
+        <div class="board-head">
+          <div style="display:grid;gap:10px">
+            <h2 class="h3">Your switches</h2>
+            <div class="sw-legend">
+              <span><i style="background:var(--ink)"></i>Never: Pine won't do it</span>
+              <span><i style="background:var(--hand)"></i>Ask me: Pine stops and asks</span>
+              <span><i style="background:var(--pine)"></i>Pine may: Pine goes ahead</span>
+            </div>
+          </div>
+        </div>
+        <p class="ph" data-placeholder="authorization rules" style="margin-bottom:8px"><b>Placeholder: proposed rules.</b> Pine's authorization and permission rules are not supplied. These settings are a proposal for this task, to be replaced by the product's own rules.</p>
+        <div class="board" id="board">
+          <div class="board-row">
+            <div class="what"><p>Call Fennick Fiber for you</p><span>Pine phones the billing team and waits on hold</span></div>
+            <div class="sw" role="radiogroup" aria-label="Call Fennick Fiber for you" data-value="may" data-key="call">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+          <div class="board-row">
+            <div class="what"><p>Give your name and account number on that call</p><span>Only the essentials, only for this call</span></div>
+            <div class="sw" role="radiogroup" aria-label="Give your name and account number on that call" data-value="may" data-key="share">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+          <div class="board-row">
+            <div class="what"><p>Ask for a lower price or a loyalty credit</p><span>Pine negotiates; nothing is agreed at this point</span></div>
+            <div class="sw" role="radiogroup" aria-label="Ask for a lower price or a loyalty credit" data-value="may" data-key="ask">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+          <div class="board-row">
+            <div class="what"><p>Accept an offer on your plan with no contract</p><span>Pine stops and brings the offer to you</span></div>
+            <div class="sw" role="radiogroup" aria-label="Accept an offer on your plan with no contract" data-value="ask" data-key="accept">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+          <div class="board-row">
+            <div class="what"><p>Change your plan or speed</p><span>From your request: keep my current plan</span></div>
+            <div class="sw" role="radiogroup" aria-label="Change your plan or speed" data-value="never" data-key="plan">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+          <div class="board-row">
+            <div class="what"><p>Agree to a new contract or term</p><span>From your request: no new contract</span></div>
+            <div class="sw" role="radiogroup" aria-label="Agree to a new contract or term" data-value="never" data-key="contract">
+              <span class="sw-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button>
+            </div>
+          </div>
+        </div>
+        <p class="ph" data-placeholder="fee structure" style="margin-top:16px"><b>Placeholder: fee structure.</b> Pine's fees are not supplied, so no fee is shown or agreed on this task.</p>
+      </div>
+      <aside class="tile side c4">
+        <div class="side-block">
+          <h2 class="h4">Pine will try to</h2>
+          <p class="d3" style="font-size:22px">Lower your monthly price with Fennick Fiber</p>
+        </div>
+        <hr class="rule">
+        <div class="side-block">
+          <h2 class="h4">Pine stops and asks you when</h2>
+          <ul class="small" style="display:grid;gap:6px">
+            <li style="display:flex;gap:8px;align-items:center"><span class="mini" data-v="ask"><i></i><i></i><i></i></span>Fennick makes an offer</li>
+            <li style="display:flex;gap:8px;align-items:center"><span class="mini" data-v="ask"><i></i><i></i><i></i></span>Something comes up that no switch covers</li>
+          </ul>
+        </div>
+        <hr class="rule">
+        <div class="side-block">
+          <h2 class="h4">How Pine reaches you</h2>
+          <p class="ph" data-placeholder="notification channels"><b>Placeholder: notification channels.</b> How Pine tells you it needs an answer is not decided yet.</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px">
+          <a class="btn btn-ink" href="#task">Start the task</a>
+          <a class="link" href="#details">Back</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Task detail (also waiting, needs, cancelled) -->
+<section class="screen" data-route="task" data-demo hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <p class="crumb"><a href="#home">Tasks</a><span aria-hidden="true">/</span><span>Lower my internet bill</span></p>
+        <h1 class="d1">Lower my internet bill</h1>
+      </div>
+      <div style="display:grid;gap:10px;justify-items:end">
+        <span class="sample"><i></i>Sample data</span>
+        <div class="cancel-box" data-unless="cancelled">
+          <button class="btn btn-line btn-sm" type="button" id="cancel-open">Cancel task</button>
+          <div id="cancel-confirm" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="small">Cancel this task? Pine ends the call and agrees to nothing.</span>
+            <a class="btn btn-ink btn-sm" href="#task/cancelled">Yes, cancel</a>
+            <button class="btn btn-quiet btn-sm" type="button" id="cancel-keep">Keep going</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" data-when="default">
+      <div class="band-main">
+        <span class="band-mark"><span class="shuttle"><i></i></span></span>
+        <div><p class="d3">Pine is on the phone with Fennick Fiber</p><p class="small mute">Speaking with a billing agent since 10:26. Nothing needed from you.</p></div>
+      </div>
+      <span class="status">Working</span>
+    </div>
+    <div class="band" data-when="waiting">
+      <div class="band-main">
+        <span class="band-mark"><svg><use href="#i-pause"/></svg></span>
+        <div><p class="d3">Waiting for Fennick's reply</p><p class="small mute">A supervisor has to approve any credit. Fennick said they would email by Thursday. Nothing needed from you.</p></div>
+      </div>
+      <span class="status"><span class="dot dot-ring"></span>Waiting on the provider</span>
+    </div>
+    <div class="band band-needs" data-when="needs">
+      <div class="band-main">
+        <span class="band-mark"><span class="dot dot-hand" style="width:16px;height:16px"></span></span>
+        <div><p class="d3">Fennick made an offer. It needs your answer.</p><p class="small mute">Pine stopped here because accepting an offer is set to Ask me.</p></div>
+      </div>
+      <a class="btn btn-hand" href="#decision">Review the offer<svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="band" data-when="cancelled">
+      <div class="band-main">
+        <span class="band-mark"><svg><use href="#i-x"/></svg></span>
+        <div><p class="d3">You cancelled this task</p><p class="small mute">Pine ended the call at 10:24 and agreed to nothing. Your plan and price are unchanged.</p></div>
+      </div>
+      <a class="btn btn-ink" href="#request">Start another task</a>
+    </div>
+
+    <div class="grid">
+      <div class="c7">
+        <h2 class="h3" style="margin-bottom:8px">What happened</h2>
+        <ol class="timeline">
+          <li class="ev"><time>10:02</time><div><p>You handed Pine the task and set its switches.</p><div class="by"><span class="tag">You</span></div></div></li>
+          <li class="ev"><time>10:03</time><div><p>Pine read your bill: Home 300, $79.99 a month, month to month.</p><div class="by"><span class="mini" data-v="may"><i></i><i></i><i></i></span><span class="tag">Pine may: read your bill</span></div></div></li>
+          <li class="ev"><time>10:15</time><div><p>Pine called Fennick's billing line and waited on hold.</p><div class="by"><span class="mini" data-v="may"><i></i><i></i><i></i></span><span class="tag">Pine may: call Fennick Fiber</span></div></div></li>
+          <li class="ev" data-when="cancelled"><time>10:24</time><div><p>You cancelled the task. Pine ended the call before speaking to an agent.</p><div class="by"><span class="tag">You</span></div></div></li>
+          <li class="ev ev-now" data-when="default"><time>10:26</time><div><p>Now: asking a billing agent for a lower price on Home 300.</p><div class="by"><span class="mini" data-v="may"><i></i><i></i><i></i></span><span class="tag">Pine may: ask for a lower price</span></div></div></li>
+          <li class="ev" data-when="needs waiting"><time>10:31</time><div><p>Fennick's agent offered $64.00 a month for 12 months on Home 300, with no new contract.</p><div class="by"><span class="tag">Fennick said</span></div></div></li>
+          <li class="ev ev-now" data-when="needs"><time>10:33</time><div><p>Pine stopped before answering and brought the offer to you.</p><div class="by"><span class="mini" data-v="ask"><i></i><i></i><i></i></span><span class="tag" style="color:var(--hand)">Ask me: accept an offer</span></div></div></li>
+          <li class="ev" data-when="needs"><time></time><div><p>Pine suggests accepting: the offer meets both of your limits.</p><div class="by"><span class="tag tag-sugg">Suggestion, not an action</span></div></div></li>
+          <li class="ev" data-when="waiting"><time>10:36</time><div><p>You declined the offer. Pine asked for more, and the agent passed the request to a supervisor.</p><div class="by"><span class="tag">You declined</span><span class="mini" data-v="may"><i></i><i></i><i></i></span><span class="tag">Pine may: ask for a lower price</span></div></div></li>
+        </ol>
+      </div>
+      <aside class="c5" style="display:grid;gap:32px;align-content:start">
+        <div>
+          <h2 class="h3">Your switches</h2>
+          <p class="small mute" style="margin:4px 0 6px">Move one at any time. Pine follows the new setting from its next step.</p>
+          <div class="sw-row"><p>Accept an offer</p>
+            <div class="sw sw-sm" role="radiogroup" aria-label="Accept an offer" data-value="ask"><span class="sw-thumb" aria-hidden="true"></span><button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button></div></div>
+          <div class="sw-row"><p>Change my plan</p>
+            <div class="sw sw-sm" role="radiogroup" aria-label="Change my plan" data-value="never"><span class="sw-thumb" aria-hidden="true"></span><button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button></div></div>
+          <div class="sw-row"><p>New contract</p>
+            <div class="sw sw-sm" role="radiogroup" aria-label="New contract" data-value="never"><span class="sw-thumb" aria-hidden="true"></span><button type="button" role="radio" data-v="never">Never</button><button type="button" role="radio" data-v="ask">Ask me</button><button type="button" role="radio" data-v="may">Pine may</button></div></div>
+        </div>
+        <div>
+          <h2 class="h3" style="margin-bottom:12px">Evidence</h2>
+          <div class="evidence">
+            <details class="card">
+              <summary><span class="corner"><span class="h4">Bill Pine read</span><span class="micro">October</span></span><span class="big">$79.99 a month</span><span class="corner"><span class="micro mute">Home 300, month to month</span><span class="open">Open</span></span></summary>
+              <div class="card-body"><p>Statement period: October. Plan: Home 300. Monthly price: $79.99. No contract term on the bill.</p></div>
+            </details>
+            <details class="card" data-unless="cancelled">
+              <summary><span class="corner"><span class="h4">Call notes</span><span class="micro">From 10:15</span></span><span class="big">Billing team, Fennick Fiber</span><span class="corner"><span class="micro mute">Kept by Pine during the call</span><span class="open">Open</span></span></summary>
+              <div class="card-body"><p>10:15 On hold for billing.</p><p>10:26 Agent answers. Pine asks for a lower price on Home 300, no plan change.</p><p data-unless="default">10:31 Agent: “I can put you on sixty-four a month for twelve months on Home 300. No contract needed.”</p></div>
+            </details>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Decision -->
+<section class="screen" data-route="decision" data-demo hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <p class="crumb"><a href="#home">Tasks</a><span aria-hidden="true">/</span><a href="#task/needs">Lower my internet bill</a><span aria-hidden="true">/</span><span>Offer</span></p>
+        <span class="status status-hand"><span class="dot dot-hand"></span>Needs your answer</span>
+        <h1 class="d1">Fennick offered a lower price on your plan</h1>
+      </div>
+      <span class="sample"><i></i>Sample data</span>
+    </div>
+    <div class="grid dec">
+      <div class="c7 dec-main">
+        <p class="dec-price"><span class="offer-big num">$64.00</span> <span class="d3" style="font-size:24px">a month</span></p>
+        <p class="offer-sub dec-sub">for 12 months on Home 300, then back to $79.99. No new contract.</p>
+        <div class="weigh dec-weigh">
+          <div>
+            <h2>What you get</h2>
+            <ul>
+              <li>A lower monthly price for 12 months</li>
+              <li>Your plan stays Home 300, same speed</li>
+              <li>No contract, so you can still leave any month</li>
+            </ul>
+          </div>
+          <div>
+            <h2>What to weigh</h2>
+            <ul>
+              <li>After 12 months the price goes back to $79.99 unless you ask again</li>
+              <li>The new price starts on your next bill, not the current one</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="said dec-said">
+          <figcaption class="micro mute">Fennick's agent at 10:31, from Pine's call notes</figcaption>
+          <blockquote>“I can put you on sixty-four a month for twelve months on Home 300. No contract needed.”</blockquote>
+        </figure>
+      </div>
+      <aside class="tile answer-tile c5 dec-answer">
+        <h2 class="h3">Your answer</h2>
+        <ul class="checks" aria-label="Checked against your limits">
+          <li><span>Keeps your plan</span><b><svg><use href="#i-check"/></svg>Yes</b></li>
+          <li><span>No new contract</span><b><svg><use href="#i-check"/></svg>Yes</b></li>
+        </ul>
+        <div class="sugg">
+          <span class="tag tag-sugg" style="justify-self:start">Pine suggests</span>
+          <p class="small">Accept. The offer meets both of your limits, and the agent said twelve months is the longest term on offer.</p>
+        </div>
+        <div>
+          <div class="answer" id="answer" data-value="ask" role="radiogroup" aria-label="Your answer to the offer">
+            <span class="answer-thumb" aria-hidden="true">Your call</span>
+            <button type="button" role="radio" aria-checked="false" data-v="decline"><svg><use href="#i-left"/></svg>Decline</button>
+            <span class="mid"></span>
+            <button type="button" role="radio" aria-checked="false" data-v="accept">Accept<svg><use href="#i-right"/></svg></button>
+          </div>
+          <p class="micro mute" style="margin-top:8px;text-align:center">Slide the button, or tap Decline or Accept</p>
+        </div>
+        <div class="confirm" id="confirm-accept" hidden>
+          <p class="h4">Accept $64.00 a month for 12 months?</p>
+          <p class="small">Pine will say yes to Fennick and ask for the new price in writing.</p>
+          <div class="btns"><a class="btn btn-hand btn-sm" href="#outcome">Confirm</a><button class="btn btn-quiet btn-sm" type="button" data-undo>Undo</button></div>
+        </div>
+        <div class="confirm" id="confirm-decline" hidden>
+          <p class="h4">Decline this offer?</p>
+          <p class="small">Pine will say no and ask Fennick for a better one. Your plan and price stay as they are.</p>
+          <div class="btns"><a class="btn btn-hand btn-sm" href="#task/waiting">Confirm</a><button class="btn btn-quiet btn-sm" type="button" data-undo>Undo</button></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Outcome -->
+<section class="screen" data-route="outcome" data-demo hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <p class="crumb"><a href="#home">Tasks</a><span aria-hidden="true">/</span><span>Lower my internet bill</span></p>
+        <span class="status"><span class="dot dot-ink" style="display:grid;place-items:center;color:var(--paper)"></span>Settled</span>
+        <h1 class="d1">Fennick confirmed your new price in writing</h1>
+      </div>
+      <span class="sample"><i></i>Sample data</span>
+    </div>
+    <div class="grid">
+      <div class="c7 result">
+        <p><span class="offer-big num">$64.00</span> <span class="d3" style="font-size:24px">a month</span></p>
+        <p class="offer-sub">for 12 months on Home 300, starting with your next bill. No new contract.</p>
+        <div class="limits" style="margin-top:12px" aria-label="Your limits held">
+          <span class="limit"><span class="mini" data-v="never"><i></i><i></i><i></i></span><span><b>Never</b> change my plan: held</span></span>
+          <span class="limit"><span class="mini" data-v="never"><i></i><i></i><i></i></span><span><b>Never</b> sign a new contract: held</span></span>
+        </div>
+        <h2 class="h3" style="margin-top:36px">What is left for you</h2>
+        <ul class="left-list">
+          <li><span class="box" aria-hidden="true"></span><div><p>Check that your next bill shows $64.00</p><p class="micro mute">Pine sees your bill only if you upload it</p></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><p>The price ends after 12 months</p><p class="micro mute">Hand Pine the task again before then if you want another try</p></div></li>
+        </ul>
+      </div>
+      <aside class="c5" style="display:grid;gap:32px;align-content:start">
+        <div>
+          <h2 class="h3" style="margin-bottom:12px">Evidence</h2>
+          <div class="evidence">
+            <details class="card" open>
+              <summary><span class="corner"><span class="h4">Written confirmation</span><span class="micro">Tue 11:02</span></span><span class="big">Email from Fennick Fiber</span><span class="corner"><span class="micro mute">Saved with this task</span><span class="open">Close</span></span></summary>
+              <div class="card-body"><p>“Your new monthly price for Home 300 is $64.00 for 12 months, starting with your next statement. Your service is month to month.”</p></div>
+            </details>
+            <details class="card">
+              <summary><span class="corner"><span class="h4">Call notes</span><span class="micro">10:15 to 10:40</span></span><span class="big">Offer made, you accepted</span><span class="corner"><span class="micro mute">Kept by Pine during the call</span><span class="open">Open</span></span></summary>
+              <div class="card-body"><p>10:31 Agent offers $64.00 a month for 12 months, no contract.</p><p>10:38 You accept in the app. Pine tells the agent yes and asks for the price in writing.</p></div>
+            </details>
+          </div>
+        </div>
+        <form class="ask-box" id="ask-form">
+          <label class="h4" for="ask-text">Ask Pine about this task</label>
+          <textarea id="ask-text" class="textarea" rows="2" style="min-height:80px" placeholder="Your question"></textarea>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-quiet btn-sm" type="submit">Send</button>
+            <span class="sent" id="ask-sent" aria-live="polite"></span>
+          </div>
+        </form>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <a class="btn btn-ink" href="#request">Start another task</a>
+          <a class="link" href="#home">Back to tasks</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Outcome: did not work -->
+<section class="screen" data-route="outcome/failed" data-demo hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-main">
+        <p class="crumb"><a href="#home">Tasks</a><span aria-hidden="true">/</span><span>Lower my internet bill</span></p>
+        <span class="status status-alert"><span class="dot dot-alert"></span>Didn't work</span>
+        <h1 class="d1">Fennick wouldn't lower the price on your plan</h1>
+        <p class="lede">Pine spoke with two people at Fennick. Each offer crossed a limit you set to Never, so Pine turned both down. Nothing was agreed.</p>
+      </div>
+      <span class="sample"><i></i>Sample data</span>
+    </div>
+    <div class="grid">
+      <div class="c7">
+        <h2 class="h3" style="margin-bottom:8px">What Fennick offered</h2>
+        <ol class="timeline">
+          <li class="ev"><time>10:31</time><div><p>$59.99 a month with a new 24-month contract.</p><div class="by"><span class="mini" data-v="never"><i></i><i></i><i></i></span><span class="tag">Crossed your limit: no new contract</span></div></div></li>
+          <li class="ev"><time>10:44</time><div><p>A slower plan, Home 100, at $54.99 a month.</p><div class="by"><span class="mini" data-v="never"><i></i><i></i><i></i></span><span class="tag">Crossed your limit: keep my plan</span></div></div></li>
+          <li class="ev"><time>10:49</time><div><p>A supervisor said no lower price is available on Home 300 right now.</p><div class="by"><span class="tag">Fennick said</span></div></div></li>
+        </ol>
+        <div class="said" style="margin-top:28px">
+          <p class="h4">Where things stand</p>
+          <p class="small">Your plan is still Home 300 at $79.99 a month, month to month. The call notes are saved with this task.</p>
+        </div>
+      </div>
+      <aside class="c5" style="display:grid;gap:12px;align-content:start">
+        <h2 class="h3" style="margin-bottom:4px">What you can do next</h2>
+        <div class="next-steps">
+          <a class="next" href="#review"><span>Let Pine ask for a one-time credit instead<span class="micro">Keeps your plan and needs no contract</span></span><svg><use href="#i-arrow"/></svg></a>
+          <a class="next" href="#review"><span>Allow a plan change and try again<span class="micro">Moves the plan switch from Never to Ask me</span></span><svg><use href="#i-arrow"/></svg></a>
+          <a class="next" href="#request"><span>Try again next month<span class="micro">Offers change; start the same task again then</span></span><svg><use href="#i-arrow"/></svg></a>
+          <a class="next" href="#home"><span>Close this task<span class="micro">It moves to Finished with its notes</span></span><svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="dialog" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="dialog-box">
+    <h2 class="d3" id="help-title">Help</h2>
+    <p>Every task has its own page: what Pine did, what it found and what it needs from you. To ask about a task, open it and write to Pine at the bottom of the page.</p>
+    <p class="privacy"><svg><use href="#i-lock"/></svg><span>Your data is encrypted and only you can access it. On a call, Pine uses only the essentials, temporarily and with your approval.</span></p>
+    <div><button class="btn btn-ink btn-sm" type="button" data-close>Close</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

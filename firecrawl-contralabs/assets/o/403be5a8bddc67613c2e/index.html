@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/403be5a8bddc67613c2e/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/403be5a8bddc67613c2e/index.html"><script data-fdbh="10">(function(){var ID="403be5a8bddc67613c2e",P="/frontierdesign/o/403be5a8bddc67613c2e/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autology: continuous biologic telemetry and control</title>
+<meta name="description" content="Autology works on continuous biologic telemetry and control. Pin a node in the graph, read what it touches, and ask the team about it.">
+<link rel="preload" href="fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="nav" id="nav">
+  <div class="in">
+    <a class="name" href="index.html" aria-label="Autology, home">Autology</a>
+    <ul id="menu">
+      <li><a href="#work">The work</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="explore.html">Explore the graph</a></li>
+      <li><a href="science.html">Science</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="end">
+      <a class="btn btn-ink btn-s" href="about.html#contact">Contact the team</a>
+      <button class="btn btn-line btn-s menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- first screen: the graph with one node pinned, then the mission -->
+  <section class="field" aria-label="The graph, with one node pinned" data-demo>
+    <div class="stage" id="hero-stage">
+      <div class="cap">
+        <span class="chip"><i></i>Illustrative data</span>
+        <a class="chip" href="#reading">What the marks mean</a>
+        <p class="hint">Pick any node to pin it instead.</p>
+      </div>
+      <div class="plot">
+        <img crossorigin="anonymous" class="graph" src="img/graph-overview.svg" alt="Illustrative data: a synthetic graph of four colour groups of nodes joined by links. Node B-04 is ringed as the pinned node." width="1000" height="560">
+        <canvas class="graph" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="tip" id="hero-tip"></div>
+      </div>
+      <article class="record dock" data-record aria-live="polite">
+        <div class="top">
+          <div>
+            <div class="label">Pinned node</div>
+            <div class="id dots" data-f="id">B-04</div>
+            <div class="status" data-f="status">Pinned to start you off</div>
+          </div>
+        </div>
+        <div class="facts" data-f="facts"><span><i class="gdot g1"></i>Group B</span><span>5 links</span><span>1 link to another group</span></div>
+        <ol class="stops" data-f="stops">
+          <li><i class="gdot g1"></i><span class="sid">B-03</span><span class="sx">9 links</span></li>
+          <li><i class="gdot g0"></i><span class="sid">A-18</span><span class="sx">6 links, in Group A</span></li>
+          <li><i class="gdot g1"></i><span class="sid">B-20</span><span class="sx">4 links</span></li>
+          <li><i class="gdot g1"></i><span class="sid">B-22</span><span class="sx">3 links</span></li>
+          <li><i class="gdot g1"></i><span class="sid">B-16</span><span class="sx">2 links</span></li>
+        </ol>
+        <div class="acts">
+          <a class="btn btn-pick btn-s" data-f="ask" href="about.html?about=B-04#contact">Ask about B-04</a>
+          <a class="link small-link" data-f="open" href="explore.html?node=B-04">Open in the explorer</a>
+        </div>
+        <div class="keep">
+          <span id="keep-l">Keep it pinned as you read</span>
+          <label class="switch"><input type="checkbox" checked data-keep aria-labelledby="keep-l"><span class="track"></span></label>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap pad">
+      <div class="intro">
+        <div>
+          <h1 class="h1">Continuous biologic telemetry and control</h1>
+          <p class="lede">Autology brings cells together into a living cluster, measures its biologic signal continually, and ends with a biochemical interrogation that codifies what was learned.</p>
+        </div>
+        <div>
+          <p class="body">Autology's current site carries a live graph of its work. Here you can pin one node, read what it touches, and bring that question to the team.</p>
+          <div class="acts">
+            <a class="btn btn-pick" href="explore.html">Explore the graph
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="#reading">How to read a node</a>
+          </div>
+          <article class="record hero-record" data-record>
+            <div class="top"><div><div class="label">Pinned node</div><div class="id dots" data-f="id">B-04</div><div class="status" data-f="status">Pinned to start you off</div></div></div>
+            <div class="facts" data-f="facts"><span><i class="gdot g1"></i>Group B</span><span>5 links</span></div>
+            <div class="acts">
+              <a class="btn btn-pick btn-s" data-f="ask" href="about.html?about=B-04#contact">Ask about B-04</a>
+              <a class="link small-link" href="explore.html">Explore</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the work: mission and biological context -->
+  <section class="band" id="work">
+    <div class="wrap pad sec work">
+      <h2 class="h2"><b>A living cluster, read continually.</b> Autology's public line is short. Here is what each part of it says, and what is still to be written.</h2>
+      <div class="three">
+        <p><b>Continuous.</b> Biologic signal is measured continually, so the record keeps growing while the cluster is observed.</p>
+        <p><b>Biologic.</b> The subject is alive: cells brought together into a cluster at the start of the work.</p>
+        <p><b>Telemetry and control.</b> Readings taken from the cluster as it lives, and the means to act on it. Exactly what is measured and controlled waits on the approved narrative.</p>
+      </div>
+      <div class="ph" data-placeholder="approved scientific narrative">
+        <span class="mono">Placeholder</span>
+        The approved scientific narrative: what is measured, what is controlled, and why it matters, in Autology's words.
+        <a class="link" href="science.html">Read the draft platform overview</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- reading a node: the key, read off the pinned node -->
+  <section class="band" id="reading">
+    <div class="wrap pad sec">
+      <div class="head">
+        <h2 class="h2"><b>Read your pin.</b> Every mark is explained on the node you pinned, so the key matches what you see.</h2>
+      </div>
+      <div class="reading" data-demo>
+        <div class="key">
+          <div class="cap"><h3>Key for <span class="dots" data-f="id">B-04</span></h3><span class="chip"><i></i>Illustrative data</span></div>
+          <dl>
+            <div class="row" data-row="node">
+              <svg class="glyph" viewBox="0 0 44 28" aria-hidden="true"><circle cx="22" cy="14" r="6" fill="var(--viz-b)"/></svg>
+              <dt>Node</dt>
+              <dd><span data-f="id-plain">B-04</span> is one node: one entity in the dataset. What an entity is arrives with the schema.
+                <span class="small"><span class="ph-inline" data-placeholder="dataset schema">Placeholder: dataset schema and definitions</span></span></dd>
+            </div>
+            <div class="row" data-row="link">
+              <svg class="glyph" viewBox="0 0 44 28" aria-hidden="true"><line x1="8" y1="20" x2="36" y2="8" stroke="var(--ink)" stroke-width="1.6"/><circle cx="8" cy="20" r="4" fill="var(--viz-b)"/><circle cx="36" cy="8" r="4" fill="var(--viz-a)"/></svg>
+              <dt>Link</dt>
+              <dd>A line joins two related nodes. <span data-f="id-plain">B-04</span> has <span data-f="deg">5 links</span>, listed on the right as stops.</dd>
+            </div>
+            <div class="row" data-row="colour">
+              <svg class="glyph" viewBox="0 0 44 28" aria-hidden="true"><rect x="2" y="9" width="10" height="10" fill="var(--viz-a)"/><rect x="12" y="9" width="10" height="10" fill="var(--viz-b)"/><rect x="22" y="9" width="10" height="10" fill="var(--viz-c)"/><rect x="32" y="9" width="10" height="10" fill="var(--viz-d)"/></svg>
+              <dt>Colour</dt>
+              <dd><span data-f="colour">Violet means Group B.</span> Four groups share the graph; colour only says which one a node belongs to.</dd>
+            </div>
+            <div class="row" data-row="size">
+              <svg class="glyph" viewBox="0 0 44 28" aria-hidden="true"><circle cx="7" cy="14" r="3" fill="var(--ink-3)"/><circle cx="19" cy="14" r="5" fill="var(--ink-3)"/><circle cx="34" cy="14" r="8" fill="var(--ink-3)"/></svg>
+              <dt>Size</dt>
+              <dd>The more links, the larger the circle. <span data-f="size">With 5 links, B-04 sits in the middle of the range.</span></dd>
+            </div>
+            <div class="row" data-row="position">
+              <svg class="glyph" viewBox="0 0 44 28" aria-hidden="true"><circle cx="10" cy="14" r="4" fill="var(--viz-b)"/><circle cx="20" cy="14" r="4" fill="var(--viz-b)"/><line x1="10" y1="14" x2="20" y2="14" stroke="var(--ink)" stroke-width="1.4"/><circle cx="38" cy="14" r="4" fill="var(--viz-fade)"/></svg>
+              <dt>Position</dt>
+              <dd>The layout pulls linked nodes together. Nearness hints at links; distance on the page has no unit.</dd>
+            </div>
+            <div class="row" data-row="data">
+              <svg class="glyph" viewBox="0 0 44 28" aria-hidden="true"><rect x="16" y="8" width="12" height="12" fill="var(--ink)"/></svg>
+              <dt>Data</dt>
+              <dd>Illustrative data: a synthetic graph made for this design. It describes no real experiment, and no result should be read from it.</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="route">
+          <h3>Where <span data-f="id-plain">B-04</span> leads</h3>
+          <p class="small">Its links, busiest neighbour first. Pick one to move your pin there.</p>
+          <ol class="stops" data-f="stops-pick"></ol>
+          <div class="acts">
+            <a class="btn btn-line btn-s" data-f="open" href="explore.html?node=B-04"><span>Open <span data-f="id-plain">B-04</span> in the explorer</span></a>
+          </div>
+          <div class="ph" data-placeholder="dataset" style="margin-top:var(--s5)">
+            <span class="mono">Placeholder</span>
+            The real dataset, its schema and its definitions: what a node and a link stand for.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- approach -->
+  <section class="band night" id="approach">
+    <div class="wrap pad sec">
+      <h2 class="h2"><b>Initiate, Observe, Understand.</b> Autology describes its work in three steps. The words under each step are its own.</h2>
+      <svg class="flow" viewBox="0 0 1072 100" role="img" aria-labelledby="flow-t">
+        <title id="flow-t">Initiate leads to Observe; Observe repeats continually; Observe leads to Understand.</title>
+        <g font-family="Red Hat Mono, monospace" font-size="15" fill="var(--paper)">
+          <rect x="0.5" y="40.5" width="250" height="52" rx="8" fill="var(--night-2)" stroke="var(--night-rule)"/>
+          <rect x="18" y="62" width="8" height="8" fill="var(--paper)"/><text x="38" y="71">Initiate</text>
+          <rect x="365.5" y="40.5" width="250" height="52" rx="8" fill="var(--night-2)" stroke="var(--night-rule)"/>
+          <rect x="383" y="62" width="8" height="8" fill="var(--paper)"/><text x="403" y="71">Observe</text>
+          <rect x="731.5" y="40.5" width="250" height="52" rx="8" fill="var(--night-2)" stroke="var(--night-rule)"/>
+          <rect x="749" y="62" width="8" height="8" fill="var(--paper)"/><text x="769" y="71">Understand</text>
+        </g>
+        <g stroke="var(--on-night-2)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M256 66h101M350 60l7 6-7 6"/>
+          <path d="M621 66h102M716 60l7 6-7 6"/>
+          <path d="M520 40 C 520 16, 586 16, 586 40M579 33l7 7 6-8"/>
+        </g>
+        <text x="610" y="24" font-family="Red Hat Mono, monospace" font-size="12" fill="var(--on-night-2)">continually</text>
+      </svg>
+      <div class="steps">
+        <div class="step"><div class="box"><i></i>Initiate</div><blockquote>Cells are brought together into a living cluster.</blockquote></div>
+        <div class="step"><div class="box"><i></i>Observe</div><span class="loop">Repeats continually</span><blockquote>We continually measure biologic signal.</blockquote></div>
+        <div class="step"><div class="box"><i></i>Understand</div><blockquote>Final biochemical interrogation to codify insights.</blockquote></div>
+      </div>
+      <div class="ph" data-placeholder="approved scientific narrative for each step">
+        <span class="mono">Placeholder</span>
+        The approved scientific narrative for each step, and the labels its diagram should carry.
+      </div>
+    </div>
+  </section>
+
+  <!-- entry to the explorer -->
+  <section class="band" id="explore">
+    <div class="wrap pad sec">
+      <div class="entry">
+        <div>
+          <h2 class="h2"><b>The graph explorer.</b> One canvas, the controls the graph supports, and a list.</h2>
+          <ul>
+            <li><b>Search</b><span>Find a node by name, such as B-04.</span></li>
+            <li><b>Groups</b><span>Show or hide each colour group.</span></li>
+            <li><b>Guided stops</b><span>Jump to the busiest node, a bridge between groups, or a node with a single link.</span></li>
+            <li><b>Zoom</b><span>Buttons zoom and fit. The wheel scrolls the page unless you hold Ctrl.</span></li>
+            <li><b>List</b><span>Every node and its links, as a table.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn btn-pick" href="explore.html">Open the graph explorer
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <p class="small" style="margin-top:var(--s3)">On a phone the canvas opens only when you tap Explore, so the page keeps scrolling freely.</p>
+        </div>
+        <div class="preview" data-demo>
+          <div class="strip" id="strip">
+            <figure><canvas data-frame="overview" aria-hidden="true"></canvas><figcaption><b>Overview</b> All four groups, nothing picked.</figcaption></figure>
+            <figure><canvas data-frame="selected" aria-hidden="true"></canvas><figcaption><b>Selected</b> <span data-f="id-plain">B-04</span> and its links, in ink.</figcaption></figure>
+            <figure><canvas data-frame="search" aria-hidden="true"></canvas><figcaption><b>Search</b> Typing C-1 leaves its matches lit.</figcaption></figure>
+          </div>
+          <p class="small" style="margin-top:var(--s3)">Illustrative data. <a class="link" href="explore.html#storyboard">See every state of the graph</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- without the canvas -->
+  <section class="band" id="without">
+    <div class="wrap pad sec">
+      <div class="fallback">
+        <div>
+          <h2 class="h2"><b>The story holds without the canvas.</b> If the graph cannot run, a picture and a table carry it.</h2>
+          <ul class="cases">
+            <li><b>On a phone</b><span>A still picture and this table. Tap Explore to open the canvas full screen; close it to come back here.</span></li>
+            <li><b>Reduced motion</b><span>The graph appears already settled. Nothing drifts.</span></li>
+            <li><b>Loading</b><span>The table can be read while the layout is prepared.</span></li>
+            <li><b>Data unavailable</b><span>A plain message, the last summary, and the way back to the story.</span></li>
+          </ul>
+        </div>
+        <div data-demo>
+          <table class="table" id="summary">
+            <caption class="vh">Illustrative data: a summary of the synthetic graph by group</caption>
+            <thead><tr><th scope="col">Group</th><th scope="col" class="num">Nodes</th><th scope="col" class="num">Links inside</th><th scope="col" class="num">Links out</th><th scope="col">Most linked</th></tr></thead>
+            <tbody>
+              <tr data-g="0"><td><span class="gname"><i class="gdot g0"></i>Group A</span></td><td class="num">40</td><td class="num">60</td><td class="num">7</td><td class="mono">A-05</td></tr>
+              <tr data-g="1" class="on"><td><span class="gname"><i class="gdot g1"></i>Group B</span></td><td class="num">36</td><td class="num">48</td><td class="num">9</td><td class="mono">B-03</td></tr>
+              <tr data-g="2"><td><span class="gname"><i class="gdot g2"></i>Group C</span></td><td class="num">38</td><td class="num">57</td><td class="num">8</td><td class="mono">C-03</td></tr>
+              <tr data-g="3"><td><span class="gname"><i class="gdot g3"></i>Group D</span></td><td class="num">32</td><td class="num">47</td><td class="num">8</td><td class="mono">D-01</td></tr>
+            </tbody>
+          </table>
+          <p class="small" style="margin-top:var(--s3)">Illustrative data. The row of your pinned node's group is set in bold. <a class="link" href="explore.html?view=list">Read every node as a list</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="band" id="ask">
+    <div class="wrap pad sec">
+      <div class="ask">
+        <div>
+          <h2 class="h2"><b>Ask the team about <span data-f="id-plain">B-04</span>.</b> Or about anything else here. Your pin goes into the message, so the team can see what you were looking at.</h2>
+          <div class="acts">
+            <a class="btn btn-pick" data-f="ask" href="about.html?about=B-04#contact">Write to the team</a>
+            <a class="link" href="about.html">Who is behind Autology</a>
+          </div>
+          <p class="who">Written for scientific collaborators and prospective technical hires. <span class="ph-inline" data-placeholder="audience">Placeholder: audience to be confirmed</span></p>
+        </div>
+        <div class="ticket">
+          <h3 class="h3">Your message so far</h3>
+          <dl>
+            <dt>About</dt><dd><span class="dots" data-f="id">B-04</span> <span class="small" data-f="about-meta">Group B, 5 links</span></dd>
+            <dt>Data</dt><dd>Illustrative data</dd>
+            <dt>Goes to</dt><dd>Not decided yet</dd>
+          </dl>
+          <div class="ph" data-placeholder="conversion action">
+            <span class="mono">Placeholder</span>
+            The desired conversion action and contact destination: where a message goes, and who answers it.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <a class="name" href="index.html">Autology</a>
+    <div class="ph" data-placeholder="logo"><span class="mono">Placeholder</span>Logo and brand assets. The name is set in plain type until they arrive.</div>
+    <div class="cols">
+      <div><p class="small" style="color:var(--on-night-2);max-width:22em">Continuous biologic telemetry and control.</p></div>
+      <div><h4>This page</h4><ul><li><a href="#work">The work</a></li><li><a href="#reading">Read your pin</a></li><li><a href="#approach">Approach</a></li><li><a href="#without">Without the canvas</a></li></ul></div>
+      <div><h4>The graph</h4><ul><li><a href="explore.html">Graph explorer</a></li><li><a href="explore.html?view=list">The list</a></li><li><a href="explore.html#storyboard">Every state</a></li></ul></div>
+      <div><h4>Autology</h4><ul><li><a href="science.html">Science</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <p class="fine">The graph on this site is illustrative data: a synthetic stand-in drawn for this design. It describes no real experiment or result. Scientific copy stays in draft until the approved narrative is supplied.</p>
+  </div>
+</footer>
+
+<div class="tray" id="tray" role="region" aria-label="Your pinned node" hidden>
+  <span class="tid dots" data-f="id">B-04</span>
+  <span class="tmeta"><i class="gdot g1" data-f="dot"></i><span class="txt" data-f="tray-meta">Group B, 5 links</span></span>
+  <div class="tacts">
+    <button class="unpin" type="button" data-unpin>Unpin</button>
+    <a class="btn btn-line btn-s open-x" data-f="open" href="explore.html?node=B-04">Open in explorer</a>
+    <a class="btn btn-pick btn-s" data-f="ask" href="about.html?about=B-04#contact">Ask about it</a>
+  </div>
+</div>
+
+<script src="js/graph-data.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

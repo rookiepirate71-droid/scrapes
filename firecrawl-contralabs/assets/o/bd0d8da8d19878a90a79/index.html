@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/bd0d8da8d19878a90a79/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/bd0d8da8d19878a90a79/index.html"><script data-fdbh="10">(function(){var ID="bd0d8da8d19878a90a79",P="/frontierdesign/o/bd0d8da8d19878a90a79/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town Yard Composting Course</title>
+<meta name="description" content="A practical online course in municipal composting, with a certificate your team can file.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7.5L12 18.5l4.5 2.5L15 13.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 18 9 12l6-6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-council" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 17h13V7H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+</svg>
+
+<header class="nav" id="nav"><span class="scroll-prog" aria-hidden="true"></span>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Town Yard home"><img crossorigin="anonymous" src="assets/lockup.png" alt="Town Yard"></a>
+    <ul>
+      <li><a href="#course">Course</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="right">
+      <a class="login-link" href="login.html">Log in</a>
+      <a class="btn btn-dark" href="checkout.html?plan=team">Enrol now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Mobile"><a href="#course">Course</a><a href="#stories">Stories</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <div class="mnav-ctas"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="checkout.html?plan=team">Enrol now</a></div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-words>Your town’s food waste is not done yet</h1>
+      <p class="sub rise">A practical online course in municipal composting, with a certificate your team can file.</p>
+      <div class="ctas rise">
+        <a class="btn btn-primary" href="checkout.html?plan=team">Enrol now</a>
+        <a class="link" href="#course">See the course <svg class="icon i-sm"><use href="#i-chev"/></svg></a>
+      </div>
+
+      <div class="stage" id="stage">
+        <svg class="ribbon" id="ribbon" viewBox="0 0 1400 560" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-60 470 C 120 470, 170 70, 400 46 S 760 70, 1000 52 S 1250 420, 1470 330"/>
+        </svg>
+        <div class="app" role="img" aria-label="The Town Yard course app: module list with progress and a lesson video with its documents">
+          <div class="bar"><i></i><i></i><i></i><span>learn.townyard.org</span></div>
+          <div class="body">
+            <aside class="side">
+              <div class="t">Municipal Composting</div>
+              <div class="pct"><span>Your progress</span><span>58%</span></div>
+              <div class="track"><b data-w="58%"></b></div>
+              <ol>
+                <li class="done"><span class="n">01</span>Biology of a working pile<span class="st"></span></li>
+                <li class="done"><span class="n">02</span>Designing collection<span class="st"></span></li>
+                <li class="done"><span class="n">03</span>Site set-up and permits<span class="st"></span></li>
+                <li class="now"><span class="n">04</span>Process control<span class="st"></span></li>
+                <li><span class="n">05</span>Quality and end markets<span class="st"></span></li>
+                <li><span class="n">06</span>Community programmes<span class="st"></span></li>
+                <li><span class="n">★</span>Capstone and certificate<span class="st"></span></li>
+              </ol>
+            </aside>
+            <div class="lesson">
+              <div class="meta"><span>Module 04</span><span><svg class="icon i-sm"><use href="#i-clock"/></svg>14 min</span></div>
+              <div class="player">
+                <img crossorigin="anonymous" src="assets/facility.jpg" alt="Site operator checking a windrow with a probe thermometer">
+                <div class="play"><i></i>Reading a temperature log</div>
+              </div>
+              <div class="lesson-row">
+                <h3>4.2 Reading a temperature log</h3>
+                <div class="docs"><span class="doc"><b>PDF</b>Temperature log template</span><span class="doc"><b class="ppt">PPTX</b>Turning schedule briefing</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float badge" data-delay="1900"><span class="m">🔥</span><div><b>5-day streak</b><br><span class="muted">Badge unlocked</span></div></div>
+        <div class="float quiz" data-delay="1500">
+          <span class="muted" style="font-size:12px;font-weight:500">Quick check</span>
+          <div class="q">How long must a windrow stay above 55 °C for sanitisation?</div>
+          <div class="opt">24 hours</div>
+          <div class="opt right" id="rightAns">3 consecutive days<span class="ok">Correct</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <p>Trusted by 40+ councils and community groups</p>
+      <div class="stg logos"><span>Northbrook Council</span><span>City of Westmere</span><span>Harlow Vale</span><span>Kelby Organics</span><span>Riverside Growers</span></div>
+    </div>
+  </div>
+
+  <section class="map-sec" id="course">
+    <div class="wrap">
+      <h2 class="h2" data-words>Six modules, from collection to finished compost</h2>
+      <div class="map-row">
+      <div class="map" id="map" data-parallax="0.04">
+        <img crossorigin="anonymous" src="assets/site-3d.jpg" alt="3D model of a municipal composting site with three compost bays, wheelie bins, kitchen caddies and a site office">
+        <span class="live" id="live" style="left:calc(39.1% - 28px);top:calc(32.3% - 46px)"><i></i><span id="temp">61.4</span> °C</span>
+      </div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+      <div class="facts">
+        <span><svg class="icon"><use href="#i-book"/></svg>38 lessons</span>
+        <span><svg class="icon"><use href="#i-clock"/></svg>9.5 hours</span>
+        <span><svg class="icon"><use href="#i-award"/></svg>CPD certificate</span>
+        <a href="assets/docs/town-yard-syllabus.pdf" download><svg class="icon"><use href="#i-down"/></svg>Download syllabus (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="roles">
+    <div class="wrap">
+      <h2 class="h2" data-words>Who is it for?</h2>
+      <div class="stg cols">
+        <div class="col"><svg class="icon"><use href="#i-council"/></svg><h3>Council staff</h3><p>Plan collection, pick a site model, report diversion.</p></div>
+        <div class="col"><svg class="icon"><use href="#i-truck"/></svg><h3>Site operators</h3><p>Control heat, moisture and turning. Stop the odour calls.</p></div>
+        <div class="col"><svg class="icon"><use href="#i-users"/></svg><h3>Community groups</h3><p>Run a tidy drop-off hub and keep people coming back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <div class="vis" id="vis">
+        <div class="cert" id="cert">
+          <div class="top"><img crossorigin="anonymous" src="assets/lockup.png" alt="Town Yard"><small>No. TY-2026-04812</small></div>
+          <span class="kind">Certificate of completion</span>
+          <span class="name">Helen Marsh</span>
+          <span class="muted" style="font-size:14px">Municipal Composting: Running a Programme</span>
+          <div class="bottom"><span>10 CPD hours</span><span>Issued 14 Nov 2026</span></div>
+        </div>
+        <div class="bdg hot" style="right:10px;top:60px" data-delay="0"><i>🔥</i>5-day streak</div>
+        <div class="bdg" style="left:300px;top:470px" data-delay="500"><i>✅</i>Capstone passed</div>
+      </div>
+      <div>
+        <h2 class="h2" data-words>Inside the course</h2>
+        <dl class="inside stg">
+          <div><dt>38 lessons</dt><dd>Video lessons of 10 to 25 minutes, most under a quarter of an hour, filmed on working sites</dd></div>
+          <div><dt>14 templates</dt><dd>Temperature log, contamination audit, permit guide, resident leaflet and more, ready to edit</dd></div>
+          <div><dt>6 quizzes</dt><dd>Three site scenarios per module, pass with two out of three</dd></div>
+          <div><dt>Team view</dt><dd>See who has finished which module, with streaks and a shared XP board</dd></div>
+          <div><dt>10 CPD hours</dt><dd>A numbered certificate anyone can check at townyard.org/verify</dd></div>
+        </dl>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stories" id="stories">
+    <div class="wrap">
+      <div class="row-head">
+        <h2 class="h2" data-words>Results from councils already composting</h2>
+        <div class="arrows"><button id="prev" aria-label="Previous story" disabled><svg class="icon"><use href="#i-chev-l"/></svg></button><button id="next" aria-label="Next story"><svg class="icon"><use href="#i-chev"/></svg></button></div>
+      </div>
+    </div>
+    <div class="track-x stg" id="slider" tabindex="0" aria-label="Learner stories">
+        <article class="story"><img crossorigin="anonymous" src="assets/p1.jpg" alt="Helen Marsh"><span class="res"><b data-count="11,4" data-fmt="pct">11%<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg>4%</b> contamination</span><div class="body"><blockquote>“Six months later we had a permitted site and a cabinet paper that passed first time.”</blockquote><div class="who"><b>Helen Marsh</b><span>Northbrook Council</span></div></div></article>
+        <article class="story"><img crossorigin="anonymous" src="assets/p2.jpg" alt="Gareth Doyle"><span class="res"><b data-count="0,80" data-fmt="neg">−80%</b> odour complaints</span><div class="body"><blockquote>“My crew finally has a shared language for temperature and turning.”</blockquote><div class="who"><b>Gareth Doyle</b><span>Kelby Organics</span></div></div></article>
+        <article class="story"><img crossorigin="anonymous" src="assets/p3.jpg" alt="Amira Costa"><span class="res"><b data-count="40,260" data-fmt="arrow">40<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg>260</b> households</span><div class="body"><blockquote>“The council now funds our drop-off hub.”</blockquote><div class="who"><b>Amira Costa</b><span>Riverside Growers</span></div></div></article>
+    </div>
+  </section>
+
+  <section class="instructors" id="team">
+    <div class="wrap">
+      <div class="photo-wrap"><img crossorigin="anonymous" class="photo" data-parallax="0.08" src="assets/training.jpg" alt="A Town Yard instructor training council staff at a compost bay"></div>
+      <div>
+        <h2 class="h2" data-words>Your instructors</h2>
+        <ul class="stg people">
+          <li class="rise"><b>Ruth Okafor</b><span>Former council waste manager</span></li>
+          <li class="rise"><b>Tom Lindqvist</b><span>15 years on windrow sites</span></li>
+          <li class="rise"><b>Priya Shah</b><span>Ran 30+ neighbourhood hubs</span></li>
+          <li class="rise"><b>Dan Hale</b><span>Permits and compliance</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="row-head">
+        <div><h2 class="h2" data-words>Pricing</h2><ul class="price-notes"><li><svg class="icon i-sm"><use href="#i-gift"/></svg><span><b>Module 1 is free</b> for anyone, no card needed</span></li><li><svg class="icon i-sm"><use href="#i-shield"/></svg><span><b>30-day money-back guarantee</b> on every paid plan, a full refund if the course is not right for you</span></li></ul></div>
+        <div class="toggle" id="toggle" role="group" aria-label="Payment schedule">
+          <span class="pill" aria-hidden="true"></span>
+          <button aria-pressed="true" data-m="full">Pay in full</button>
+          <button aria-pressed="false" data-m="split">3 monthly payments</button>
+        </div>
+      </div>
+      <div class="stg plans">
+        <article class="plan">
+          <span class="tg">For one learner</span>
+          <h3>Individual</h3>
+          <div class="amt" data-full="£390|one-off" data-split="£130|a month × 3"><strong>£390</strong><span>one-off</span></div>
+          <ul><li><svg class="icon"><use href="#i-check"/></svg>All 6 modules and capstone</li><li><svg class="icon"><use href="#i-check"/></svg>14 templates, PDFs and decks</li><li><svg class="icon"><use href="#i-check"/></svg>Quizzes and badges</li><li><svg class="icon"><use href="#i-check"/></svg>Certificate, 10 CPD hours</li></ul>
+          <a class="btn btn-ghost" href="checkout.html?plan=individual">Choose Individual</a>
+        </article>
+        <article class="plan team">
+          <span class="tg">Most popular</span>
+          <h3>Team</h3>
+          <div class="amt" data-full="£1,650|for 5 seats" data-split="£550|a month × 3"><strong>£1,650</strong><span>for 5 seats</span></div>
+          <ul><li><svg class="icon"><use href="#i-check"/></svg>Everything in Individual</li><li><svg class="icon"><use href="#i-check"/></svg>5 seats, extra £300 each</li><li><svg class="icon"><use href="#i-check"/></svg>Team progress dashboard</li><li><svg class="icon"><use href="#i-check"/></svg>Leaderboard and shared badges</li></ul>
+          <a class="btn btn-primary" href="checkout.html?plan=team">Choose Team</a>
+        </article>
+        <article class="plan council">
+          <span class="tg">Up to 25 seats</span>
+          <h3>Council</h3>
+          <div class="amt" data-full="£4,800|per year" data-split="£4,800|per year, by invoice"><strong>£4,800</strong><span>per year</span></div>
+          <ul><li><svg class="icon"><use href="#i-check"/></svg>Everything in Team</li><li><svg class="icon"><use href="#i-check"/></svg>Invoice and purchase order</li><li><svg class="icon"><use href="#i-check"/></svg>Live onboarding call</li><li><svg class="icon"><use href="#i-check"/></svg>Annual completion report</li></ul>
+          <a class="btn btn-dark" href="checkout.html?plan=council">Pay by invoice</a>
+        </article>
+      </div>
+      <div class="paymethods">
+        <span><svg class="icon i-sm"><use href="#i-card"/></svg>Card, Apple Pay, Google Pay</span>
+        <span><svg class="icon i-sm"><use href="#i-cal"/></svg>3 monthly payments</span>
+        <span><svg class="icon i-sm"><use href="#i-file"/></svg>Invoice or PO</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div>
+        <h2 class="h2" data-words>Common questions</h2>
+        <div class="ask"><img crossorigin="anonymous" src="assets/p1.jpg" alt=""><div><b>Still unsure?</b><a href="mailto:hello@townyard.org">hello@townyard.org</a></div></div>
+      </div>
+      <div class="stg qa">
+        <details open><summary>Can we pay by invoice?<span class="pm"><svg class="icon i-sm"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Yes. Pick invoice at checkout and we send it within one working day.</p></div></div></details>
+        <details><summary>How long do we have access?<span class="pm"><svg class="icon i-sm"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>For life, including every update. Council licences renew yearly.</p></div></div></details>
+        <details><summary>Is the certificate recognised?<span class="pm"><svg class="icon i-sm"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>It carries 10 CPD hours and a number anyone can verify online.</p></div></div></details>
+        <details><summary>Can we add seats later?<span class="pm"><svg class="icon i-sm"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Yes, £300 per seat, straight from your team dashboard.</p></div></div></details>
+        <details><summary>How long does it take?<span class="pm"><svg class="icon i-sm"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>About 9.5 hours. Most teams finish in four to six weeks.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="cta-card" id="cta">
+        <div>
+          <h2 data-words>Try Module 1 before your next shift</h2>
+          <div class="act"><a class="btn btn-dark" href="checkout.html?plan=individual&free=1">Start Module 1 free</a><small class="note-sub">6 lessons, 82 minutes, no card needed</small></div>
+        </div>
+        <div class="art" id="art"><img crossorigin="anonymous" data-parallax="0.1" src="assets/cycle-3d.jpg" alt="A kitchen caddy tipping food scraps that turn into compost and a seedling"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="lg"><img crossorigin="anonymous" src="assets/mark.png" alt="">Town Yard</div>
+        <p>Composting tips for councils and sites, once a month.</p>
+        <form class="nl" id="nl"><label class="sr" for="nl-email" hidden>Work email</label><input id="nl-email" type="email" placeholder="Work email" required><button type="submit">Subscribe</button></form>
+      </div>
+      <div class="ft-cols">
+        <div><b>Course</b><a href="#course">Modules</a><a href="#pricing">Pricing</a><a href="login.html">Log in</a></div>
+        <div><b>Town Yard</b><a href="#team">About</a><a href="#stories">Stories</a><a href="mailto:hello@townyard.org">Contact</a></div>
+        <div><b>Support</b><a href="#faq">FAQ</a><a href="assets/docs/town-yard-syllabus.pdf" download>Syllabus (PDF)</a><a href="mailto:hello@townyard.org">hello@townyard.org</a></div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <nav><span>© 2026 Town Yard</span><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><a href="legal.html#accessibility">Accessibility</a></nav>
+      <div class="soc"><a href="https://www.linkedin.com" aria-label="LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a><a href="https://www.instagram.com" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a><a href="https://www.youtube.com" aria-label="YouTube"><svg class="icon"><use href="#i-yt"/></svg></a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="course-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/e5a5a1afa7f1ced3a164/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/e5a5a1afa7f1ced3a164/index.html"><script data-fdbh="10">(function(){var ID="e5a5a1afa7f1ced3a164",P="/frontierdesign/o/e5a5a1afa7f1ced3a164/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMB.AI: AI dubbing, live translation and captions for sports, media and entertainment</title>
+<meta name="description" content="CAMB.AI localizes sports, media and entertainment with AI dubbing, live translation, captions and personalized commentary.">
+<link rel="preload" href="fonts/radio-canada-big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 20 20"><path d="M6 4.5h2.6v11H6zM11.4 4.5H14v11h-2.6z" fill="currentColor"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 20 20"><path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 7.5l4 5M17.5 7.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 20 20"><path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-captions" viewBox="0 0 20 20"><rect x="2.75" y="4.75" width="14.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.5h4M11 9.5h3.5M5.5 12h2.5M9.5 12h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-transcript" viewBox="0 0 20 20"><path d="M4 5h12M4 8.5h12M4 12h8M4 15.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 20 20"><path d="M15.5 10a5.5 5.5 0 1 1-1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14.5 3.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6.5h13M3.5 10h13M3.5 13.5h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="mini-wave" viewBox="0 0 104 16" preserveAspectRatio="none"><g fill="currentColor"><rect x="0" y="6.5" width="2" height="3"/><rect x="4" y="5.0" width="2" height="6"/><rect x="8" y="3.5" width="2" height="9"/><rect x="12" y="5.5" width="2" height="5"/><rect x="16" y="2.5" width="2" height="11"/><rect x="20" y="4.5" width="2" height="7"/><rect x="24" y="1.5" width="2" height="13"/><rect x="28" y="4.0" width="2" height="8"/><rect x="32" y="6.0" width="2" height="4"/><rect x="36" y="3.0" width="2" height="10"/><rect x="40" y="1.0" width="2" height="14"/><rect x="44" y="3.5" width="2" height="9"/><rect x="48" y="5.0" width="2" height="6"/><rect x="52" y="2.0" width="2" height="12"/><rect x="56" y="4.5" width="2" height="7"/><rect x="60" y="6.5" width="2" height="3"/><rect x="64" y="5.5" width="2" height="5"/><rect x="68" y="3.5" width="2" height="9"/><rect x="72" y="2.0" width="2" height="12"/><rect x="76" y="5.0" width="2" height="6"/><rect x="80" y="3.0" width="2" height="10"/><rect x="84" y="6.0" width="2" height="4"/><rect x="88" y="4.0" width="2" height="8"/><rect x="92" y="2.5" width="2" height="11"/><rect x="96" y="5.5" width="2" height="5"/><rect x="100" y="6.5" width="2" height="3"/></g></symbol>
+</svg>
+
+<a class="skip" href="#demo">Skip to the demo</a>
+
+<header class="nav" id="top">
+  <div class="nav__in">
+    <a class="nav__name" href="#top" data-placeholder="Brand files: logo not supplied, the name is set in plain type">CAMB.AI</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#demo">Demo</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#workflow">How it works</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="nav__clock" aria-hidden="true"><span class="mono" data-clock>00:15.0</span><span class="nav__clock-of mono">/ 00:32.0</span></p>
+    <div class="nav__routes">
+      <a class="link-quiet" href="#studio" data-route="studio">Try the studio</a>
+      <a class="btn btn--ink btn--sm" href="#team" data-route="team">Talk to the team</a>
+    </div>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet" data-menu><svg class="i"><use href="#i-menu"/></svg><span class="sr">Menu</span></button>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <nav aria-label="Sections, small screens">
+      <a href="#demo">Demo</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#workflow">How it works</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#faq">FAQ</a>
+      <a href="#studio" data-route="studio">Try the studio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- First screen: the category, the two routes, and one line of the clip in two languages on one timecode -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 id="h-hero">The same moment, in your audience’s language</h1>
+      <p class="hero__lede">CAMB.AI localizes sports, media and entertainment with AI dubbing, live translation and captions.</p>
+      <div class="routes">
+        <div class="route">
+          <a class="btn btn--ink" href="#team" data-route="team">Talk to the team</a>
+          <p class="route__who">For broadcasters, leagues and studios</p>
+        </div>
+        <div class="route">
+          <a class="link-arrow" href="#studio" data-route="studio">Try the studio <svg class="i"><use href="#i-arrow"/></svg></a>
+          <p class="route__who">For creators testing a clip</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The player: one component, from the first screen into the demo section -->
+    <div class="player" id="player" data-demo data-state="paused" data-track="original" data-lang="es">
+      <div class="stage" data-placeholder="Licensed demo clip and language pairs: not supplied. This demo clip placeholder runs silently on captions until a licensed clip is approved.">
+        <p class="stage__label mono"><span>Demo clip placeholder</span><span class="stage__meta">0:32</span></p>
+        <p class="stage__state mono" data-state-label aria-live="polite">Paused</p>
+        <div class="stage__wave" aria-hidden="true">
+          <div class="wave wave--orig"><svg data-wave="orig" viewBox="0 0 600 60" preserveAspectRatio="none"></svg></div>
+          <div class="wave wave--loc"><svg data-wave="loc" viewBox="0 0 600 60" preserveAspectRatio="none"></svg></div>
+          <span class="stage__head" data-stage-head></span>
+        </div>
+        <button class="stage__play" type="button" data-play aria-label="Play the demo clip"><svg class="i"><use href="#i-play"/></svg></button>
+        <div class="captions" data-captions aria-live="polite">
+          <p class="cap cap--main"><span data-cap-main>That is the moment this whole stadium has waited for.</span></p>
+          <p class="cap cap--other"><span class="cap__tag mono" data-cap-other-tag>Español</span> <span data-cap-other>Este es el momento que todo el estadio estaba esperando.</span></p>
+        </div>
+        <div class="stage__over stage__over--loading" data-over="loading">
+          <p>Loading the clip</p>
+          <span class="hatchbar" aria-hidden="true"></span>
+        </div>
+        <div class="stage__over stage__over--failed" data-over="failed">
+          <p class="over__title">Playback failed</p>
+          <p class="over__text">The clip did not load. Every line is still in the transcript.</p>
+          <div class="over__actions">
+            <button class="btn btn--light btn--sm" type="button" data-retry><svg class="i"><use href="#i-retry"/></svg>Try again</button>
+            <button class="btn btn--line-light btn--sm" type="button" data-open-transcript><svg class="i"><use href="#i-transcript"/></svg>Read the transcript</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="Demo controls">
+        <button class="tbtn tbtn--play" type="button" data-play aria-label="Play"><svg class="i" data-play-icon><use href="#i-play"/></svg></button>
+        <p class="tclock mono"><span data-time>00:15.0</span><span class="tclock__of"> / 00:32.0</span></p>
+        <div class="seg" role="group" aria-label="Listen to">
+          <button type="button" class="seg__b" data-track-btn="original" aria-pressed="true">Original</button>
+          <button type="button" class="seg__b" data-track-btn="localized" aria-pressed="false">Localized</button>
+        </div>
+        <button class="tbtn" type="button" data-sound aria-pressed="false"><svg class="i" data-sound-icon><use href="#i-sound-off"/></svg><span data-sound-label>Sound off</span></button>
+        <button class="tbtn" type="button" data-cc aria-pressed="true"><svg class="i"><use href="#i-captions"/></svg><span>Captions</span></button>
+      </div>
+
+      <div class="lanes" data-lanes>
+        <div class="lanes__labels">
+          <p class="lane__label lane__label--orig"><i class="sw sw--ink" aria-hidden="true"></i><span class="mono">Original</span><span>English</span></p>
+          <p class="lane__label lane__label--loc"><i class="sw sw--sig" aria-hidden="true"></i><span class="mono" data-lane-name lang="es">Versión localizada</span><span data-lane-lang>Español (Latinoamérica)</span></p>
+        </div>
+        <div class="lanes__time">
+          <div class="ruler mono" aria-hidden="true" data-ruler></div>
+          <div class="lane__track lane--orig" data-lane="orig"></div>
+          <div class="lane__track lane--loc" data-lane="loc"></div>
+          <div class="playhead" data-playhead aria-hidden="true"><span class="playhead__dot"></span></div>
+          <input class="scrub" type="range" min="0" max="320" step="1" value="150" aria-label="Position in the demo clip" data-scrub>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The demonstration: languages, transcript fallback and the states the brief names -->
+<section class="demo" id="demo" aria-labelledby="h-demo">
+  <div class="wrap demo__grid">
+    <div class="demo__intro">
+      <h2 id="h-demo">Compare the original with the localized version</h2>
+      <p>Press play to follow the line in English, then switch to the localized version. The playhead keeps its place, so you compare the same second in both.</p>
+      <p class="small">Sound stays off until you turn it on. Captions and the transcript carry every line, so the comparison still works on mute.</p>
+    </div>
+
+    <div class="deck" data-demo>
+      <fieldset class="langs">
+        <legend>Target language</legend>
+        <div class="langs__list" data-langs>
+          <button type="button" class="chip" data-lang-btn="es" aria-pressed="true">Español (Latinoamérica)</button>
+          <button type="button" class="chip" data-lang-btn="fr" aria-pressed="false">Français (Canada)</button>
+          <button type="button" class="chip" data-lang-btn="de" aria-pressed="false">Deutsch</button>
+          <button type="button" class="chip" data-lang-btn="pt" aria-pressed="false">Português (Brasil)</button>
+          <button type="button" class="chip" data-lang-btn="it" aria-pressed="false">Italiano</button>
+          <button type="button" class="chip chip--off" data-lang-btn="nl" aria-pressed="false" aria-describedby="nl-note">Nederlands <span class="chip__note" id="nl-note">not in this clip</span></button>
+        </div>
+        <p class="notice" data-notice role="status" hidden></p>
+      </fieldset>
+
+      <div class="deck__row">
+        <button type="button" class="btn btn--line" data-transcript-btn aria-expanded="false" aria-controls="transcript"><svg class="i"><use href="#i-transcript"/></svg><span data-transcript-label>Show the transcript</span></button>
+        <p class="deck__pairs mono">Demo clip placeholder: 0:32, English source; Spanish, French, German, Portuguese and Italian targets</p>
+      </div>
+
+      <div class="transcript" id="transcript" hidden>
+        <table>
+          <caption class="sr">Transcript of the demo clip placeholder, original and localized</caption>
+          <thead><tr><th scope="col" class="mono">Time</th><th scope="col">Original, English</th><th scope="col" data-th-loc>Español (Latinoamérica)</th></tr></thead>
+          <tbody data-transcript-body></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap board" data-demo>
+    <h3 class="board__h">Every state of the player</h3>
+    <p class="board__p">Select a frame to see that state in the player.</p>
+    <ol class="strip">
+      <li><button type="button" class="frame" data-preview="reset"><span class="pic" aria-hidden="true"><svg class="mw mw--o"><use href="#mini-wave"/></svg><svg class="mw mw--l"><use href="#mini-wave"/></svg><span class="pic__play"></span></span><span class="frame__t">Paused</span><span class="frame__d">The default. Nothing plays and no sound starts on its own.</span></button></li>
+      <li><button type="button" class="frame" data-preview="play"><span class="pic" aria-hidden="true"><svg class="mw mw--o"><use href="#mini-wave"/></svg><svg class="mw mw--l"><use href="#mini-wave"/></svg><span class="pic__cap"></span></span><span class="frame__t">Playing</span><span class="frame__d">The playhead runs; captions follow the line.</span></button></li>
+      <li><button type="button" class="frame" data-preview="original"><span class="pic" aria-hidden="true"><span class="pic__tag mono">EN</span><span class="pic__cap pic__cap--w"></span><span class="pic__sub"></span></span><span class="frame__t">Source language</span><span class="frame__d">Listening to the original, with the localized line beneath.</span></button></li>
+      <li><button type="button" class="frame" data-preview="localized"><span class="pic" aria-hidden="true"><span class="pic__tag pic__tag--sig mono">ES</span><span class="pic__cap pic__cap--w"></span><span class="pic__sub"></span></span><span class="frame__t">Target language</span><span class="frame__d">Same second, localized version on top.</span></button></li>
+      <li><button type="button" class="frame" data-preview="loading"><span class="pic" aria-hidden="true"><span class="pic__load"></span></span><span class="frame__t">Loading</span><span class="frame__d">Shown while the clip loads.</span></button></li>
+      <li><button type="button" class="frame" data-preview="failed"><span class="pic pic--failed" aria-hidden="true"><span class="pic__err mono">failed</span></span><span class="frame__t">Playback failure</span><span class="frame__d">Try again, or read the transcript.</span></button></li>
+      <li><button type="button" class="frame" data-preview="unavailable"><span class="pic pic--light" aria-hidden="true"><span class="pic__chip"></span><span class="pic__chip pic__chip--off"></span></span><span class="frame__t">Unavailable language</span><span class="frame__d">The comparison stays on the last language.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Use cases: three kinds of timing -->
+<section class="cases" id="use-cases" aria-labelledby="h-cases">
+  <div class="wrap">
+    <h2 id="h-cases" class="cases__h">Live broadcast, recorded content and accessibility</h2>
+    <div class="cases__grid">
+      <div class="cases__list" role="tablist" aria-label="Use cases" aria-orientation="vertical">
+        <button class="case" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true" tabindex="0">
+          <span class="case__t">Live broadcast</span>
+          <span class="case__d">Matches, races and live shows, translated while they happen.</span>
+        </button>
+        <button class="case" role="tab" id="tab-rec" aria-controls="panel-rec" aria-selected="false" tabindex="-1">
+          <span class="case__t">Recorded content</span>
+          <span class="case__d">Films, series, highlights and shows, dubbed before release.</span>
+        </button>
+        <button class="case" role="tab" id="tab-acc" aria-controls="panel-acc" aria-selected="false" tabindex="-1">
+          <span class="case__t">Accessibility</span>
+          <span class="case__d">Captions and subtitles for anyone watching without sound.</span>
+        </button>
+      </div>
+
+      <div class="cases__panels">
+        <div class="panel" role="tabpanel" id="panel-live" aria-labelledby="tab-live" tabindex="0">
+          <div class="diagram diagram--live" aria-hidden="true">
+            <div class="live">
+              <div class="live__row"><span class="live__k mono">Speech</span><div class="live__win"><div class="live__belt" data-belt="orig"></div></div></div>
+              <div class="live__row"><span class="live__k mono">Translated</span><div class="live__win"><div class="live__belt live__belt--loc" data-belt="loc"></div></div></div>
+              <span class="live__now"><span class="mono">now</span></span>
+            </div>
+          </div>
+          <div class="panel__copy">
+            <p>Commentary and speech are translated while the event is still on, so viewers in another language follow the same play as it happens. Personalized commentary is part of the sports offering.</p>
+            <p class="ph-inline" data-placeholder="Approved capability matrix: which live outputs each product tier includes">Placeholder: approved capability matrix for live outputs</p>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-rec" aria-labelledby="tab-rec" tabindex="0" hidden>
+          <div class="diagram diagram--rec" aria-hidden="true">
+            <div class="rec">
+              <div class="rec__ruler mono"><span>start</span><span>end</span></div>
+              <div class="rec__row"><span class="rec__k mono">English</span><div class="rec__bars" data-rec="ink"></div></div>
+              <div class="rec__row"><span class="rec__k mono">Español</span><div class="rec__bars" data-rec="sig"></div></div>
+              <div class="rec__row"><span class="rec__k mono">Français</span><div class="rec__bars" data-rec="sig"></div></div>
+              <div class="rec__row"><span class="rec__k mono">Deutsch</span><div class="rec__bars" data-rec="hatch"></div></div>
+              <span class="rec__release mono">release</span>
+            </div>
+          </div>
+          <div class="panel__copy">
+            <p>Dialogue and commentary are dubbed and captioned before the programme goes out, one version per language, each lined up against the original cut.</p>
+            <p class="ph-inline" data-placeholder="Approved capability matrix: which recorded-content outputs each product tier includes">Placeholder: approved capability matrix for recorded content</p>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-acc" aria-labelledby="tab-acc" tabindex="0" hidden>
+          <div class="diagram diagram--acc" aria-hidden="true">
+            <div class="acc">
+              <div class="acc__screen">
+                <p class="acc__cap">Listen to that noise.</p>
+                <p class="acc__cap">They will remember this one for years.</p>
+              </div>
+              <ol class="acc__list mono">
+                <li><span>00:18.6</span> Listen to that noise.</li>
+                <li><span>00:20.4</span> They will remember this one for years.</li>
+                <li><span>00:24.0</span> And on the bench, the coach can finally sit down.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="panel__copy">
+            <p>Captions and subtitles turn speech and commentary into readable text, for viewers who watch on mute, who are deaf or hard of hearing, or who read faster than they listen.</p>
+            <p class="ph-inline" data-placeholder="Approved capability matrix: caption and subtitle outputs by product tier">Placeholder: approved capability matrix for captions and subtitles</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workflow: a ruled chart, rows are languages, columns are the three stages -->
+<section class="flow" id="workflow" aria-labelledby="h-flow">
+  <div class="wrap">
+    <div class="flow__head">
+      <h2 id="h-flow">What goes in, what changes, what comes out</h2>
+      <p>One source becomes one version per language. Each row below is a language; read it from left to right.</p>
+    </div>
+
+    <div class="chart" role="img" aria-label="Chart: an English source passes through transcription, translation and voicing into Spanish, French, German and Portuguese versions, delivered as dubbed tracks, captions or a live stream">
+      <div class="chart__cols mono" aria-hidden="true">
+        <span></span><span>Input</span><span>Transformation</span><span>Output and delivery</span>
+      </div>
+      <div class="chart__grid" aria-hidden="true">
+        <div class="crow">
+          <span class="crow__k mono">English</span>
+          <span class="cell"><i class="bar bar--ink" style="--a:6%;--b:96%"></i></span>
+          <span class="cell"><i class="bar bar--ink" style="--a:0%;--b:30%"></i><b class="note mono" style="--at:32%"><svg class="i i--sm"><use href="#i-arrow"/></svg>transcribed</b></span>
+          <span class="cell"></span>
+        </div>
+        <div class="crow">
+          <span class="crow__k mono">Español</span>
+          <span class="cell"></span>
+          <span class="cell"><i class="bar bar--hatch" style="--a:24%;--b:62%"></i><i class="bar bar--sig" style="--a:62%;--b:100%"></i></span>
+          <span class="cell"><i class="bar bar--sig" style="--a:0%;--b:58%"></i><b class="note mono" style="--at:61%"><svg class="i i--sm"><use href="#i-arrow"/></svg>dubbed track</b></span>
+        </div>
+        <div class="crow">
+          <span class="crow__k mono">Français</span>
+          <span class="cell"></span>
+          <span class="cell"><i class="bar bar--hatch" style="--a:28%;--b:70%"></i><i class="bar bar--sig" style="--a:70%;--b:100%"></i></span>
+          <span class="cell"><i class="bar bar--sig" style="--a:0%;--b:44%"></i><b class="note mono" style="--at:47%"><svg class="i i--sm"><use href="#i-arrow"/></svg>captions</b></span>
+        </div>
+        <div class="crow">
+          <span class="crow__k mono">Deutsch</span>
+          <span class="cell"></span>
+          <span class="cell"><i class="bar bar--hatch" style="--a:30%;--b:100%"></i></span>
+          <span class="cell"><i class="bar bar--hatch" style="--a:0%;--b:22%"></i><b class="note mono" style="--at:25%"><svg class="i i--sm"><use href="#i-arrow"/></svg>in progress</b></span>
+        </div>
+        <div class="crow">
+          <span class="crow__k mono">Português</span>
+          <span class="cell"></span>
+          <span class="cell"><i class="bar bar--sig" style="--a:20%;--b:100%"></i></span>
+          <span class="cell"><i class="bar bar--sig" style="--a:0%;--b:66%"></i><b class="note mono" style="--at:69%"><svg class="i i--sm"><use href="#i-arrow"/></svg>live stream</b></span>
+        </div>
+      </div>
+      <ul class="legend mono" aria-hidden="true">
+        <li><i class="key key--ink"></i>source language</li>
+        <li><i class="key key--hatch"></i>being transcribed, translated or voiced</li>
+        <li><i class="key key--sig"></i>localized version</li>
+      </ul>
+    </div>
+
+    <div class="flow__cols">
+      <div>
+        <h3>Input</h3>
+        <p>A recorded file or a live feed, in its original language. Text, websites and images can be translated too.</p>
+      </div>
+      <div>
+        <h3>Transformation</h3>
+        <p>Speech is transcribed, translated and voiced in the target language, with captions and subtitles made alongside.</p>
+      </div>
+      <div>
+        <h3>Output and delivery</h3>
+        <p>A dubbed audio track, captions and subtitles, or a translated live stream, delivered back into your workflow or through the speech and voice API.</p>
+        <p class="ph-inline" data-placeholder="Approved capability matrix: which outputs each product tier includes">Placeholder: approved capability matrix, which outputs each product tier includes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The offering in plain words: a field guide, grouped by who meets it -->
+<section class="guide" id="offering" aria-labelledby="h-guide">
+  <div class="wrap">
+    <div class="guide__head">
+      <h2 id="h-guide">Each part of the offering, in plain words</h2>
+      <p class="ph-inline" data-placeholder="Approved product naming and capability matrix">Placeholder: approved product names and capability matrix</p>
+    </div>
+    <div class="guide__cols">
+      <div class="guide__group">
+        <h3>What your audience watches and hears</h3>
+        <dl class="terms">
+          <div><dt>AI dubbing</dt><dd>The speech in a recording, voiced again in another language.</dd></div>
+          <div><dt>Live translation</dt><dd>Speech in a live broadcast, translated while it airs.</dd></div>
+          <div><dt>Captions and subtitles</dt><dd>Speech as text on screen, in the original language or in another.</dd></div>
+          <div><dt>Personalized commentary</dt><dd>Commentary on content, entertainment and sports, personalized for the audience watching.</dd></div>
+        </dl>
+      </div>
+      <div class="guide__group">
+        <h3>What your own products and channels can use</h3>
+        <dl class="terms">
+          <div><dt>Text to speech</dt><dd>Written text, read out as spoken audio.</dd></div>
+          <div><dt>Real-time speech translation</dt><dd>Spoken words, translated as they are said.</dd></div>
+          <div><dt>Website translation</dt><dd>The text of a website, in another language.</dd></div>
+          <div><dt>Image translation</dt><dd>The words inside an image, in another language.</dd></div>
+          <div><dt>Speech and voice API</dt><dd>Speech and voice features, called from your own software.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proof: kept quieter than the sample -->
+<section class="proof" id="evidence" aria-labelledby="h-proof">
+  <div class="wrap proof__grid">
+    <div class="proof__intro">
+      <h2 id="h-proof">Evidence and research</h2>
+      <p>CAMB.AI publishes customer examples and research for evaluators who need more depth than a demo.</p>
+    </div>
+
+    <div class="ph-block" data-placeholder="Approved customer evidence and logo permissions">
+      <p class="ph-block__l mono">Placeholder: approved customer evidence</p>
+      <dl class="slots">
+        <div><dt>Customer and logo</dt><dd>Name and logo, with written permission to show them</dd></div>
+        <div><dt>Context</dt><dd>What was localized, into which languages, for which audience</dd></div>
+        <div><dt>Quote or result</dt><dd>The customer’s own words, attributed, with a link to the source</dd></div>
+      </dl>
+      <p class="ph-block__foot mono" data-placeholder="Approved claims: any count or result needs approved copy">Placeholder: approved claims for any count or result</p>
+    </div>
+
+    <div class="ph-block ph-block--refs" data-placeholder="Approved research references for the technical credibility section">
+      <p class="ph-block__l mono">Placeholder: approved research references</p>
+      <ol class="refs">
+        <li><span class="refs__t">Research reference</span><span class="refs__m mono">venue</span><span class="refs__d mono">date</span></li>
+        <li><span class="refs__t">Research reference</span><span class="refs__m mono">venue</span><span class="refs__d mono">date</span></li>
+        <li><span class="refs__t">Research reference</span><span class="refs__m mono">venue</span><span class="refs__d mono">date</span></li>
+      </ol>
+      <p class="ph-block__foot">For evaluators: each entry gets its title, where it was published, when, and a link to the paper.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq__grid">
+    <h2 id="h-faq">Questions</h2>
+    <div class="faq__list">
+      <details>
+        <summary><span>What does CAMB.AI localize?</span><svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Content, entertainment and sports: AI dubbing, live translation, captions and subtitles, and personalized commentary. Text to speech, real-time speech translation, website translation, image translation and a speech and voice API are offered too.</p>
+      </details>
+      <details>
+        <summary><span>Should I talk to the team or try the studio?</span><svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Talk to the team if you are planning localization for a broadcaster, a league, a studio or a platform. Try the studio if you want to test a clip yourself first.</p>
+      </details>
+      <details>
+        <summary><span>Which languages can I choose?</span><svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>That depends on the product and the content. The team can confirm the languages and pairs for your project.</p>
+        <p class="ph-inline" data-placeholder="Approved claims: language list and counts">Placeholder: approved claims on languages</p>
+      </details>
+      <details>
+        <summary><span>Can viewers follow without sound?</span><svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Yes. Captions and subtitles are part of the offering, and the demo carries captions and a full transcript for every line.</p>
+      </details>
+      <details>
+        <summary><span>Does every plan include every capability?</span><svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>No. Each product tier includes a different set of outputs, set out in the approved capability matrix.</p>
+        <p class="ph-inline" data-placeholder="Approved capability matrix by product tier">Placeholder: approved capability matrix</p>
+      </details>
+      <details>
+        <summary><span>Where can I read the research?</span><svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>CAMB.AI publishes its research. Approved references, each with a link, sit under Evidence and research.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Close: the company's own line, and the two routes -->
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close" class="close__line">We were born to reach 8 billion people. And to sound like home to everyone.</h2>
+    <div class="close__routes">
+      <div class="close__route" id="team">
+        <p class="close__who">For media, sports and entertainment teams planning localization</p>
+        <a class="btn btn--ink" href="#team" data-route="team">Talk to the team <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="close__route" id="studio">
+        <p class="close__who">For creators and operators who want to test a clip</p>
+        <a class="btn btn--line-ink" href="#studio" data-route="studio">Try the studio <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="close__ph mono" data-placeholder="CTA destinations for the enterprise and self-serve routes">Placeholder: CTA destinations for both routes</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <p class="foot__name">CAMB.AI</p>
+      <p class="foot__logo mono" data-placeholder="Brand files: logo not supplied">Placeholder: logo from the brand files</p>
+    </div>
+    <div>
+      <p class="foot__h">Offerings</p>
+      <ul>
+        <li>AI dubbing</li>
+        <li>Live translation</li>
+        <li>Captions and subtitles</li>
+        <li>Personalized commentary</li>
+        <li>Text to speech</li>
+        <li>Speech and voice API</li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot__h">On this page</p>
+      <ul>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#use-cases">Use cases</a></li>
+        <li><a href="#workflow">How it works</a></li>
+        <li><a href="#evidence">Evidence and research</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot__h">Routes</p>
+      <ul>
+        <li><a href="#team" data-route="team">Talk to the team</a></li>
+        <li><a href="#studio" data-route="studio">Try the studio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__fine mono">
+    <p>© CAMB.AI</p>
+  </div>
+</footer>
+
+<script src="demo.js" defer></script>
+</body>
+</html>

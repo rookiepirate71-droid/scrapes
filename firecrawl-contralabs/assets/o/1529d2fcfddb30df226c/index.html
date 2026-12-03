@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/1529d2fcfddb30df226c/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/1529d2fcfddb30df226c/index.html"><script data-fdbh="10">(function(){var ID="1529d2fcfddb30df226c",P="/frontierdesign/o/1529d2fcfddb30df226c/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMB.AI: AI localization for content, entertainment and sports</title>
+<meta name="description" content="CAMB.AI localizes video for content, entertainment and sports: AI dubbing, live translation, captions and subtitles, and personalized commentary.">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+
+<header class="nav" id="top">
+  <div class="nav-in wrap">
+    <a class="brand" href="#top" aria-label="CAMB.AI, back to top">
+      <span class="logo-slot" data-placeholder="logo">Logo</span>
+      <span class="brand-name">CAMB.AI</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#demo">Demo</a>
+      <a href="#routes">Routes</a>
+      <a href="#how">Workflow</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-act">
+      <a class="link-route" href="#start" data-route="studio">Try the studio</a>
+      <a class="btn" href="#start" data-route="team">Talk to the team</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <nav class="wrap sheet-in" aria-label="Sections, phone">
+      <a href="#demo">Demo</a>
+      <a href="#routes">Routes</a>
+      <a href="#how">Workflow</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#faq">FAQ</a>
+      <a href="#start" data-route="studio">Try the studio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1. First screen: the routing plan -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-top">
+    <h1 id="hero-h">Send one source to every audience in its own language</h1>
+    <div class="hero-aside">
+      <p class="lede">AI localization for content, entertainment and sports.</p>
+      <div class="routes">
+        <div class="route">
+          <a class="btn btn-lg" href="#start" data-route="team">Talk to the team</a>
+          <span class="route-for">For media teams</span>
+        </div>
+        <div class="route">
+          <a class="link-route link-lg" href="#start" data-route="studio">Try the studio<svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <span class="route-for">Test a clip</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <figure class="wrap plan" data-demo aria-label="Routing plan for the demo clip">
+    <div class="plan-source">
+      <a class="src-screen" href="#demo" aria-label="Demo clip placeholder, 0:30, English source. Open the player">
+        <span class="tag-demo">Demo clip placeholder, 0:30</span>
+        <div class="src-meter" aria-hidden="true"><span class="meter-name">EN</span><span class="ladder ladder-static"></span></div>
+        <span class="src-line"><span class="src-lang">EN</span><span class="src-text" id="plan-line">Here they come, out of the tunnel.</span></span>
+      </a>
+    </div>
+    <svg class="plan-wires" aria-hidden="true"></svg>
+    <ol class="plan-out" aria-label="Outputs">
+      <li><a class="out-row" href="#demo" data-lang="es" data-wire="dub"><span class="key k-dub" aria-hidden="true"></span><span class="out-form">Dubbed voice</span><span class="out-lang">Español</span></a></li>
+      <li><a class="out-row" href="#demo" data-lang="fr" data-wire="live"><span class="key k-live" aria-hidden="true"></span><span class="out-form">Live translation</span><span class="out-lang">Français</span></a></li>
+      <li><a class="out-row" href="#demo" data-lang="pt" data-wire="cap"><span class="key k-cap" aria-hidden="true"></span><span class="out-form">Captions</span><span class="out-lang">Português</span></a></li>
+    </ol>
+  </figure>
+</section>
+
+<!-- 2. The demonstration -->
+<section class="sec demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <h2 class="statement" id="demo-h">Hear the same clip leave in another language. <span class="cont">Captions stay on, so it still reads with the sound off.</span></h2>
+
+    <div class="demo-grid" data-demo id="player" data-status="paused" data-track="original" data-lang="es">
+      <div class="player">
+        <div class="screen" id="screen">
+          <div class="scr-top">
+            <span class="tag-demo">Demo clip placeholder</span>
+            <span class="scr-meta">0:30, English source</span>
+            <span class="readout scr-state" id="scr-state" aria-live="polite">Paused</span>
+          </div>
+          <div class="scr-mid" aria-hidden="true">
+            <div class="meter-pair">
+              <div class="meter" id="meter-src"><span class="meter-name">EN</span><span class="ladder"></span></div>
+              <div class="meter" id="meter-tgt"><span class="meter-name" id="meter-tgt-name">ES</span><span class="ladder"></span></div>
+            </div>
+            <p class="hearing"><span class="hearing-l">Hearing</span><span class="readout hearing-v" id="hearing">Original, English</span></p>
+          </div>
+          <div class="scr-caps" id="caps">
+            <p class="cap-main" id="cap-main" lang="en">Here they come, out of the tunnel.</p>
+            <p class="cap-alt"><span class="cap-alt-l" id="cap-alt-l">ES</span><span id="cap-alt" lang="es">Ahí vienen, salen del túnel.</span></p>
+          </div>
+          <div class="overlay" id="ov-loading" hidden>
+            <p class="readout ov-big">Loading</p>
+            <svg class="bar" viewBox="0 0 180 8" aria-hidden="true"><rect class="bar-bg" width="180" height="8"/><rect class="bar-run" width="72" height="8"/></svg>
+            <p class="ov-note">Fetching the localized track.</p>
+          </div>
+          <div class="overlay" id="ov-failed" hidden>
+            <p class="readout ov-big">Playback failed</p>
+            <p class="ov-note">The captions and the transcript still work.</p>
+            <div class="ov-acts"><button type="button" class="link-route" id="retry">Try again</button><button type="button" class="link-route" data-open-transcript>Read the transcript</button></div>
+          </div>
+          <div class="overlay" id="ov-unavail" hidden>
+            <p class="readout ov-big">Not in this clip</p>
+            <p class="ov-note"><span lang="de">Deutsch</span> is not one of this demo clip's language pairs.</p>
+            <div class="ov-acts"><button type="button" class="link-route" id="back-lang">Back to <span id="back-lang-name">Español (Latinoamérica)</span></button></div>
+          </div>
+        </div>
+
+        <div class="transport" role="group" aria-label="Player controls">
+          <div class="t-row t-row1">
+          <button type="button" class="soft s-play" id="play" aria-label="Play">
+            <svg class="ic ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+            <svg class="ic ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+            <span class="soft-l" id="play-l">Play</span>
+          </button>
+          <div class="scrub">
+            <label class="sr" for="seek">Position in the clip</label>
+            <input type="range" id="seek" min="0" max="300" value="0" step="1">
+            <span class="time" id="time">00:00 / 00:30</span>
+          </div>
+          </div>
+          <div class="t-row t-row2">
+          <div class="ab" role="group" aria-label="Which version you hear">
+            <button type="button" class="soft s-ab" id="ab-orig" aria-pressed="true"><span class="key k-paper" aria-hidden="true"></span><span class="soft-l">Original</span></button>
+            <button type="button" class="soft s-ab" id="ab-loc" aria-pressed="false"><span class="key k-dub" aria-hidden="true"></span><span class="soft-l">Localized <span class="soft-sub" id="loc-sub" lang="es">Versión doblada</span></span></button>
+          </div>
+          <button type="button" class="soft s-sound" id="sound" aria-pressed="false">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="x" d="M11 6l4 4M15 6l-4 4"/><path class="w" d="M11.5 5.5c1.3 1.4 1.3 3.6 0 5"/></svg>
+            <span class="soft-l" id="sound-l">Sound off</span>
+          </button>
+          <label class="vol"><span class="sr">Volume</span><input type="range" id="vol" min="0" max="10" value="7" disabled></label>
+          <button type="button" class="soft s-cap" id="cc" aria-pressed="true"><span class="key k-cap" aria-hidden="true"></span><span class="soft-l">Captions</span></button>
+          <button type="button" class="soft s-tr" id="tr-btn" aria-expanded="false" aria-controls="transcript"><span class="soft-l">Transcript</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="board" role="group" aria-labelledby="board-h">
+        <p class="board-h" id="board-h">Target language</p>
+        <ul class="langs" id="langs">
+          <li><button type="button" class="lang" data-lang="es" aria-pressed="true"><span class="lang-name" lang="es">Español (Latinoamérica)</span><span class="lang-en">Spanish, Latin America</span><span class="lang-st">Ready</span></button></li>
+          <li><button type="button" class="lang" data-lang="fr" aria-pressed="false"><span class="lang-name" lang="fr">Français (Canada)</span><span class="lang-en">French, Canada</span><span class="lang-st">Ready</span></button></li>
+          <li><button type="button" class="lang" data-lang="pt" aria-pressed="false"><span class="lang-name" lang="pt">Português (Brasil)</span><span class="lang-en">Portuguese, Brazil</span><span class="lang-st">Ready</span></button></li>
+          <li><button type="button" class="lang" data-lang="id" aria-pressed="false"><span class="lang-name" lang="id">Bahasa Indonesia</span><span class="lang-en">Indonesian</span><span class="lang-st">Ready</span></button></li>
+          <li><button type="button" class="lang is-off" data-lang="de" aria-pressed="false"><span class="lang-name" lang="de">Deutsch</span><span class="lang-en">German</span><span class="lang-st">Not in this clip</span></button></li>
+        </ul>
+        <p class="board-note">The source is English. Pick a language, then switch between Original and Localized at any moment.</p>
+        <p class="ph ph-line" data-placeholder="licensed clip">Placeholder: licensed demo clip and its approved language pairs</p>
+      </div>
+
+      <div class="transcript" id="transcript" hidden>
+        <table>
+          <caption class="sr">Transcript of the demo clip, English and the target language</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">English, original</th><th scope="col" id="tr-tgt-h">Español (Latinoamérica)</th></tr></thead>
+          <tbody id="tr-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="story" data-demo>
+      <p class="story-h">Every state of the player. Pick one to set the player above.</p>
+      <ol class="tiles" id="tiles">
+        <li><button type="button" class="tile" data-set="paused"><span class="tile-scr"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 7h4v18h-4zM18 7h4v18h-4z"/></svg></span><span class="tile-l">Paused</span><span class="tile-n">Default. Nothing plays until you press Play.</span></button></li>
+        <li><button type="button" class="tile" data-set="playing"><span class="tile-scr"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6v20l16-10z"/></svg></span><span class="tile-l">Playing</span><span class="tile-n">Meters move; captions follow the line.</span></button></li>
+        <li><button type="button" class="tile" data-set="original"><span class="tile-scr"><span class="readout tile-txt">EN</span></span><span class="tile-l">Source language</span><span class="tile-n">The original, with the target caption under it.</span></button></li>
+        <li><button type="button" class="tile" data-set="localized"><span class="tile-scr"><span class="readout tile-txt t-dub">ES</span></span><span class="tile-l">Target language</span><span class="tile-n">The dub, at the same second, with the source caption under it.</span></button></li>
+        <li><button type="button" class="tile" data-set="loading"><span class="tile-scr"><svg class="tile-bar" viewBox="0 0 90 8" aria-hidden="true"><rect class="bar-bg" width="90" height="8"/><rect class="bar-fix" width="36" height="8"/></svg></span><span class="tile-l">Loading</span><span class="tile-n">Shown while a track is fetched.</span></button></li>
+        <li><button type="button" class="tile" data-set="failed"><span class="tile-scr"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24" class="stroke"/></svg></span><span class="tile-l">Playback failed</span><span class="tile-n">Retry, or read the transcript instead.</span></button></li>
+        <li><button type="button" class="tile" data-set="unavailable"><span class="tile-scr"><span class="readout tile-txt t-dim">DE</span></span><span class="tile-l">Not in this clip</span><span class="tile-n">The language exists, the clip lacks it.</span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Use cases as routes -->
+<section class="sec routes-sec" id="routes" aria-labelledby="routes-h">
+  <div class="wrap">
+    <h2 class="statement" id="routes-h">Three routes leave the same source. <span class="cont">Start with the one your audience meets first.</span></h2>
+
+    <div class="route-grid">
+      <article class="rt rt-live">
+        <h3><span class="key k-live" aria-hidden="true"></span>Live broadcast</h3>
+        <p>Matches, events and shows that happen once. Live translation follows the commentary as it is spoken, so a second audience hears the moment as it happens.</p>
+        <div class="mini mini-live" data-demo aria-hidden="true">
+          <div class="mini-bar"><span class="key k-live"></span><span>Live feed</span><span class="mini-r">Français (Canada)</span></div>
+          <div class="live-rows">
+            <p class="lv lv-src"><span class="readout lv-t">19:42:06</span><span>He shoots, and it is in.</span></p>
+            <p class="lv lv-tgt"><span class="readout lv-t">19:42:06</span><span lang="fr">Il frappe, et c'est le but.</span></p>
+            <p class="lv lv-src"><span class="readout lv-t">19:42:09</span><span>Look at the bench, they cannot believe it.</span></p>
+            <p class="lv lv-tgt"><span class="readout lv-t">19:42:09</span><span lang="fr">Regardez le banc, ils n'y croient pas.</span></p>
+          </div>
+        </div>
+        <ul class="ruled">
+          <li>Live translation</li>
+          <li>Real-time speech translation</li>
+          <li>Personalized commentary</li>
+        </ul>
+      </article>
+
+      <article class="rt rt-rec">
+        <h3><span class="key k-dub" aria-hidden="true"></span>Recorded content</h3>
+        <p>Series, films, highlights and back catalogue. A finished file gets new voice tracks and subtitles.</p>
+        <div class="mini mini-rec" data-demo aria-hidden="true">
+          <div class="mini-bar"><span class="key k-dub"></span><span>Episode file</span><span class="mini-r">Tracks</span></div>
+          <table class="tracks">
+            <tr><td>Original</td><td>English</td><td class="st">Source</td></tr>
+            <tr><td>Dub</td><td lang="es">Español</td><td class="st st-dub">Ready</td></tr>
+            <tr><td>Dub</td><td lang="pt">Português</td><td class="st st-dub">Ready</td></tr>
+            <tr><td>Subtitles</td><td lang="id">Indonesia</td><td class="st st-cap">Ready</td></tr>
+          </table>
+        </div>
+        <ul class="ruled">
+          <li>AI dubbing</li>
+          <li>Captions and subtitles</li>
+          <li>Text to speech</li>
+        </ul>
+      </article>
+
+      <article class="rt rt-acc">
+        <div class="mini mini-acc" data-demo aria-hidden="true">
+          <div class="mini-bar"><span class="key k-cap"></span><span>Caption track</span><span class="mini-r">Sound off</span></div>
+          <ol class="cues">
+            <li><span class="readout cue-t">00:05</span><span class="cue-s">Commentator</span><span>Listen to that. The whole ground is on its feet.</span></li>
+            <li><span class="readout cue-t">00:08</span><span class="cue-s">Crowd</span><span>[cheering]</span></li>
+            <li><span class="readout cue-t">00:10</span><span class="cue-s">Commentator</span><span>A long wait for this night, and it starts now.</span></li>
+          </ol>
+        </div>
+        <div class="rt-acc-text">
+          <h3><span class="key k-cap" aria-hidden="true"></span>Accessibility</h3>
+          <p>For people who watch without sound or need the words on screen. Captions and subtitles carry speech and sound cues in the viewer's language.</p>
+          <ul class="ruled">
+            <li>Captions and subtitles</li>
+            <li>Website translation</li>
+            <li>Image translation</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <p class="ph ph-line" data-placeholder="capability matrix">Placeholder: approved naming and capability matrix, showing which route is in which product</p>
+  </div>
+</section>
+
+<!-- 4. Workflow as a signal chain -->
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 class="statement" id="how-h">What goes in, what happens to it, where it comes out.</h2>
+
+    <div class="chain" id="chain">
+      <svg class="chain-wires" aria-hidden="true"></svg>
+      <div class="col col-in">
+        <p class="col-h">Input</p>
+        <ul class="jacks">
+          <li><span class="jack" aria-hidden="true"></span>Live feed</li>
+          <li><span class="jack" aria-hidden="true"></span>Video or audio file</li>
+          <li><span class="jack" aria-hidden="true"></span>Script or text</li>
+          <li><span class="jack" aria-hidden="true"></span>Web page or image</li>
+        </ul>
+      </div>
+      <div class="col col-tf">
+        <p class="col-h">Transformation</p>
+        <ol class="steps">
+          <li><span class="readout step-n">A</span>Speech becomes text</li>
+          <li><span class="readout step-n">B</span>Text is translated</li>
+          <li><span class="readout step-n">C</span>The translation is voiced or captioned</li>
+        </ol>
+      </div>
+      <div class="col col-out">
+        <p class="col-h">Output</p>
+        <ul class="jacks">
+          <li><span class="key k-dub" aria-hidden="true"></span>Dubbed voice track</li>
+          <li><span class="key k-live" aria-hidden="true"></span>Live translated audio</li>
+          <li><span class="key k-cap" aria-hidden="true"></span>Captions and subtitles</li>
+          <li><span class="key k-dub" aria-hidden="true"></span>Personalized commentary</li>
+        </ul>
+      </div>
+      <div class="col col-dl">
+        <p class="col-h">Delivery</p>
+        <ul class="plain">
+          <li><b>Studio</b> Review and test it yourself</li>
+          <li><b>Speech and voice API</b> Build it into your own product</li>
+          <li><b>With the team</b> Plan delivery into your channel</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="how-copy">
+      <p><b>In.</b> A live feed, a finished file, a script, a page. One source, whatever its form.</p>
+      <p><b>Through.</b> The speech is written down, translated, then spoken or set as captions in the new language.</p>
+      <p><b>Out.</b> Voice tracks, live audio and caption files, back to wherever your audience already watches.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Evidence and research, kept quiet -->
+<section class="sec proof" id="evidence" aria-labelledby="proof-h">
+  <div class="wrap proof-grid">
+    <div class="proof-head">
+      <h2 id="proof-h">Who uses it, and the research behind it</h2>
+      <p>Each line below fills in once the copy is approved and sourced.</p>
+    </div>
+    <div class="proof-body">
+      <table class="board-table">
+        <caption class="sr">Customer evidence</caption>
+        <thead><tr><th scope="col">Organisation</th><th scope="col">Route</th><th scope="col">What they localized</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr class="ph-row" data-placeholder="customer evidence"><td colspan="4">Placeholder: approved customer evidence, with logo permission and its source</td></tr>
+          <tr class="ph-row" data-placeholder="customer evidence"><td colspan="4">Placeholder: approved customer evidence, live broadcast</td></tr>
+          <tr class="ph-row" data-placeholder="customer evidence"><td colspan="4">Placeholder: approved customer evidence, recorded content</td></tr>
+        </tbody>
+      </table>
+      <div class="claims">
+        <p class="ph ph-box" data-placeholder="approved claims">Placeholder: approved claim, a count with its source</p>
+        <p class="ph ph-box" data-placeholder="approved claims">Placeholder: approved claim, a result with its source</p>
+      </div>
+      <table class="board-table research">
+        <caption class="sr">Research references</caption>
+        <thead><tr><th scope="col">Research</th><th scope="col">Venue</th><th scope="col">Link</th></tr></thead>
+        <tbody>
+          <tr class="ph-row" data-placeholder="research references"><td colspan="3">Placeholder: approved research reference, title and venue</td></tr>
+          <tr class="ph-row" data-placeholder="research references"><td colspan="3">Placeholder: approved research reference, title and venue</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 class="statement" id="faq-h">Before you choose a route</h2>
+    <div class="qa">
+      <details>
+        <summary>What does CAMB.AI localize?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>Video and audio for content, entertainment and sports: AI dubbing, live translation, captions and subtitles, and personalized commentary. The company also offers text to speech, real-time speech translation, website translation, image translation and a speech and voice API.</p>
+      </details>
+      <details>
+        <summary>Which route fits a live broadcast?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>Live translation and personalized commentary. Talk to the team about your feed and how the new language should reach viewers.</p>
+      </details>
+      <details>
+        <summary>Can I try a clip before I talk to anyone?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>Yes. The studio is the self-serve route: bring a clip, choose a language and listen to the result yourself.</p>
+      </details>
+      <details>
+        <summary>Which languages can I choose?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>It depends on the route and the product. The demo above uses English with four target languages.</p>
+        <p class="ph ph-line" data-placeholder="approved claims">Placeholder: approved claim, the language list by route</p>
+      </details>
+      <details>
+        <summary>Is every route in every plan?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>Availability differs by product. The team can tell you which routes your plan includes.</p>
+      </details>
+      <details>
+        <summary>What is the clip in the demo?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>A demo clip placeholder: thirty seconds of sports commentary written for this page, with captions and a transcript. A licensed clip replaces it once approved.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Choose your route -->
+<section class="sec start" id="start" aria-labelledby="start-h">
+  <div class="wrap start-grid">
+    <h2 class="close" id="start-h">We were born to reach 8&nbsp;billion people. And to sound like home to everyone.</h2>
+    <div class="start-routes">
+      <table class="dep">
+        <caption class="sr">Two routes to start</caption>
+        <thead><tr><th scope="col">Route</th><th scope="col">For</th><th scope="col"><span class="sr">Go</span></th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a class="dep-link" href="#start" data-route="team" id="go-team">Talk to the team</a></th>
+            <td>Broadcasters, leagues, studios and publishers planning localization across a catalogue or a season</td>
+            <td class="dep-go"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="dep-link" href="#start" data-route="studio" id="go-studio">Try the studio</a></th>
+            <td>Creators and operators with one clip to test today</td>
+            <td class="dep-go"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="ph ph-line" data-placeholder="cta destinations">Placeholder: destinations for both routes, the team contact path and the studio sign-up</p>
+      <p class="route-msg" id="route-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-name">CAMB.AI</span>
+      <span class="ph ph-line" data-placeholder="logo">Placeholder: logo and brand files</span>
+    </div>
+    <div>
+      <p class="foot-h">Offering</p>
+      <ul>
+        <li>AI dubbing</li><li>Live translation</li><li>Captions and subtitles</li><li>Personalized commentary</li><li>Speech and voice API</li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">This page</p>
+      <ul>
+        <li><a href="#demo">Demo</a></li><li><a href="#routes">Routes</a></li><li><a href="#how">Workflow</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Start</p>
+      <ul>
+        <li><a href="#start" data-route="team">Talk to the team</a></li><li><a href="#start" data-route="studio">Try the studio</a></li>
+      </ul>
+    </div>
+    <p class="fine">CAMB.AI. AI localization for content, entertainment and sports.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

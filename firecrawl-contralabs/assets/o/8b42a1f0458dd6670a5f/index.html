@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/8b42a1f0458dd6670a5f/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/8b42a1f0458dd6670a5f/index.html"><script data-fdbh="10">(function(){var ID="8b42a1f0458dd6670a5f",P="/frontierdesign/o/8b42a1f0458dd6670a5f/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subliminal: repeat work, proved on your own past cases</title>
+<meta name="description" content="Subliminal learns how your team works, proves each change on your own past cases, and runs it where your team decides. Book a free assessment.">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Subliminal, back to top">
+      <span class="brand-name">Subliminal</span>
+      <span class="ph ph-inline" data-placeholder="logo">Placeholder: logo</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#case">Sample case</a>
+      <a href="#stages">Stages</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#control">Control</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ink top-cta" href="#assessment" data-topic="assessment">Book a free assessment</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <nav class="sheet-in wrap" aria-label="Sections">
+      <a href="#case">Sample case</a>
+      <a href="#stages">Stages</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#control">Control</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#faq">FAQ</a>
+      <div class="sheet-routes">
+        <a class="btn btn-ink" href="#assessment" data-topic="assessment">Book a free assessment</a>
+        <a class="btn btn-line" href="#assessment" data-topic="talk">Talk to the team</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- First screen: the deck is the document; the margin carries the notes -->
+<section class="hero wrap" aria-labelledby="hero-title">
+  <h1 id="hero-title">Take repeat work off your team’s desk, one signed‑off change at a time.</h1>
+  <div class="hero-body">
+    <div class="hero-text">
+      <p class="deck doc" id="deck">Subliminal <mark class="hl" id="hl-a">learns how your team works</mark><sup>a</sup>, <mark class="hl" id="hl-b">proves each change on your past cases</mark><sup>b</sup>, and runs it <mark class="hl" id="hl-c">where your team decides</mark><sup>c</sup>.</p>
+      <div class="routes">
+        <a class="btn btn-ink btn-lg" href="#assessment" data-topic="assessment">Book a free assessment</a>
+        <a class="link-arrow" href="#assessment" data-topic="talk">Talk to the team</a>
+      </div>
+    </div>
+    <ol class="notes" aria-label="Notes on the sentence">
+      <li class="note" data-for="hl-a"><span class="key">a</span><span class="st st-observed">observed</span><span>How the work is done today</span></li>
+      <li class="note" data-for="hl-b"><span class="key">b</span><span class="st st-tested">tested</span><span>On cases it has never seen</span></li>
+      <li class="note" data-for="hl-c"><span class="key">c</span><span class="st st-live">live</span><span>Only where your team says</span></li>
+    </ol>
+    <svg class="leaders" aria-hidden="true" focusable="false"></svg>
+  </div>
+</section>
+
+<!-- The illustrative workflow -->
+<section class="case" id="case" aria-labelledby="case-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="case-title">The procedure, written down and marked up</h2>
+      <p class="sec-lead">Discovery writes down how a case is really handled. Each change Subliminal proposes sits beside the step it replaces, and nothing changes until your team keeps it.</p>
+    </div>
+
+    <div class="proof" data-demo>
+      <div class="proof-bar">
+        <p class="demo-label">Illustrative workflow, sample data</p>
+        <p class="ph ph-inline" data-placeholder="target industry and example workflow">Placeholder: approved target industry and example workflow</p>
+      </div>
+      <div class="proof-controls">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" class="seg-b" data-view="today" aria-pressed="false">Today</button>
+          <button type="button" class="seg-b" data-view="marked" aria-pressed="true">Marked up</button>
+        </div>
+        <div class="seg" role="group" aria-label="Case">
+          <button type="button" class="seg-b" data-case="clean" aria-pressed="true">Case SP-1182</button>
+          <button type="button" class="seg-b" data-case="held" aria-pressed="false">Case SP-1190</button>
+        </div>
+        <p class="proof-meta" id="proof-meta" aria-live="polite">Supplier price update, three items</p>
+      </div>
+
+      <div class="sheet-doc" id="doc" data-view="marked" data-case="clean">
+        <div class="doc-head" aria-hidden="true">
+          <span>Line</span><span>Procedure</span><span>Note</span>
+        </div>
+        <ol class="doc-lines">
+          <li class="ln" data-ln="1" data-st="observed">
+            <span class="num">01</span>
+            <div class="txt">
+              <p class="now doc">A packaging supplier emails a new price list for three items.</p>
+            </div>
+            <aside class="mnote"><span class="st st-observed">observed</span><span class="mt">Incoming case. Discovery saw it handled by hand.</span></aside>
+          </li>
+          <li class="ln has-change" data-ln="2" data-st="tested">
+            <span class="num">02</span>
+            <div class="txt">
+              <p class="now doc">The buyer opens the attachment and finds each item in the contract.</p>
+              <p class="ins doc">An agent reads the attachment and matches each item to the contract.</p>
+              <p class="ins-held doc">The agent cannot find item 4471-B in the contract.</p>
+            </div>
+            <aside class="mnote">
+              <span class="st st-tested">tested</span><span class="mt">Run on past cases; each one matched the buyer’s own result.</span>
+              <span class="decide"><button type="button" class="mini keep">Keep</button><button type="button" class="mini back">Send back</button></span>
+            </aside>
+            <aside class="mnote mnote-held"><span class="st st-held">held</span><span class="mt">Item not in the contract. The case stops with the buyer; nothing changes in the ERP.</span></aside>
+          </li>
+          <li class="ln has-change" data-ln="3" data-st="tested">
+            <span class="num">03</span>
+            <div class="txt">
+              <p class="now doc">The buyer works out the change for every item.</p>
+              <p class="ins doc">The agent works out each change and flags any above the agreed limit.</p>
+            </div>
+            <aside class="mnote">
+              <span class="st st-tested">tested</span><span class="mt">Flags agreed with the purchasing lead’s past sign-offs.</span>
+              <span class="decide"><button type="button" class="mini keep">Keep</button><button type="button" class="mini back">Send back</button></span>
+            </aside>
+          </li>
+          <li class="ln ln-person" data-ln="4" data-st="person">
+            <span class="num">04</span>
+            <div class="txt">
+              <p class="now doc">Any change above the agreed limit goes to the purchasing lead to sign.</p>
+            </div>
+            <aside class="mnote"><span class="st st-person">your team</span><span class="mt">Review point. The lead sees the change, the contract line and the email.</span></aside>
+          </li>
+          <li class="ln has-change" data-ln="5" data-st="proposed">
+            <span class="num">05</span>
+            <div class="txt">
+              <p class="now doc">The buyer types the new costs into the ERP.</p>
+              <p class="ins doc">The agent prepares the ERP update and applies it once the change is signed.</p>
+            </div>
+            <aside class="mnote">
+              <span class="st st-proposed">proposed</span><span class="mt">Not tested yet. It runs on past cases before your team can keep it.</span>
+              <span class="decide"><button type="button" class="mini keep" disabled aria-describedby="why-5">Keep</button><span class="why" id="why-5">Runs on past cases first</span></span>
+            </aside>
+          </li>
+          <li class="ln has-change" data-ln="6" data-st="proposed">
+            <span class="num">06</span>
+            <div class="txt">
+              <p class="now doc">The buyer confirms the new prices to the supplier.</p>
+              <p class="ins doc">The agent drafts the confirmation; the buyer reads it and sends it.</p>
+            </div>
+            <aside class="mnote">
+              <span class="st st-proposed">proposed</span><span class="mt">Drafted only. The buyer still sends every reply.</span>
+              <span class="decide"><button type="button" class="mini keep" disabled aria-describedby="why-6">Keep</button><span class="why" id="why-6">Runs on past cases first</span></span>
+            </aside>
+          </li>
+        </ol>
+        <div class="outcome" id="outcome">
+          <span class="outcome-k">Outcome</span>
+          <p class="outcome-t doc" data-out="clean">Costs updated once signed; the confirmation waits for the buyer to send.</p>
+          <p class="outcome-t doc" data-out="today">Costs typed in by hand and the supplier confirmed by the buyer.</p>
+          <p class="outcome-t doc" data-out="held">Held for the buyer, with the email and the nearest contract lines attached.</p>
+        </div>
+      </div>
+      <p class="proof-foot">The interface drawn here is sample UI. <span class="ph ph-inline" data-placeholder="product screenshots">Placeholder: actual product screenshots</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Three stages: all visible, the chosen one in ink -->
+<section class="stages" id="stages" aria-labelledby="stages-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stages-title">From observed to live, in three stages</h2>
+      <p class="sec-lead">Each stage changes what the procedure’s notes say. Choose a stage to read the same sample procedure at that point.</p>
+    </div>
+    <div class="stage-row" role="tablist" aria-label="Stages">
+      <button class="stage" role="tab" id="tab-discovery" aria-selected="true" aria-controls="stage-panel" data-stage="discovery">
+        <span class="stage-name">Discovery</span>
+        <span class="stage-say doc">A lightweight desktop app learns how the company runs, to map what to automate.</span>
+        <span class="stage-marks"><span class="st st-observed">observed</span></span>
+      </button>
+      <button class="stage" role="tab" id="tab-build" aria-selected="false" aria-controls="stage-panel" data-stage="build" tabindex="-1">
+        <span class="stage-name">Build &amp; test</span>
+        <span class="stage-say doc">Each workflow is rebuilt for agents, run on past cases it has never seen and checked against the team’s own results, until every case matches.</span>
+        <span class="stage-marks"><span class="st st-proposed">proposed</span><span class="st st-tested">tested</span></span>
+      </button>
+      <button class="stage" role="tab" id="tab-deploy" aria-selected="false" aria-controls="stage-panel" data-stage="deploy" tabindex="-1">
+        <span class="stage-name">Deploy</span>
+        <span class="stage-say doc">It runs the work in the tools the team already uses; the team decides where it stops and sees everything it does.</span>
+        <span class="stage-marks"><span class="st st-live">live</span></span>
+      </button>
+    </div>
+    <div class="stage-panel" id="stage-panel" role="tabpanel" aria-labelledby="tab-discovery" data-stage="discovery">
+      <div class="stage-who">
+        <div>
+          <p class="who-k">Subliminal</p>
+          <p class="who-v" data-s="discovery">Watches the work in the apps your team uses and writes each step down.</p>
+          <p class="who-v" data-s="build">Rebuilds the steps for agents and runs them on past cases until every case matches.</p>
+          <p class="who-v" data-s="deploy">Runs the work in your tools and shows everything it does.</p>
+        </div>
+        <div>
+          <p class="who-k">Your team</p>
+          <p class="who-v" data-s="discovery">Works as usual; personal tabs, messages and idle time are filtered out before anything is stored.</p>
+          <p class="who-v" data-s="build">Reads each proposed change and keeps it or sends it back.</p>
+          <p class="who-v" data-s="deploy">Decides where the work stops, and takes every case that does not fit.</p>
+        </div>
+      </div>
+      <ol class="mini-doc" data-demo aria-label="Sample procedure at this stage">
+        <li data-m="observed observed live"><span class="num">01</span><span class="ml">Price list arrives</span><span class="mk"></span></li>
+        <li data-m="observed tested live"><span class="num">02</span><span class="ml">Match items to the contract</span><span class="mk"></span></li>
+        <li data-m="observed tested live"><span class="num">03</span><span class="ml">Work out each change</span><span class="mk"></span></li>
+        <li data-m="observed person person"><span class="num">04</span><span class="ml">Sign changes above the limit</span><span class="mk"></span></li>
+        <li data-m="observed proposed live"><span class="num">05</span><span class="ml">Update costs in the ERP</span><span class="mk"></span></li>
+        <li data-m="observed proposed live"><span class="num">06</span><span class="ml">Confirm to the supplier</span><span class="mk"></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Evaluation: context fades, differences stay in ink -->
+<section class="eval" id="evaluation" aria-labelledby="eval-title">
+  <div class="wrap eval-grid">
+    <div class="eval-side">
+      <h2 id="eval-title">What is compared before anything goes live</h2>
+      <p class="sec-lead">Each past case is run again, and every field is laid beside the result your team recorded. Fields that match fade back. A field that differs stays in ink until a person has looked at it.</p>
+      <h3 class="small-h">Compared on every case</h3>
+      <ul class="compared">
+        <li>Items found in the contract</li>
+        <li>The change worked out for each item</li>
+        <li>Whether a sign-off was needed</li>
+        <li>The ERP update prepared</li>
+        <li>The reply drafted to the supplier</li>
+      </ul>
+    </div>
+    <div class="eval-main" data-demo>
+      <div class="eval-bar">
+        <p class="demo-label">Sample data</p>
+        <div class="seg" role="group" aria-label="Rows">
+          <button type="button" class="seg-b" data-rows="all" aria-pressed="true">All cases</button>
+          <button type="button" class="seg-b" data-rows="diff" aria-pressed="false">Differences only</button>
+        </div>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Past cases, your team beside the run">
+        <table class="ledger" id="ledger">
+          <caption class="vh">Past supplier price updates: your team’s recorded result beside the run’s result</caption>
+          <thead>
+            <tr><th scope="col">Past case</th><th scope="col">Items found</th><th scope="col">Change</th><th scope="col">Sign-off</th><th scope="col">ERP update</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr data-r="match"><th scope="row">SP-0917</th><td>2 of 2</td><td>+3.0%</td><td>no</td><td>ready</td><td><span class="st st-tested">matches</span></td></tr>
+            <tr data-r="match"><th scope="row">SP-0922</th><td>4 of 4</td><td>+1.5%</td><td>no</td><td>ready</td><td><span class="st st-tested">matches</span></td></tr>
+            <tr data-r="match"><th scope="row">SP-0938</th><td>3 of 3</td><td>+6.2%</td><td>lead signed</td><td>ready</td><td><span class="st st-tested">matches</span></td></tr>
+            <tr data-r="diff"><th scope="row">SP-0951</th><td>3 of 3</td><td class="d"><span class="pair"><span class="pk">Team</span> +2.5%</span><span class="pair"><span class="pk">Run</span> +2.4%</span></td><td>no</td><td>ready</td><td><span class="st st-held">differs</span></td></tr>
+            <tr data-r="match"><th scope="row">SP-0963</th><td>1 of 1</td><td>−0.8%</td><td>no</td><td>ready</td><td><span class="st st-tested">matches</span></td></tr>
+            <tr data-r="held"><th scope="row">SP-0970</th><td class="d"><span class="pair"><span class="pk">Team</span> asked the supplier</span><span class="pair"><span class="pk">Run</span> held, item missing</span></td><td>none</td><td>none</td><td>none</td><td><span class="st st-person">with a person</span></td></tr>
+            <tr data-r="match"><th scope="row">SP-0988</th><td>5 of 5</td><td>+4.1%</td><td>lead signed</td><td>ready</td><td><span class="st st-tested">matches</span></td></tr>
+            <tr data-r="match"><th scope="row">SP-1004</th><td>2 of 2</td><td>+0.9%</td><td>no</td><td>ready</td><td><span class="st st-tested">matches</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="eval-sum">One case differs, so step 03 stays <span class="st st-proposed">proposed</span> and runs again after the rounding rule is fixed. The case that went to a person counts as handled the way your team handles it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Customer proof: a placeholder set as a pull quote with its caption -->
+<section class="proofs" id="proof" aria-labelledby="proof-title">
+  <div class="wrap proofs-grid">
+    <h2 id="proof-title">Customer results, with the context to read them</h2>
+    <figure class="quote-ph ph" data-placeholder="customer evidence">
+      <blockquote><p>Placeholder: approved customer evidence</p></blockquote>
+      <figcaption>Each result shown here will name the workflow, the team and its volume, what it was measured against, the period, and who approved it for publication.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Privacy and control -->
+<section class="control" id="control" aria-labelledby="control-title">
+  <div class="wrap">
+    <p class="control-kicker">Privacy and control, as Subliminal states it</p>
+    <h2 id="control-title" class="control-title doc">“We learn the work, never the person.”</h2>
+    <div class="control-grid">
+      <div class="cg">
+        <h3>What is observed</h3>
+        <p>During Discovery, a lightweight desktop app learns how the work is done, to map what to automate.</p>
+      </div>
+      <div class="cg">
+        <h3>What is left out</h3>
+        <ul class="struck">
+          <li><s>Personal tabs</s></li>
+          <li><s>Messages</s></li>
+          <li><s>Idle time</s></li>
+        </ul>
+        <p>Filtered out before anything is stored.</p>
+      </div>
+      <div class="cg">
+        <h3>Who can inspect it</h3>
+        <p>Opening a recording needs a confirmation, and every opening goes into an audit log. Data is held in a data region chosen for you.</p>
+      </div>
+      <div class="cg">
+        <h3>Where people step in</h3>
+        <p>Your team decides where each workflow stops and sees everything it does. In the sample case, a change above the limit waits for the purchasing lead.</p>
+      </div>
+    </div>
+    <p class="ph ph-block ph-night" data-placeholder="security language">Placeholder: exact privacy and security language, including any compliance wording, to come from Subliminal.</p>
+  </div>
+</section>
+
+<!-- Engagement -->
+<section class="engage" id="engagement" aria-labelledby="engage-title">
+  <div class="wrap engage-grid">
+    <h2 id="engage-title">How an engagement starts</h2>
+    <div class="eg">
+      <p class="eg-k">First</p>
+      <h3>A free assessment</h3>
+      <p>The first step costs nothing. It is where you show Subliminal the work your team repeats.</p>
+      <p class="ph ph-block" data-placeholder="assessment agenda">Placeholder: assessment agenda and where the request goes</p>
+    </div>
+    <div class="eg">
+      <p class="eg-k">Then</p>
+      <h3>Paid on outcomes</h3>
+      <p>Subliminal’s commercial approach is outcomes-based.</p>
+      <p class="ph ph-block" data-placeholder="commercial model">Placeholder: commercial model details</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ: a question index and one answer at a time -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-index">
+      <h2 id="faq-title">Questions</h2>
+      <p class="sec-lead">From an operations lead and from a security reviewer.</p>
+      <ol class="qs" id="qs">
+        <li class="q" data-group="Operations"><button type="button" aria-expanded="true" aria-controls="a1" id="q1"><span class="qt">What happens during Discovery?</span></button>
+          <div class="a" id="a1" role="region" aria-labelledby="q1"><p class="doc">A lightweight desktop app learns how the company runs, to map what to automate.</p><p class="src">From Subliminal’s own description</p></div></li>
+        <li class="q" data-group="Operations"><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span class="qt">What is tested before anything goes live?</span></button>
+          <div class="a" id="a2" role="region" aria-labelledby="q2" hidden><p class="doc">Each workflow is rebuilt for agents, run on past cases it has never seen and checked against your team’s own results, until every case matches.</p><p class="src">From Subliminal’s own description</p></div></li>
+        <li class="q" data-group="Operations"><button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span class="qt">Where does the work run once it is live?</span></button>
+          <div class="a" id="a3" role="region" aria-labelledby="q3" hidden><p class="doc">In the tools your team already uses. Your team decides where it stops and sees everything it does.</p><p class="src">From Subliminal’s own description</p></div></li>
+        <li class="q" data-group="Operations"><button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span class="qt">What does the free assessment cover?</span></button>
+          <div class="a" id="a4" role="region" aria-labelledby="q4" hidden><p class="ph ph-block" data-placeholder="assessment agenda">Placeholder: assessment agenda, to come from Subliminal</p></div></li>
+        <li class="q" data-group="Operations"><button type="button" aria-expanded="false" aria-controls="a5" id="q5"><span class="qt">How is the work paid for?</span></button>
+          <div class="a" id="a5" role="region" aria-labelledby="q5" hidden><p class="doc">The commercial approach is outcomes-based.</p><p class="ph ph-block" data-placeholder="commercial model">Placeholder: commercial model details</p></div></li>
+        <li class="q" data-group="Security"><button type="button" aria-expanded="false" aria-controls="a6" id="q6"><span class="qt">What is filtered out before anything is stored?</span></button>
+          <div class="a" id="a6" role="region" aria-labelledby="q6" hidden><p class="doc">Personal tabs, messages and idle time.</p><p class="src">Subliminal’s stated policy</p></div></li>
+        <li class="q" data-group="Security"><button type="button" aria-expanded="false" aria-controls="a7" id="q7"><span class="qt">Who can open a recording?</span></button>
+          <div class="a" id="a7" role="region" aria-labelledby="q7" hidden><p class="doc">Opening a recording needs a confirmation, and the opening goes into an audit log.</p><p class="src">Subliminal’s stated policy</p></div></li>
+        <li class="q" data-group="Security"><button type="button" aria-expanded="false" aria-controls="a8" id="q8"><span class="qt">Where is our data held?</span></button>
+          <div class="a" id="a8" role="region" aria-labelledby="q8" hidden><p class="doc">In a data region chosen for you.</p><p class="src">Subliminal’s stated policy</p></div></li>
+        <li class="q" data-group="Security"><button type="button" aria-expanded="false" aria-controls="a9" id="q9"><span class="qt">Which security standards does Subliminal meet?</span></button>
+          <div class="a" id="a9" role="region" aria-labelledby="q9" hidden><p class="ph ph-block" data-placeholder="security language">Placeholder: exact security language and any compliance wording</p></div></li>
+      </ol>
+    </div>
+    <div class="faq-reader" id="reader" aria-live="polite">
+      <p class="reader-k" id="reader-k">Operations</p>
+      <p class="reader-q" id="reader-q">What happens during Discovery?</p>
+      <div class="reader-a" id="reader-a"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Assessment handoff -->
+<section class="ask" id="assessment" aria-labelledby="ask-title">
+  <div class="wrap ask-grid">
+    <div class="ask-side">
+      <h2 id="ask-title">Book a free assessment</h2>
+      <p class="sec-lead">Tell Subliminal which work your team repeats. You can also ask for a conversation with the team first.</p>
+      <p class="ph ph-block" data-placeholder="assessment agenda and CTA destination">Placeholder: assessment agenda and CTA destination</p>
+    </div>
+    <div class="ask-main">
+      <form class="form" id="form" novalidate>
+        <fieldset class="topic">
+          <legend>I would like</legend>
+          <label class="radio"><input type="radio" name="topic" value="assessment" checked> a free assessment</label>
+          <label class="radio"><input type="radio" name="topic" value="talk"> to talk to the team</label>
+        </fieldset>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name" hidden>Add your name so the team knows who to reply to.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Work email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" hidden>Use a work address in the form name@company.</p>
+        </div>
+        <div class="field">
+          <label for="f-company">Company</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company">
+          <p class="err" id="e-company" hidden>Add the company the work belongs to.</p>
+        </div>
+        <div class="field">
+          <label for="f-work">The work your team repeats</label>
+          <textarea id="f-work" name="work" rows="4" required aria-describedby="h-work e-work"></textarea>
+          <p class="hint" id="h-work">A sentence is enough, for example how a supplier price change is handled.</p>
+          <p class="err" id="e-work" hidden>Describe the work in a sentence or two.</p>
+        </div>
+        <div class="form-end">
+          <button class="btn btn-ink btn-lg" type="submit" id="submit">Send request</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="form-error" id="form-error" hidden>
+          <p><strong>The request did not go through.</strong> Your answers are kept. Check the connection and send it again.</p>
+          <button class="btn btn-line" type="button" id="retry">Send again</button>
+        </div>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1">
+        <h3>Request received</h3>
+        <p>Here is what the team will read:</p>
+        <dl class="readback" id="readback"></dl>
+        <p class="ph ph-block" data-placeholder="assessment agenda">Placeholder: what happens next, from the assessment agenda</p>
+        <button class="btn btn-line" type="button" id="again">Send another request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand"><span class="brand-name">Subliminal</span> <span class="ph ph-inline" data-placeholder="logo">Placeholder: logo</span></p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#assessment" data-topic="assessment">Book a free assessment</a>
+      <a href="#assessment" data-topic="talk">Talk to the team</a>
+      <a href="#top">Back to top</a>
+    </nav>
+    <p class="legal">Subliminal Labs Inc.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

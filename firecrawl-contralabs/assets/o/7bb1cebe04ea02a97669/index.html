@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/; script-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/ 'unsafe-inline' 'unsafe-eval' https://framerusercontent.com; style-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/ 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; img-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; font-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/ data: https://fonts.gstatic.com https://cdn.fontshare.com https://framerusercontent.com; media-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/ data: blob: https://images.unsplash.com https://framerusercontent.com https://picsum.photos https://fastly.picsum.photos https://i.pravatar.cc; connect-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/ https://framerusercontent.com; frame-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/; worker-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/ blob:; manifest-src https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/; form-action https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/; base-uri https://frontierdesign.contralabs.com/frontierdesign/o/7bb1cebe04ea02a97669/; object-src 'none'"><meta name="referrer" content="same-origin"><base href="/frontierdesign/o/7bb1cebe04ea02a97669/index.html"><script data-fdbh="10">(function(){var ID="7bb1cebe04ea02a97669",P="/frontierdesign/o/7bb1cebe04ea02a97669/";try{var lp=location.pathname;if(lp.indexOf(P)===0)history.replaceState(history.state,"","/"+lp.slice(P.length).replace(/(^|\/)index\.html$/,"$1")+location.search+location.hash)}catch(e){}try{localStorage.length}catch(e){var mem=function(){var m=new Map(),o={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i>=0&&i<a.length?a[i]:null}};Object.defineProperty(o,"length",{get:function(){return m.size}});return o};["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,enumerable:true,value:mem()})}catch(x){}});try{var jar="";Object.defineProperty(document,"cookie",{configurable:true,get:function(){return jar},set:function(v){var c=String(v).split(";")[0];if(c.indexOf("=")>0)jar=jar?jar+"; "+c:c}})}catch(x){}}try{var S=Storage.prototype,N="fdbh~"+ID+"~",g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key,L=Object.getOwnPropertyDescriptor(S,"length").get;var own=function(t){var o=[],n=L.call(t),i,x;for(i=0;i<n;i++){x=k.call(t,i);if(x!==null&&x.indexOf(N)===0)o.push(x)}return o};S.getItem=function(x){return g.call(this,N+x)};S.setItem=function(x,v){return s.call(this,N+x,v)};S.removeItem=function(x){return r.call(this,N+x)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};S.key=function(i){var x=own(this)[i];return x===undefined?null:x.slice(N.length)};Object.defineProperty(S,"length",{configurable:true,enumerable:true,get:function(){return own(this).length}})}catch(e){}try{var O=location.origin,mine=function(u){return typeof u==="string"&&(u.indexOf(P)===0||u.indexOf(O+P)===0)},fix=function(v){if(typeof v!=="string")return v;var t=v.trim();if(t.charAt(0)==="/"&&t.charAt(1)!=="/"&&t.charAt(1)!=="\\"&&t.indexOf(P)!==0)return P+t.slice(1);if(t.indexOf(O+"/")===0&&t.indexOf(O+P)!==0)return O+P+t.slice(O.length+1);return v},fixSet=function(v){return String(v).split(",").map(function(c){var t=c.trim(),i=t.search(/\s/);return i<0?fix(t):fix(t.slice(0,i))+t.slice(i)}).join(", ")},cors=function(el,v){try{if(el instanceof HTMLImageElement&&el.crossOrigin===null&&mine(new URL(v,document.baseURI).href))el.crossOrigin="anonymous"}catch(x){}},wrap=function(C,n,f){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,n);if(!d||!d.set)return;Object.defineProperty(C.prototype,n,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){v=f(v);cors(this,v);d.set.call(this,v)}})};wrap(window.HTMLImageElement,"src",fix);wrap(window.HTMLImageElement,"srcset",fixSet);wrap(window.HTMLSourceElement,"src",fix);wrap(window.HTMLSourceElement,"srcset",fixSet);wrap(window.HTMLMediaElement,"src",fix);wrap(window.HTMLMediaElement,"poster",fix);var sa=Element.prototype.setAttribute,sn=Element.prototype.setAttributeNS,useRef=function(v){var m=/^([^#]+\.svg)#(.+)$/i.exec(String(v));return m&&document.getElementById(m[2])&&mine(new URL(fix(m[1]),document.baseURI).href.replace(O,""))?"#"+m[2]:v},attr=function(el,n,v){var l=String(n).toLowerCase();if(l==="src"||l==="poster"||l==="data-src"){v=fix(v);cors(el,v)}else if(l==="srcset"||l==="data-srcset")v=fixSet(v);else if((l==="href"||l==="xlink:href")&&window.SVGUseElement&&el instanceof SVGUseElement)v=useRef(v);else if((l==="href"||l==="xlink:href")&&(el instanceof HTMLLinkElement||(window.SVGImageElement&&el instanceof SVGImageElement)))v=fix(v);return v};Element.prototype.setAttribute=function(n,v){return sa.call(this,n,attr(this,n,v))};Element.prototype.setAttributeNS=function(ns,n,v){return sn.call(this,ns,n,attr(this,n,v))};var F=window.fetch;if(F)window.fetch=function(i,o){if(typeof i==="string")i=fix(i);else if(i instanceof URL)i=fix(i.href);return F.call(this,i,o)};var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof a[1]==="string")a[1]=fix(a[1]);else if(a[1] instanceof URL)a[1]=fix(a[1].href);return XO.apply(this,a)}}catch(e){}addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var u;var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"){e.preventDefault();location.hash=h;return}try{u=new URL(h,document.baseURI)}catch(x){return}if(u.protocol!=="http:"&&u.protocol!=="https:")return;if(u.origin===location.origin&&u.pathname.indexOf(P)===0)return;e.preventDefault();if(u.origin===location.origin){location.href=P+u.pathname.slice(1)+u.search+u.hash;return}try{window.open(u.href,"_blank","noopener")}catch(x){}})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axes Laboratories</title>
+<meta name="description" content="Axes Laboratories is a frontier research company where disciplines meet, at an early and private stage.">
+<meta name="theme-color" content="#08090B">
+<link rel="preload" href="fonts/gantari.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name" href="#top" aria-label="Axes Laboratories, back to top">
+      <span class="ph ph-logo" data-placeholder="logo"><span class="ph-k">Logo</span></span>
+      <span class="name-t">Axes Laboratories</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#scale" data-nav="scale">Scale</a>
+      <a href="#approach" data-nav="approach">Approach</a>
+      <a href="#people" data-nav="people">People</a>
+    </nav>
+    <a class="btn btn-focus btn-s" href="#contact">Make contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="mission">
+  <div class="grid hero-in">
+    <div class="hero-copy">
+      <div class="ph ph-hero" data-placeholder="mission statement">
+        <h1 id="mission"><span class="ph-t">The mission statement awaits approval</span></h1>
+        <p class="ph-tag"><span class="ph-t">Placeholder: approved mission statement</span></p>
+      </div>
+      <p class="hero-fact">A frontier research company where disciplines meet, at an early and private stage.</p>
+      <a class="btn btn-focus" href="#contact">Make contact</a>
+    </div>
+    <figure class="hero-field" data-demo>
+      <canvas class="field" id="hero-field" data-pattern="airy" data-approved="3" data-max="6" data-settle="1" width="560" height="560" role="img" aria-label="Illustration: a field of points that sharpens into the rings a lens makes of a single point of light"></canvas>
+      <figcaption class="cap"><span class="cap-k">Illustration</span><span class="cap-h">Point to resolve</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="question" aria-labelledby="question-h">
+  <div class="grid slide-in">
+    <h2 id="question-h" class="h2">The question</h2>
+    <div class="slide-body">
+      <span class="pin pin-tl" aria-hidden="true"></span><span class="pin pin-tr" aria-hidden="true"></span>
+      <span class="pin pin-bl" aria-hidden="true"></span><span class="pin pin-br" aria-hidden="true"></span>
+      <div class="ph ph-light" data-placeholder="problem statement">
+        <p class="ph-tag"><span class="ph-t">Placeholder: the problem, in approved words</span></p>
+        <p class="lede"><span class="ph-t">A human or scientific problem, stated plainly and without any promise of an outcome. Two or three sentences, set at this size, carry the whole section.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scale" id="scale" aria-labelledby="scale-h">
+  <div class="grid split">
+    <h2 id="scale-h" class="h2">From the hand to the limit of light</h2>
+    <p class="body-l">Each field below is the inside of one point of the field before it. Turn the focus to move inward. Each field sharpens as far as it can be drawn, and stops there.</p>
+  </div>
+
+  <div class="grid stage" data-demo>
+    <figure class="stage-field">
+      <canvas class="field" id="seq-field" width="640" height="640" role="img" aria-label="Illustration: a field of points at the current scale"></canvas>
+      <figcaption class="cap"><span class="cap-k">Illustration</span><span class="cap-h" id="seq-note">Broad forms. One point stands for a hand's breadth.</span></figcaption>
+    </figure>
+
+    <div class="stage-panel">
+      <ol class="stops" id="stops" aria-label="Scales">
+        <li><button type="button" class="stop" data-stop="0" aria-pressed="true"><span class="stop-n">Within reach</span><span class="stop-r">across, about two metres</span></button></li>
+        <li><button type="button" class="stop" data-stop="1" aria-pressed="false"><span class="stop-n">A fingertip</span><span class="stop-r">across, about two centimetres</span></button></li>
+        <li><button type="button" class="stop" data-stop="2" aria-pressed="false"><span class="stop-n">A single hair</span><span class="stop-r">across, about a fifth of a millimetre</span></button></li>
+        <li><button type="button" class="stop" data-stop="3" aria-pressed="false"><span class="stop-n">Finer than a hair</span><span class="stop-r">across, about twenty micrometres</span></button></li>
+        <li><button type="button" class="stop" data-stop="4" aria-pressed="false"><span class="stop-n">The limit of light</span><span class="stop-r">across, about one micrometre</span></button></li>
+      </ol>
+
+      <div class="focus">
+        <label class="focus-l" for="focus">Focus</label>
+        <input class="focus-in" id="focus" type="range" min="0" max="400" step="1" value="0" aria-valuetext="Within reach">
+        <div class="focus-ends" aria-hidden="true"><span>Hand</span><span>Light</span></div>
+      </div>
+
+      <div class="stage-ctl">
+        <button type="button" class="btn btn-line btn-s" id="play" aria-pressed="false">Play the sequence</button>
+        <button type="button" class="btn btn-quiet btn-s" id="board-toggle" aria-expanded="false" aria-controls="board">Storyboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid board" id="board" data-demo hidden>
+    <p class="board-k">Storyboard, also the still version. <span class="cap-k">Illustration</span></p>
+    <ol class="board-list">
+      <li><canvas class="board-c" data-stop="0" width="240" height="240" aria-hidden="true"></canvas><p class="board-t">Within reach</p><p class="board-m">The field opens coarse, then sharpens level by level, about a tenth of a second per level.</p></li>
+      <li><canvas class="board-c" data-stop="1" width="240" height="240" aria-hidden="true"></canvas><p class="board-t">A fingertip</p><p class="board-m">The lens settles on the centre point. That point grows to fill the frame in half a second.</p></li>
+      <li><canvas class="board-c" data-stop="2" width="240" height="240" aria-hidden="true"></canvas><p class="board-t">A single hair</p><p class="board-m">Inside it, a new coarse field. Points split in four where the lens passes.</p></li>
+      <li><canvas class="board-c" data-stop="3" width="240" height="240" aria-hidden="true"></canvas><p class="board-t">Finer than a hair</p><p class="board-m">The same opening, slower, so the eye keeps its place in the frame.</p></li>
+      <li><canvas class="board-c" data-stop="4" width="240" height="240" aria-hidden="true"></canvas><p class="board-t">The limit of light</p><p class="board-m">The last field stops sharpening early. Rings stay soft, because light cannot draw them finer.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="approach" id="approach" aria-labelledby="approach-h">
+  <div class="grid split">
+    <h2 id="approach-h" class="h2">Where disciplines meet</h2>
+    <div>
+      <p class="body-l">Axes Laboratories works at the intersection of disciplines.</p>
+      <div class="ph ph-block" data-placeholder="research principles">
+        <p class="ph-tag"><span class="ph-t">Placeholder: research principles, in approved wording</span></p>
+        <p class="ph-p"><span class="ph-t">The principles that guide the work, in the company's own words. Each one a short sentence.</span></p>
+      </div>
+    </div>
+  </div>
+  <figure class="grid moire-wrap" data-demo>
+    <div class="moire" id="moire" tabindex="0" role="img" aria-label="Illustration: two regular fields of points overlap, and a third pattern appears where they meet. Drag or use the arrow keys to turn one field.">
+      <svg class="moire-svg" viewBox="0 0 1280 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="lat-a" width="9" height="9" patternUnits="userSpaceOnUse"><circle class="lat-a-dot" cx="4.5" cy="4.5" r="1.9"/></pattern>
+          <pattern id="lat-b" width="9.4" height="9.4" patternUnits="userSpaceOnUse"><circle class="lat-b-dot" cx="4.7" cy="4.7" r="1.9"/></pattern>
+        </defs>
+        <rect x="0" y="0" width="760" height="360" fill="url(#lat-a)"/>
+        <g id="lat-b-g" transform="rotate(4 820 180)"><rect x="440" y="-240" width="1100" height="840" fill="url(#lat-b)"/></g>
+      </svg>
+    </div>
+    <figcaption class="cap"><span class="cap-k">Illustration</span><span class="cap-h">Two regular fields overlap, and a pattern neither holds appears between them. Drag to turn one.</span></figcaption>
+  </figure>
+</section>
+
+<section class="people" id="people" aria-labelledby="people-h">
+  <div class="grid split">
+    <h2 id="people-h" class="h2">People</h2>
+    <div>
+      <div class="ph ph-block" data-placeholder="team and recruiting">
+        <p class="ph-tag"><span class="ph-t">Placeholder: team and recruiting details</span></p>
+        <p class="ph-p"><span class="ph-t">Names, roles and open positions, if and when identities may be made public.</span></p>
+      </div>
+      <h3 class="h3">Who we would like to hear from</h3>
+      <ul class="who">
+        <li><span class="who-n">Prospective researchers</span><a class="who-a" href="#contact" data-role="researcher">Write as a researcher</a></li>
+        <li><span class="who-n">Technical collaborators</span><a class="who-a" href="#contact" data-role="collaborator">Write as a collaborator</a></li>
+        <li><span class="who-n">Selected partners</span><a class="who-a" href="#contact" data-role="partner">Write as a partner</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="grid split">
+    <div>
+      <h2 id="contact-h" class="h2">Make contact</h2>
+      <p class="body-l">Tell us who you are and what you would like to talk about.</p>
+      <div class="ph ph-block" data-placeholder="contact destination">
+        <p class="ph-tag"><span class="ph-t">Placeholder: contact destination</span></p>
+        <p class="ph-p"><span class="ph-t">Where messages are delivered has not been set yet.</span></p>
+      </div>
+    </div>
+
+    <div class="form-wrap">
+      <form class="form" id="form" novalidate>
+        <div class="f">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-e">
+          <p class="f-e" id="f-name-e" aria-live="polite"></p>
+        </div>
+        <div class="f">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-e">
+          <p class="f-e" id="f-email-e" aria-live="polite"></p>
+        </div>
+        <div class="f">
+          <label for="f-role">You are</label>
+          <select id="f-role" name="role" required aria-describedby="f-role-e">
+            <option value="">Choose one</option>
+            <option value="researcher">A prospective researcher</option>
+            <option value="collaborator">A technical collaborator</option>
+            <option value="partner">A selected partner</option>
+            <option value="other">Someone else</option>
+          </select>
+          <p class="f-e" id="f-role-e" aria-live="polite"></p>
+        </div>
+        <div class="f">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="5" required aria-describedby="f-msg-e f-msg-h"></textarea>
+          <p class="f-h" id="f-msg-h">A few sentences is plenty.</p>
+          <p class="f-e" id="f-msg-e" aria-live="polite"></p>
+        </div>
+        <div class="f-row">
+          <button class="btn btn-focus" type="submit" id="send">Send</button>
+          <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="out" id="out-ok" tabindex="-1" hidden>
+        <h3 class="h3">Received</h3>
+        <p class="out-p">This is what you sent.</p>
+        <dl class="receipt" id="receipt"></dl>
+        <button type="button" class="btn btn-line btn-s" id="again">Write another message</button>
+      </div>
+
+      <div class="out out-fail" id="out-fail" tabindex="-1" hidden>
+        <h3 class="h3">Not sent</h3>
+        <p class="out-p">The message did not go through. Your text is still in the form.</p>
+        <div class="out-row">
+          <button type="button" class="btn btn-focus btn-s" id="retry">Try again</button>
+          <button type="button" class="btn btn-quiet btn-s" id="edit">Edit the message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="grid foot-in">
+    <p class="foot-name">Axes Laboratories</p>
+    <p class="foot-fact">A frontier research company where disciplines meet.</p>
+    <ul class="foot-links">
+      <li><a href="#top">Back to top</a></li>
+      <li><a href="#contact">Make contact</a></li>
+    </ul>
+    <p class="foot-fine">&copy; Axes Laboratories</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
