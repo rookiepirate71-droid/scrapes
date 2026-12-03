@@ -1,0 +1,125 @@
+{
+ "bodyBg": "color(srgb 0.0975 0.0975 0.183149)",
+ "htmlAttrs": {
+  "theme": "dark"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "bg": "color(srgb 0.05 0.05 0.140157)",
+   "color": "rgb(242, 242, 242)",
+   "h": 702,
+   "padTop": "80px",
+   "hTag": "H1",
+   "hText": "The Agent That Grows With You",
+   "hFs": "108px",
+   "hColor": "rgb(242, 242, 242)",
+   "hTf": "none",
+   "hLs": "-2.16px",
+   "pFs": "11px",
+   "pColor": "rgb(242, 242, 242)"
+  },
+  {
+   "i": 1,
+   "bg": "color(srgb 0.05 0.05 0.140157)",
+   "color": "rgb(242, 242, 242)",
+   "h": 1414,
+   "padTop": "80px",
+   "hTag": "H2",
+   "hText": "Hermes Desktop App",
+   "hFs": "80px",
+   "hColor": "rgb(242, 242, 242)",
+   "hTf": "none",
+   "hLs": "-1.6px",
+   "pFs": "16px",
+   "pColor": "rgb(242, 242, 242)"
+  },
+  {
+   "i": 2,
+   "bg": "color(srgb 0.0975 0.0975 0.183149)",
+   "color": "color(srgb 0.9 0.9 0.937961)",
+   "h": 1514,
+   "padTop": "180px",
+   "hTag": "H2",
+   "hText": "Features",
+   "hFs": "80px",
+   "hColor": "rgb(242, 242, 242)",
+   "hTf": "none",
+   "hLs": "-1.6px",
+   "pFs": "10px",
+   "pColor": "color(srgb 0.9 0.9 0.937961)"
+  },
+  {
+   "i": 3,
+   "bg": "color(srgb 0.0975 0.0975 0.183149)",
+   "color": "color(srgb 0.9 0.9 0.937961)",
+   "h": 699,
+   "padTop": "60px",
+   "hTag": "H2",
+   "hText": "FAQs",
+   "hFs": "80px",
+   "hColor": "rgb(242, 242, 242)",
+   "hTf": "none",
+   "hLs": "-1.6px",
+   "pFs": null,
+   "pColor": null
+  },
+  {
+   "i": 4,
+   "bg": "color(srgb 0.0975 0.0975 0.183149)",
+   "color": "color(srgb 0.9 0.9 0.937961)",
+   "h": 1153,
+   "padTop": "60px",
+   "hTag": "H2",
+   "hText": "Nous Portal",
+   "hFs": "80px",
+   "hColor": "rgb(242, 242, 242)",
+   "hTf": "none",
+   "hLs": "-1.6px",
+   "pFs": "16px",
+   "pColor": "color(srgb 0.9 0.9 0.937961)"
+  },
+  {
+   "i": 5,
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(255, 255, 255)",
+   "h": 158,
+   "padTop": "0px",
+   "hTag": null,
+   "hText": null,
+   "hFs": null,
+   "hColor": null,
+   "hTf": null,
+   "hLs": null,
+   "pFs": null,
+   "pColor": null
+  },
+  {
+   "i": 6,
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(255, 255, 255)",
+   "h": 147,
+   "padTop": "0px",
+   "hTag": null,
+   "hText": null,
+   "hFs": null,
+   "hColor": null,
+   "hTf": null,
+   "hLs": null,
+   "pFs": null,
+   "pColor": null
+  }
+ ],
+ "header": {
+  "bg": "rgba(0, 0, 0, 0)",
+  "color": "color(srgb 0.98 0.98 0.99898)",
+  "h": 116,
+  "pos": "relative",
+  "backdrop": "none"
+ },
+ "footer": {
+  "bg": "color(srgb 0.0975 0.0975 0.183149)",
+  "color": "color(srgb 0.9 0.9 0.937961)",
+  "h": 509
+ }
+}

@@ -1,0 +1,1 @@
+import{j as e,c as i}from"./index-BHOdPzg0.js";const t=({orientation:r="horizontal",className:o,...a})=>e.jsx("div",{"aria-hidden":!0,className:i("shrink-0 bg-(--color-border-moderate)",r==="horizontal"?"h-px w-full":"h-full w-px",o),...a});export{t as D};

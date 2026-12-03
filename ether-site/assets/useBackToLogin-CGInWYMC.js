@@ -1,0 +1,1 @@
+import{a as c,f as s,r as u,bX as l,g as n}from"./index-BHOdPzg0.js";import{c as M}from"./constants-seNnJ-SU.js";const h=()=>{const a=c(o=>o.resetAuthData),t=s(o=>o.closeModal),e=s(o=>o.setErrorMessage),r=s(o=>o.openModal);return u.useCallback(async()=>{try{await l()}catch{}a(),t(),e(M.SESSION_EXPIRED),r(n.LOGIN)},[a,t,e,r])};export{h as u};

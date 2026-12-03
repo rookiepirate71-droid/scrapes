@@ -1,0 +1,1 @@
+import{r as t}from"./index-BHOdPzg0.js";function f(r,u){const e=t.useRef(null);return t.useEffect(()=>()=>{e.current&&clearTimeout(e.current)},[]),(...n)=>{r&&(e.current&&clearTimeout(e.current),e.current=setTimeout(()=>{r(...n)},u))}}export{f as u};

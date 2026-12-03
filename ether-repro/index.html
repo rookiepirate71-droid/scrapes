@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ether — The AI operating system organizations run on</title>
+<style>
+/* ============ TOKENS (extracted from ether.dev bundles) ============ */
+@font-face{font-family:"Host Grotesk";src:url(https://b.zmtcdn.com/data/o2_assets/ec93312114e91e20d5111c1072838c811796078246.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(https://b.zmtcdn.com/data/o2_assets/2411ec7aa65c8cddde961a25d7f2eb931796078257.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(https://b.zmtcdn.com/data/o2_assets/af439085c03833b14e2b8d53cbc31dbe1796078271.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(https://b.zmtcdn.com/data/o2_assets/5381e56839844b36189cfd388af1a1e41796078283.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* sand neutrals (oklch warm paper) */
+  --sand-50:#f7f5f1; --sand-100:#efece5; --sand-200:#e3ded4; --sand-300:#d4cdbf;
+  --sand-400:#a39a89; --sand-500:#7d7466; --sand-600:#5c5347; --sand-700:#453e34;
+  --sand-800:#2e2922; --sand-900:#1c1813;
+  /* ocean brand */
+  --ocean-400:#2bb5c4; --ocean-500:#0ca5b6; --ocean-600:#00818f; --ocean-700:#1b5a61; --ocean-800:#10333a;
+  /* blue accent (primary/charts) */
+  --blue-500:#256fef; --blue-600:#1656c6; --blue-800:#14346b; --blue-900:#122340;
+  /* status */
+  --green-500:#0cb667; --green-600:#108145;
+  --red-500:#e03a4b; --red-600:#cc3544;
+  --yellow-500:#e4b925;
+  /* semantic */
+  --bg:var(--sand-50); --surface:#fff; --text:var(--sand-900);
+  --text-2:var(--sand-700); --text-3:var(--sand-500);
+  --border:var(--sand-200); --border-strong:var(--sand-300);
+  --accent:var(--ocean-500); --accent-ink:var(--ocean-600);
+  --primary:oklch(55% .18 274);
+  --navy-1:#102042; --navy-2:#0d1830; --navy-3:#1a2c52;
+  --radius-lg:20px; --radius-md:14px; --radius-sm:10px;
+  --shadow-1:0 1px 1px rgba(20,20,19,.03),0 2px 4px rgba(20,20,19,.03),0 4px 8px rgba(20,20,19,.03),0 8px 16px rgba(20,20,19,.04),0 16px 32px rgba(20,20,19,.04);
+  --shadow-2:0 4px 16px rgba(0,0,0,.12),0 12px 40px rgba(0,0,0,.10);
+  --ease:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Host Grotesk",ui-sans-serif,system-ui,sans-serif;
+  font-feature-settings:"ss02" on,"ss03" on,"liga" off,"clig" off,"calt" off;
+  background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+  overflow-x:clip;
+}
+::selection{background:var(--red-600);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.04em}
+
+/* ============ LOADER (ether-loader-bar cascade) ============ */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .5s var(--ease)}
+#loader.done{opacity:0;pointer-events:none}
+.ldb{width:14px;height:14px;background:var(--navy-1);animation:ether-loader-cascade 1.1s var(--ease) infinite}
+.ldb:nth-child(2){animation-delay:.12s}.ldb:nth-child(3){animation-delay:.24s}.ldb:nth-child(4){animation-delay:.36s}.ldb:nth-child(5){animation-delay:.48s}
+@keyframes ether-loader-cascade{
+  0%,100%{transform:skewX(-18deg) translateY(0);opacity:.35}
+  50%{transform:skewX(-18deg) translateY(-10px);opacity:1}
+}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo svg{display:block}
+nav .links{display:flex;gap:26px;margin-left:8px}
+nav .links a{font-size:14px;color:var(--text-2);transition:color .15s}
+nav .links a:hover{color:var(--text)}
+nav .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:100px;padding:9px 18px;font-size:14px;font-weight:500;transition:all .2s var(--ease);border:1px solid transparent}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:oklch(50% .19 274);transform:translateY(-1px);box-shadow:var(--shadow-1)}
+.btn-ghost{border-color:var(--border-strong);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text-3);background:#fff}
+
+/* ============ HERO ============ */
+.hero{padding:190px 0 90px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 75% 0%,rgba(12,165,182,.07),transparent 60%),
+  radial-gradient(50% 40% at 15% 20%,rgba(37,111,239,.05),transparent 60%);
+  pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent-ink);background:#fff;border:1px solid var(--border);border-radius:100px;padding:6px 14px;box-shadow:var(--shadow-1);margin-bottom:28px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green-500);animation:status-blink 2s infinite}
+@keyframes status-blink{50%{opacity:.35}}
+h1{font-size:clamp(42px,6.4vw,84px);line-height:1.02;font-weight:700;letter-spacing:-.035em;max-width:14ch}
+h1 .grad{background:linear-gradient(100deg,var(--blue-800),var(--ocean-500) 60%,var(--ocean-400));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:24px;font-size:18px;color:var(--text-2);max-width:52ch}
+.ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+
+/* segmented tabs */
+.tabs{display:inline-flex;background:#fff;border:1px solid var(--border);border-radius:100px;padding:4px;box-shadow:var(--shadow-1);margin-top:64px}
+.tabs button{padding:8px 20px;border-radius:100px;font-size:14px;font-weight:500;color:var(--text-3);transition:all .25s var(--ease)}
+.tabs button.on{background:var(--sand-900);color:#fff}
+
+/* template cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.tcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-1);transition:transform .3s var(--ease),box-shadow .3s var(--ease);cursor:pointer;position:relative;overflow:hidden}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+.tcard .viz{height:120px;border-radius:var(--radius-md);margin-bottom:16px;position:relative;overflow:hidden}
+.tcard h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.tcard p{font-size:13.5px;color:var(--text-3);margin-top:4px}
+.tcard .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--sand-100);color:var(--text-2)}
+/* mini viz styles mimicking lottie vignettes */
+.viz-navy{background:radial-gradient(120% 120% at 80% 0%,#1a2c52,#0d1830 70%)}
+.viz-bars{display:flex;align-items:flex-end;gap:6px;height:70%;padding:0 8px}
+.viz-bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--ocean-400),var(--ocean-600));animation:viz-grow 1.4s var(--ease) both}
+.viz-bars i:nth-child(2){animation-delay:.08s}.viz-bars i:nth-child(3){animation-delay:.16s}.viz-bars i:nth-child(4){animation-delay:.24s}.viz-bars i:nth-child(5){animation-delay:.32s}.viz-bars i:nth-child(6){animation-delay:.4s}
+@keyframes viz-grow{from{height:4%}to{height:var(--h,60%)}}
+.viz-flow{position:absolute;inset:0}
+.viz-flow .node{position:absolute;width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--navy-1)}
+.viz-flow .beam{position:absolute;height:2px;background:linear-gradient(90deg,var(--ocean-400),transparent);transform-origin:left center;animation:beam-pulse 2.4s var(--ease) infinite}
+@keyframes beam-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.viz-agent{display:flex;align-items:center;gap:8px;padding:10px}
+.viz-agent .orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,var(--blue-500),var(--ocean-400),var(--blue-500));animation:orb-spin 3s linear infinite}
+@keyframes orb-spin{to{transform:rotate(360deg)}}
+.think{display:flex;gap:4px;padding:6px 0}
+.think i{width:6px;height:6px;border-radius:50%;background:var(--ocean-500);animation:think-b 1.2s infinite}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes think-b{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+
+/* ============ SHOWCASE (navy dashboard mock) ============ */
+.showcase{padding:40px 0 110px}
+.panel{background:radial-gradient(130% 100% at 85% 0%,var(--navy-3),var(--navy-2) 55%,#0a1226);border-radius:24px;padding:8px;box-shadow:var(--shadow-2);position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10204242,#10204214 38%,#1020426b 62%,#102042b3);pointer-events:none}
+.panel-in{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px;backdrop-filter:blur(6px)}
+.panel h2{color:#fff;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;max-width:20ch}
+.panel .sub{color:#9fb2d8;font-size:15px;margin-top:12px;max-width:48ch}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.kpi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px}
+.kpi .lbl{font-size:12px;color:#8fa3c8}
+.kpi .val{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-top:4px}
+.kpi .delta{font-size:12px;color:#5eead4;margin-top:2px}
+.dash2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}
+.card-n{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px}
+.card-n h4{color:#cdd8f0;font-size:13px;font-weight:600;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:110px}
+.bars i{flex:1;border-radius:3px;background:linear-gradient(180deg,#67e8f9,#0ca5b6);opacity:.85;animation:viz-grow 1.2s var(--ease) both}
+.bars i:nth-child(n){animation-delay:calc(var(--i)*.05s)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.row:last-child{border:0}
+.row .av{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#256fef,#0ca5b6);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.row .nm{font-size:13.5px;color:#e6ecf7;font-weight:500}
+.row .meta{font-size:12px;color:#8fa3c8}
+.row .lim{margin-left:auto;font-size:12px;color:#5eead4;font-variant-numeric:tabular-nums}
+.toggle{width:34px;height:20px;border-radius:100px;background:rgba(255,255,255,.15);position:relative;transition:background .2s}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.toggle.on{background:var(--ocean-500)}
+.toggle.on::after{transform:translateX(14px)}
+
+/* ============ GOVERNANCE GRID ============ */
+.section{padding:30px 0 110px}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;line-height:1.08;font-weight:700}
+.sec-head p{margin-top:14px;color:var(--text-2);font-size:16px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-1);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.gcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.gcard .ic{width:40px;height:40px;border-radius:11px;background:var(--sand-100);display:grid;place-items:center;margin-bottom:16px;color:var(--accent-ink);font-weight:700;font-size:16px}
+.gcard h3{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.gcard p{font-size:13.5px;color:var(--text-3)}
+.gcard .live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--green-600);margin-top:12px}
+.gcard .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green-500);animation:status-blink 2s infinite}
+
+/* ============ FAQ ============ */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:22px 4px;font-size:17px;font-weight:600;cursor:pointer;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-strong);display:grid;place-items:center;font-size:16px;color:var(--text-2);transition:transform .3s var(--ease)}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq .a{padding:0 4px 22px;color:var(--text-2);font-size:15px;max-width:60ch}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border);padding:56px 0 40px;background:#fff}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot .links{display:flex;gap:24px;font-size:14px;color:var(--text-2)}
+.foot .links a:hover{color:var(--text)}
+.wordmark{font-size:clamp(80px,14vw,180px);font-weight:700;letter-spacing:-.04em;line-height:.9;color:var(--sand-900);user-select:none;margin-top:40px;opacity:.06}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media (max-width:860px){
+  .cards,.grid6{grid-template-columns:1fr}
+  .dash{grid-template-columns:repeat(2,1fr)}
+  .dash2{grid-template-columns:1fr}
+  nav .links{display:none}
+  .hero{padding-top:130px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ldb"></div><div class="ldb"></div><div class="ldb"></div><div class="ldb"></div><div class="ldb"></div></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="22" height="22" viewBox="0 0 45 48"><path fill="#1c1813" d="M24.0913 0H43.7354C44.9692 0 45.4701 1.58925 44.4594 2.29751L23.8037 16.7714C22.9553 17.3658 21.9443 17.6842 20.9087 17.6842H1.26455C0.0308 17.6842-.47 16.095.540531 15.3866L21.1962.912837C22.0447.318347 23.0556 0 24.0913 0Z"/><path fill="#0ca5b6" d="M24.0913 17.68H43.7354C44.9692 17.68 45.4701 19.27 44.4594 19.98L23.8037 34.45C22.9553 35.04 21.9443 35.36 20.9087 35.36H1.26455C.0308 35.36-.47 33.77.540531 33.06L21.1962 18.59C22.0447 17.99 23.0556 17.68 24.0913 17.68Z" transform="translate(0 12.63)"/></svg>
+      Ether
+    </a>
+    <div class="links">
+      <a href="#build">Possibilities</a>
+      <a href="#connectors">Connectors</a>
+      <a href="#security">Security</a>
+    </div>
+    <div class="right">
+      <button class="btn btn-ghost">Sign in</button>
+      <button class="btn btn-primary">Get started</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="dot"></span> Now in public beta</span>
+    <h1 class="rv">The AI operating system <span class="grad">organizations run on</span></h1>
+    <p class="sub rv">Start from ready-made apps, agents and workflows, or build your own in plain words — connected to your company systems with enterprise control built in.</p>
+    <div class="ctas rv">
+      <button class="btn btn-primary" style="padding:12px 24px;font-size:15px">Start building</button>
+      <button class="btn btn-ghost" style="padding:12px 24px;font-size:15px">Book a demo</button>
+    </div>
+
+    <div class="tabs rv" id="tabs">
+      <button data-t="apps" class="on">Apps</button>
+      <button data-t="agents">Agents</button>
+      <button data-t="workflows">Workflows</button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+  </div>
+</header>
+
+<section class="showcase" id="security">
+  <div class="wrap">
+    <div class="panel rv">
+      <div class="panel-in">
+        <h2>Every team builds what it needs most — under one control plane.</h2>
+        <p class="sub">Apps, agents and workflows ship into your cloud. Every action lands in an audit trail, every connector obeys your rules, and every dollar of model spend has a limit.</p>
+        <div class="dash">
+          <div class="kpi"><div class="lbl">Monthly spend</div><div class="val">$4,218</div><div class="delta">−12% vs last month</div></div>
+          <div class="kpi"><div class="lbl">Active agents</div><div class="val">37</div><div class="delta">+5 this week</div></div>
+          <div class="kpi"><div class="lbl">Tasks automated</div><div class="val">12.4k</div><div class="delta">+18% WoW</div></div>
+          <div class="kpi"><div class="lbl">Audit events</div><div class="val">98.2k</div><div class="delta">100% logged</div></div>
+        </div>
+        <div class="dash2">
+          <div class="card-n">
+            <h4>Daily spend against daily budget</h4>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="card-n">
+            <h4>Spend limits &amp; guardrails</h4>
+            <div class="row"><div class="av">MH</div><div><div class="nm">Max Hawthorne</div><div class="meta">monthly limit · $500</div></div><span class="toggle on"></span></div>
+            <div class="row"><div class="av">MO</div><div><div class="nm">Marketing Ops</div><div class="meta">monthly limit · $1,200</div></div><span class="toggle on"></span></div>
+            <div class="row"><div class="av">WD</div><div><div class="nm">Weekly Digest</div><div class="meta">monthly limit · $300</div></div><span class="toggle"></span></div>
+            <div class="row"><div class="av">SA</div><div><div class="nm">Sales</div><div class="meta">monthly limit · $800</div></div><span class="toggle on"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="connectors">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Connected to what you already run.</h2>
+      <p>Slack, Salesforce, HubSpot, your ERP, your data warehouse — Ether plugs into the systems your teams already live in, and keeps every connection inside your perimeter.</p>
+    </div>
+    <div class="grid6">
+      <div class="gcard rv"><div class="ic">AU</div><h3>Audit trail</h3><p>Every prompt, tool call and approval is recorded, exportable and tamper-evident.</p><span class="live">Live</span></div>
+      <div class="gcard rv"><div class="ic">AN</div><h3>Activity analytics</h3><p>See which teams, agents and workflows create the most value — and where spend concentrates.</p></div>
+      <div class="gcard rv"><div class="ic">RT</div><h3>Roles and teams</h3><p>Marketing Ops, Sales, Support — scoped permissions per team, per connector, per model.</p></div>
+      <div class="gcard rv"><div class="ic">CR</div><h3>Connector rules</h3><p>Allowlist fields, mask PII, block external email — policy enforced at the connector layer.</p></div>
+      <div class="gcard rv"><div class="ic">SL</div><h3>Spend limits</h3><p>Hard caps per user, per agent, per workflow. Alerts before budgets are breached.</p></div>
+      <div class="gcard rv"><div class="ic">GD</div><h3>Guardrails</h3><p>Mask personal data, require approval for writes, pause anything with one click.</p><span class="live">Pause live stream</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="build">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Start from working foundations.</h2>
+      <p>Ready-made apps, agents and workflows — or describe what you need in plain words and Ether builds it.</p>
+    </div>
+    <div class="faq rv">
+      <details open><summary>Does Ether replace the systems we already have?<span class="pm">+</span></summary><div class="a">No. Ether sits on top of them. Your CRM, ERP, data warehouse and chat tools stay the system of record — Ether is the layer that lets teams build on them safely with AI.</div></details>
+      <details><summary>How long does Ether take to set up?<span class="pm">+</span></summary><div class="a">Most organizations connect their first system and deploy a template in under a day. Full rollout across teams typically takes two to four weeks.</div></details>
+      <details><summary>Where does our data live?<span class="pm">+</span></summary><div class="a">In your cloud — AWS, Azure or Google Cloud — on models you choose, including OpenAI, Anthropic or your own endpoints. Ether never trains on your data.</div></details>
+      <details><summary>Can we audit what the AI did?<span class="pm">+</span></summary><div class="a">Every action is logged with actor, inputs, outputs and approvals. Audit logs are exportable to your SIEM and immutable once written.</div></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#" style="font-size:18px">
+        <svg width="20" height="20" viewBox="0 0 45 48"><path fill="#1c1813" d="M24.0913 0H43.7354C44.9692 0 45.4701 1.58925 44.4594 2.29751L23.8037 16.7714C22.9553 17.3658 21.9443 17.6842 20.9087 17.6842H1.26455C0.0308 17.6842-.47 16.095.540531 15.3866L21.1962.912837C22.0447.318347 23.0556 0 24.0913 0Z"/><path fill="#0ca5b6" d="M24.0913 17.68H43.7354C44.9692 17.68 45.4701 19.27 44.4594 19.98L23.8037 34.45C22.9553 35.04 21.9443 35.36 20.9087 35.36H1.26455C.0308 35.36-.47 33.77.540531 33.06L21.1962 18.59C22.0447 17.99 23.0556 17.68 24.0913 17.68Z" transform="translate(0 12.63)"/></svg>
+        Ether
+      </a>
+      <div class="links"><a href="#">Terms of service</a><a href="#">Privacy policy</a><a href="#">Contact</a></div>
+    </div>
+    <div class="wordmark">ETHER</div>
+    <div class="foot" style="margin-top:8px"><span style="font-size:13px;color:var(--text-3)">© 2026 Ether. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<script>
+// loader
+setTimeout(()=>document.getElementById('loader').classList.add('done'),1100);
+
+// tabs -> template cards
+const T={
+ apps:[
+  {t:'Resume screener',d:'Screen candidates against your rubric and rank them with written reasoning.',tag:'HR',viz:'bars'},
+  {t:'Invoice checker',d:'Match invoices to POs, flag discrepancies and route approvals automatically.',tag:'Finance',viz:'flow'},
+  {t:'Refund replies',d:'Draft on-policy refund responses and escalate edge cases to a human.',tag:'Support',viz:'agent'},
+  {t:'Budget vs spend',d:'Compare planned spend to actuals across every team and connector.',tag:'Finance',viz:'bars'},
+  {t:'Product triage',d:'Cluster incoming feedback and surface the themes that matter most.',tag:'Product',viz:'flow'},
+  {t:'Month-end report',d:'Compile numbers, anomalies and commentary into a board-ready report.',tag:'Finance',viz:'agent'},
+ ],
+ agents:[
+  {t:'Lead routing agent',d:'Scores and routes inbound leads to the right rep in under a minute.',tag:'Sales',viz:'flow'},
+  {t:'Stock reorder agent',d:'Watches inventory levels and places reorders before stockouts.',tag:'Ops',viz:'bars'},
+  {t:'Escalation agent',d:'Detects stuck tickets and pulls in the right specialist automatically.',tag:'Support',viz:'agent'},
+  {t:'Contract review agent',d:'Reads agreements, flags risky clauses and suggests redlines.',tag:'Legal',viz:'flow'},
+  {t:'Interview scheduler',d:'Coordinates panels across calendars and sends briefings to interviewers.',tag:'HR',viz:'agent'},
+  {t:'Delivery delay agent',d:'Monitors shipments and proactively notifies customers of delays.',tag:'Ops',viz:'bars'},
+ ],
+ workflows:[
+  {t:'Campaign launch',d:'From brief to live campaign: assets, audiences, budget and reporting.',tag:'Marketing',viz:'flow'},
+  {t:'Onboarding workflow',d:'Provision accounts, send welcome kits and schedule first check-ins.',tag:'People',viz:'bars'},
+  {t:'Invoice approval flow',d:'Route approvals by amount, department and policy thresholds.',tag:'Finance',viz:'flow'},
+  {t:'Ticket triage',d:'Classify, prioritize and assign every ticket the moment it arrives.',tag:'Support',viz:'agent'},
+  {t:'Weekly report',d:'Auto-compile team metrics into a shareable weekly digest.',tag:'Exec',viz:'bars'},
+  {t:'Shift scheduling',d:'Balance coverage, preferences and labor rules across locations.',tag:'Ops',viz:'flow'},
+ ]};
+const cards=document.getElementById('cards');
+function render(k){
+ cards.innerHTML='';
+ T[k].forEach((c,i)=>{
+  const d=document.createElement('div');d.className='tcard rv in';
+  d.style.transitionDelay=(i*40)+'ms';
+  let viz='';
+  if(c.viz==='bars')viz='<div class="viz viz-navy"><div class="viz-bars" style="height:80%;margin:auto">'+Array.from({length:6},(_,j)=>'<i style="--h:'+(30+Math.round(Math.random()*55))+'%;height:'+ (30+((j*37)%50)) +'%"></i>').join('')+'</div></div>';
+  if(c.viz==='flow')viz='<div class="viz viz-navy"><div class="viz-flow"><div class="node" style="left:12%;top:40%">S</div><div class="node" style="left:44%;top:20%">A</div><div class="node" style="left:44%;top:62%">B</div><div class="node" style="left:78%;top:40%">E</div><div class="beam" style="left:15%;top:47%;width:27%;transform:rotate(-24deg)"></div><div class="beam" style="left:15%;top:47%;width:27%;transform:rotate(24deg);animation-delay:.6s"></div><div class="beam" style="left:47%;top:27%;width:29%;transform:rotate(24deg);animation-delay:1.1s"></div><div class="beam" style="left:47%;top:55%;width:29%;transform:rotate(-24deg);animation-delay:1.6s"></div></div></div>';
+  if(c.viz==='agent')viz='<div class="viz" style="background:linear-gradient(135deg,#eef4ff,#e8f6f7);display:flex;flex-direction:column;justify-content:center"><div class="viz-agent"><div class="orb"></div><div><div style="font-size:12px;font-weight:600;color:var(--sand-800)">'+c.t+'</div><div class="think" style="margin-top:4px"><i></i><i></i><i></i></div></div></div></div>';
+  d.innerHTML=viz+'<span class="tag">'+c.tag+'</span><h3>'+c.t+'</h3><p>'+c.d+'</p>';
+  cards.appendChild(d);
+ });
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ render(b.dataset.t);
+});
+render('apps');
+
+// dashboard bars
+const bh=[42,68,55,80,62,95,74,88,58,72,90,64];
+document.getElementById('bars').innerHTML=bh.map((h,i)=>'<i style="--i:'+i+';height:'+h+'%"></i>').join('');
+
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

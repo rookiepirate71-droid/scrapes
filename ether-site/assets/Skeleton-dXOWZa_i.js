@@ -1,0 +1,1 @@
+import{j as n,c as r,cf as s}from"./index-BHOdPzg0.js";const i=s("",{variants:{variant:{default:"bg-primary/5 animate-pulse rounded-control",tile:"skeleton-tile rounded-tag"}},defaultVariants:{variant:"default"}});function l({className:a,variant:t,...e}){return n.jsx("div",{className:r(i({variant:t}),a),...e})}export{l as S};

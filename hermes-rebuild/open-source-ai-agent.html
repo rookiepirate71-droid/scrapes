@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The open source AI agent you can self-host — Hermes Agent</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://nousresearch.com" aria-label="Nous Research">Nous</a>
+    <span class="brand-sep" aria-hidden="true">/</span>
+    <a class="brand brand--hermes" href="index.html">Hermes</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#control">Features</a>
+      <a href="#install">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faqs">FAQ</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn" href="#pricing">Start</a>
+      <a class="btn btn-primary" href="#pricing">Plus, $20/mo</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero seo-hero" aria-label="The open source AI agent you can self-host">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="vs-eyebrow">Open source, self-hosted</p>
+      <h1><span>The</span> <span>open</span> <span>source</span> <span>AI</span> <span>agent</span> <span>you</span> <span>can</span> <span>self-host,</span> <span>or</span> <span>run</span> <span>in</span> <span>our</span> <span>cloud</span></h1>
+      <p class="lede">Free and open source under the MIT license. Install the self-hosted agent on your own machine or server, or add an always-on cloud agent later.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pricing">Start Plus, $20/mo</a>
+        <a class="btn" href="compare.html">Compare plans</a>
+      </div>
+
+      <div class="term-wrap" style="margin-top:28px">
+        <div class="term-label">Install via terminal</div>
+        <div class="term-tabs" role="tablist">
+          <button class="term-tab" role="tab" aria-selected="true" data-os="macOS"><span>macOS</span></button>
+          <button class="term-tab" role="tab" aria-selected="false" data-os="Linux"><span>Linux</span></button>
+          <button class="term-tab" role="tab" aria-selected="false" data-os="Windows"><span>Windows</span></button>
+        </div>
+        <div class="term-panel"><span class="prompt">$</span><code id="termCmd">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code><button class="term-copy" id="termCopy" type="button" aria-label="Copy command">⧉</button></div>
+      </div>
+
+      <div class="plat-chips">
+        <span class="plat-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 7.2-1.9 5.6h-.1l-.8-2.7-1.6 2.7H9.7l-1.6-2.7-.8 2.7h-.1l-1.9-5.6h1.7l1 3.7 1.6-3.7h1.5l1.6 3.7 1-3.7h1.7z"/></svg>Telegram</span>
+        <span class="plat-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5.9-.6 1.3a18 18 0 0 0-5.5 0C9 3.9 8.8 3.4 8.6 3a19.7 19.7 0 0 0-4.9 1.5A20.4 20.4 0 0 0 .1 18.1a19.9 19.9 0 0 0 6 3c.5-.7.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.4 1.3 2.1a19.9 19.9 0 0 0 6-3A20.3 20.3 0 0 0 20.3 4.4zM8 15.3c-1.2 0-2.1-1-2.1-2.3S6.8 10.7 8 10.7s2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3zm8 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3z"/></svg>Discord</span>
+        <span class="plat-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.4 3h13.2A2.4 2.4 0 0 1 21 5.4v13.2a2.4 2.4 0 0 1-2.4 2.4H5.4A2.4 2.4 0 0 1 3 18.6V5.4A2.4 2.4 0 0 1 5.4 3zm2 4.5v.01M16.6 7.5v.01M7.5 12.5c.8-2.6 2.2-4 4.5-4s3.7 1.4 4.5 4c-1 .8-2.2 1.3-4.5 1.3s-3.5-.5-4.5-1.3z"/></svg>Slack</span>
+        <span class="plat-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 5h2v6h-2zm0 8h2v2h-2z"/></svg>WhatsApp</span>
+        <span class="plat-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v12H3zm2 2v.01L17 13l-12 4zm1.2 1.6L16.5 9 6.2 8.6zm1 2.8 3 .8-2.6 1.5z"/></svg>Email</span>
+        <span class="plat-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v10h14V7zm2 2h10v2H7zm0 4h7v2H7z"/></svg>CLI and more</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="trust-row rv">
+      <div class="trust-cell"><b>Open source under MIT</b><span>Read, audit and extend the full agent source.</span></div>
+      <div class="trust-cell"><b>Self-hosted AI agent</b><span>Runs as a process on your own machine. One command to install macOS, Windows and Linux install from the shell.</span></div>
+      <div class="trust-cell"><b>Your model provider</b><span>Point the agent at the provider you configure.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTROL ================= -->
+<section class="control" id="control">
+  <div class="wrap">
+    <div class="section-head rv">
+      <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg>
+      <h2>A self-hosted AI assistant you control</h2>
+    </div>
+    <p class="field-intro rv">You decide where it runs, what it can reach and what happens to its files. It answers to you, not to a vendor.</p>
+    <div class="ctrl-grid rv">
+      <div class="ctrl-cell"><div class="n">#1</div><h3>Open source</h3><p>Open source under MIT. Free to run, study, modify and redistribute. An open source AI agent platform you can read and audit.</p></div>
+      <div class="ctrl-cell"><div class="n">#2</div><h3>Run it</h3><p>Your machine or your server. Runs as a process on hardware you choose. You start it, stop it, upgrade it and inspect what it did.</p></div>
+      <div class="ctrl-cell"><div class="n">#3</div><h3>Control</h3><p>Your runtime and data directory. Conversations, memories and skills are stored in your Hermes data directory. Back it up when you migrate machines.</p></div>
+      <div class="ctrl-cell"><div class="n">#4</div><h3>Models</h3><p>Bring your own provider. Model requests go to the provider you configure — your own account, or a catalog of models through Nous Portal.</p></div>
+      <div class="ctrl-cell"><div class="n">#5</div><h3>Memory</h3><p>Memory and skills. The agent saves useful details and writes reusable skills from finished tasks. Review what it keeps.</p></div>
+      <div class="ctrl-cell"><div class="n">#6</div><h3>Portal</h3><p>Optional Nous Portal. Add one account for a catalog of models and hosted tools, or an always-on cloud agent when you want one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section class="install" id="install">
+  <div class="wrap">
+    <div class="section-head rv">
+      <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg>
+      <h2>Install the self-hosted AI agent</h2>
+    </div>
+    <div class="steps rv" style="margin-top:24px">
+      <div class="step"><span class="step-num">01</span><div><h3>One command in the terminal</h3><p>macOS, Windows and Linux install from the shell. No sign-up required to run the base agent.</p></div></div>
+      <div class="step"><span class="step-num">02</span><div><h3>Hermes Desktop</h3><p>The same open-source agent with a graphical interface; see the download page for packages and requirements.</p></div></div>
+      <div class="step"><span class="step-num">03</span><div><h3>Or one-click cloud</h3><p>Deploy a hosted agent in Nous Portal for work that continues with your computer off.</p></div></div>
+    </div>
+    <div class="pick-grid rv" style="margin-top:32px">
+      <div class="pick-col"><h3>Hermes Desktop</h3><p>The same open source agent with a graphical interface, running on your own machine.</p><a class="btn" style="margin-top:14px" href="desktop.html">View on GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section class="models" id="models">
+  <div class="wrap">
+    <div class="model-head rv">
+      <div><div class="section-head" style="margin-bottom:8px"><svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg><h2>Hundreds of models, one account</h2></div><p class="field-intro">The live Nous Portal catalog: search by provider or model and compare prices per million tokens.</p></div>
+      <span class="model-count">200+ models</span>
+    </div>
+    <input class="model-search rv" id="modelSearch" type="search" placeholder="Search models…" aria-label="Search models">
+    <div class="model-list rv" id="modelList">
+          <div class="model-row"><span class="mn">Anthropic: Claude Fable 5.2</span><span class="mp">in $6.40 / out $32.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Fable 5.1</span><span class="mp">in $8.00 / out $40.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Fable 5</span><span class="mp">in $8.00 / out $40.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 5.5</span><span class="mp">in $3.20 / out $16.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 5</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 4.8</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Sonnet 5.5</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Sonnet 5</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Haiku 5.5</span><span class="mp">in $0.08 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Haiku 4.5</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Astra</span><span class="mp">in $6.40 / out $32.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Astra Pro</span><span class="mp">in $6.40 / out $32.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Sol</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Sol Pro</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra</span><span class="mp">in $8.00 / out $40.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra Fast</span><span class="mp">in $16.00 / out $80.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra Flex</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra Pro</span><span class="mp">in $8.00 / out $40.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra Pro Fast</span><span class="mp">in $16.00 / out $80.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra Pro Flex</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Sol</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Sol Pro</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Terra</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Sol</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Sol Pro</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Luna</span><span class="mp">in $0.08 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Luna Pro</span><span class="mp">in $0.08 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.5</span><span class="mp">in $4.00 / out $24.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.5 Pro</span><span class="mp">in $24.00 / out $144.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.4 Mini</span><span class="mp">in $0.60 / out $3.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Neon</span><span class="mp">in $3.00 / out $15.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Hydrogen</span><span class="mp">in $1.50 / out $7.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Carbon</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Argon</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.1 Pro Preview</span><span class="mp">in $2.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.8 Flash</span><span class="mp">in $0.83 / out $4.13 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.7 Flash</span><span class="mp">in $0.75 / out $3.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">xAI: Grok 4.7</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">xAI: Grok 4.6</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Pro</span><span class="mp">in $1.32 / out $3.96 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Pro 0813</span><span class="mp">in $0.25 / out $4.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4.1 Flash</span><span class="mp">in $0.11 / out $0.51 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4.1 Flash 1017</span><span class="mp">in $0.03 / out $0.12 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Flash</span><span class="mp">in $0.05 / out $0.16 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 Max (0902)</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 Flash</span><span class="mp">in $0.15 / out $0.47 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K3</span><span class="mp">in $0.99 / out $8.99 per 1M</span></div>
+          <div class="model-row"><span class="mn">MiniMax: MiniMax M3</span><span class="mp">in $0.30 / out $1.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3</span><span class="mp">in $0.91 / out $2.86 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 Flash</span><span class="mp">in $0.12 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 FlashX</span><span class="mp">in $0.37 / out $1.25 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.2</span><span class="mp">in $0.90 / out $2.83 per 1M</span></div>
+          <div class="model-row"><span class="mn">Xiaomi: MiMo-V2.6-Pro</span><span class="mp">in $0.44 / out $0.87 per 1M</span></div>
+          <div class="model-row"><span class="mn">Xiaomi: MiMo-V2.6-Flash</span><span class="mp">in $0.14 / out $0.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">Xiaomi: MiMo-V2.6-Pro-UltraSpeed</span><span class="mp">in $4.35 / out $8.70 per 1M</span></div>
+          <div class="model-row"><span class="mn">Tencent: Hy4 preview</span><span class="mp">in $0.83 / out $2.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Tencent: Hy3</span><span class="mp">in $0.13 / out $0.53 per 1M</span></div>
+          <div class="model-row"><span class="mn">StepFun: Step 3.7 Flash</span><span class="mp">in $0.20 / out $1.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">NVIDIA: Nemotron 3 Super</span><span class="mp">in $0.08 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Muse Spark 1.2</span><span class="mp">in $1.25 / out $4.25 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Muse Spark 1.3</span><span class="mp">in $1.25 / out $4.25 per 1M</span></div>
+          <div class="model-row"><span class="mn">Sakana: Fugu Ultra</span><span class="mp">in $5.00 / out $30.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Upstage: Solar Pro 4</span><span class="mp">in $0.15 / out $0.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Amazon Ergo</span><span class="mp">in $1.00 / out $3.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">AionLabs: Aion 3.5</span><span class="mp">in $3.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">AionLabs: Aion 3.5 Mini</span><span class="mp">in $0.70 / out $1.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">AionLabs: Aion-2.0</span><span class="mp">in $0.80 / out $1.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">AionLabs: Aion-3.0</span><span class="mp">in $3.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">AionLabs: Aion-3.0-Mini</span><span class="mp">in $0.70 / out $1.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Amazon Ergo (US)</span><span class="mp">in $1.10 / out $3.30 per 1M</span></div>
+          <div class="model-row"><span class="mn">Amazon: Nova 2 Lite</span><span class="mp">in $0.30 / out $2.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Amazon: Nova Lite 1.0</span><span class="mp">in $0.06 / out $0.24 per 1M</span></div>
+          <div class="model-row"><span class="mn">Amazon: Nova Micro 1.0</span><span class="mp">in $0.04 / out $0.14 per 1M</span></div>
+          <div class="model-row"><span class="mn">Amazon: Nova Premier 1.0</span><span class="mp">in $2.50 / out $12.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Amazon: Nova Pro 1.0</span><span class="mp">in $0.80 / out $3.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Fable 5.1 (batch)</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Fable 5.2 (batch)</span><span class="mp">in $3.20 / out $16.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Fable Latest</span><span class="mp">in $8.00 / out $40.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Haiku 5.5 (batch)</span><span class="mp">in $0.04 / out $0.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Haiku Latest</span><span class="mp">in $0.10 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 4.1</span><span class="mp">in $12.00 / out $60.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 4.5</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 4.6</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 4.7</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 5 (batch)</span><span class="mp">in $2.00 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus 5.5 (batch)</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Opus Latest</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Sonnet 4.5</span><span class="mp">in $2.40 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Sonnet 4.6</span><span class="mp">in $2.40 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Sonnet 5.5 (batch)</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Anthropic: Claude Sonnet Latest</span><span class="mp">in $2.00 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Baidu: ERNIE-Light-DT-1.0</span><span class="mp">in $1.13 / out $3.94 per 1M</span></div>
+          <div class="model-row"><span class="mn">ByteDance Seed: Seed 2.1 Turbo</span><span class="mp">in $0.50 / out $2.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">ByteDance Seed: Seed-2.0-Lite</span><span class="mp">in $0.25 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">ByteDance Seed: Seed-2.0-Mini</span><span class="mp">in $0.10 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Cohere: Command A</span><span class="mp">in $2.50 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Cohere: Command A+</span><span class="mp">in $0.30 / out $1.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Cohere: Command R (08-2024)</span><span class="mp">in $0.15 / out $0.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Cohere: Command R+ (08-2024)</span><span class="mp">in $2.50 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Cohere: Command R7B (12-2024)</span><span class="mp">in $0.04 / out $0.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek Flash Latest</span><span class="mp">in $0.02 / out $0.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek Flash Latest (TEE)</span><span class="mp">in $0.30 / out $1.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek Pro Latest</span><span class="mp">in $0.25 / out $4.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V3</span><span class="mp">in $0.26 / out $1.03 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V3 0324</span><span class="mp">in $0.25 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V3.1</span><span class="mp">in $0.25 / out $0.95 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V3.1 Terminus</span><span class="mp">in $0.27 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V3.2</span><span class="mp">in $0.26 / out $0.38 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V3.2 Exp</span><span class="mp">in $0.27 / out $0.41 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Flash (US)</span><span class="mp">in $0.36 / out $1.09 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Flash 0423</span><span class="mp">in $0.09 / out $0.18 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Flash 0731 (batch)</span><span class="mp">in $0.05 / out $0.14 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Flash Latest</span><span class="mp">in $0.05 / out $0.27 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4 Flash Vision Exp</span><span class="mp">in $0.22 / out $0.65 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4.1 Flash (batch)</span><span class="mp">in $0.05 / out $0.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4.1 Flash (US)</span><span class="mp">in $0.36 / out $1.09 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4.1 Flash 1017 (batch)</span><span class="mp">in $0.04 / out $0.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)</span><span class="mp">in $0.30 / out $1.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">DeepSeek: R1 0528</span><span class="mp">in $0.50 / out $2.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">Elorian: Glimpse</span><span class="mp">in $0.60 / out $3.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Fireworks: Ember-1</span><span class="mp">in $3.00 / out $15.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 2.5 Flash Lite</span><span class="mp">in $0.10 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 2.5 Pro Preview 06-05</span><span class="mp">in $1.25 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3 Flash Preview</span><span class="mp">in $0.50 / out $3.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3 Flash Preview (batch)</span><span class="mp">in $0.25 / out $1.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.1 Flash Lite</span><span class="mp">in $0.25 / out $1.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.1 Flash Lite (batch)</span><span class="mp">in $0.13 / out $0.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.1 Flash Lite Preview</span><span class="mp">in $0.25 / out $1.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.1 Pro Preview (batch)</span><span class="mp">in $1.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.1 Pro Preview Custom Tools</span><span class="mp">in $2.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.5 Flash</span><span class="mp">in $1.50 / out $9.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.5 Flash (batch)</span><span class="mp">in $0.75 / out $4.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.5 Flash Lite</span><span class="mp">in $0.30 / out $2.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.5 Flash Lite (batch)</span><span class="mp">in $0.15 / out $1.25 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.6 Flash</span><span class="mp">in $0.75 / out $3.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.6 Flash (batch)</span><span class="mp">in $0.38 / out $1.88 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.7 Flash (batch)</span><span class="mp">in $0.38 / out $1.88 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 3.8 Flash (batch)</span><span class="mp">in $0.38 / out $1.88 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Argon (batch)</span><span class="mp">in $2.00 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Carbon (batch)</span><span class="mp">in $2.00 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Hydrogen (batch)</span><span class="mp">in $0.75 / out $3.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini 4 Neon (batch)</span><span class="mp">in $1.50 / out $7.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini Carbon Latest</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini Flash Latest</span><span class="mp">in $1.50 / out $7.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini Hydrogen Latest</span><span class="mp">in $1.50 / out $7.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini Neon Latest</span><span class="mp">in $3.00 / out $15.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemini Pro Latest</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemma 3 12B</span><span class="mp">in $0.05 / out $0.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemma 3 27B</span><span class="mp">in $0.08 / out $0.45 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemma 4 26B A4B</span><span class="mp">in $0.09 / out $0.30 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Gemma 4 31B</span><span class="mp">in $0.20 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Nano Banana 2.1</span><span class="mp">in $1.50 / out $7.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Google: Nano Banana Pro (Gemini 3 Pro Image)</span><span class="mp">in $2.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">IBM: Granite 4.2 8B</span><span class="mp">in $0.06 / out $0.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">inclusionAI: Ling 3.0 Flash</span><span class="mp">in $0.02 / out $0.06 per 1M</span></div>
+          <div class="model-row"><span class="mn">inclusionAI: Ling 3.0 Flash VL</span><span class="mp">in $0.06 / out $0.18 per 1M</span></div>
+          <div class="model-row"><span class="mn">inclusionAI: Ling 3.1 Flash</span><span class="mp">in $0.08 / out $0.23 per 1M</span></div>
+          <div class="model-row"><span class="mn">inclusionAI: Ling 3.2 Air</span><span class="mp">in $0.50 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">inclusionAI: LingSante 3.1 Air VL</span><span class="mp">in $0.06 / out $0.18 per 1M</span></div>
+          <div class="model-row"><span class="mn">KT: Mi:dm K 3.0 Pro</span><span class="mp">in $0.20 / out $0.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">LiquidAI: LFM2.5-24B-A2B</span><span class="mp">in $0.05 / out $0.70 per 1M</span></div>
+          <div class="model-row"><span class="mn">LiquidAI: LFM3-1.7B</span><span class="mp">in $0.08 / out $0.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Llama 3.1 8B Instruct</span><span class="mp">in $0.05 / out $0.08 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Llama 3.1 70B Instruct</span><span class="mp">$0.72/1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Llama 3.3 70B Instruct</span><span class="mp">in $0.59 / out $0.79 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Llama 4 Maverick</span><span class="mp">in $0.35 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Llama 4 Scout</span><span class="mp">in $0.10 / out $0.30 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Muse Ember</span><span class="mp">in $0.10 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Muse Glimmer 30B</span><span class="mp">in $0.25 / out $1.10 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Muse Glimmer 30B (batch)</span><span class="mp">in $0.24 / out $0.96 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Muse Spark Open</span><span class="mp">in $1.25 / out $4.25 per 1M</span></div>
+          <div class="model-row"><span class="mn">Meta: Muse Wonder</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">MiniMax: MiniMax M2.5</span><span class="mp">in $0.30 / out $1.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">MiniMax: MiniMax M2.7</span><span class="mp">in $0.60 / out $1.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">MiniMax: MiniMax M3 (batch)</span><span class="mp">in $0.22 / out $0.88 per 1M</span></div>
+          <div class="model-row"><span class="mn">MiniMax: MiniMax M3.1 Flash</span><span class="mp">in $0.15 / out $0.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral Large</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral Large 2407</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Codestral 2508</span><span class="mp">in $0.30 / out $0.90 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Codestral 2508 (batch)</span><span class="mp">in $0.15 / out $0.45 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Devstral 2 2512</span><span class="mp">in $0.40 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Ministral 3 3B 2512</span><span class="mp">$0.10/1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Ministral 3 8B 2512</span><span class="mp">$0.15/1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Ministral 3 8B 2512 (batch)</span><span class="mp">$0.08/1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Ministral 3 14B 2512</span><span class="mp">$0.20/1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Large 3 2512</span><span class="mp">in $0.50 / out $1.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Large 3 2512 (batch)</span><span class="mp">in $0.25 / out $0.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Large 4</span><span class="mp">in $0.70 / out $2.10 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Medium 3.5</span><span class="mp">in $1.50 / out $7.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Medium 3.5 (batch)</span><span class="mp">in $0.75 / out $3.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Nemo</span><span class="mp">in $0.03 / out $0.03 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Small 3.1 24B</span><span class="mp">in $0.35 / out $0.56 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Small 3.2 24B</span><span class="mp">in $0.08 / out $0.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Small 4</span><span class="mp">in $0.15 / out $0.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mistral Small 4 (batch)</span><span class="mp">in $0.08 / out $0.30 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Mixtral 8x22B Instruct</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Saba</span><span class="mp">in $0.20 / out $0.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Mistral: Voxtral Small 24B 2507</span><span class="mp">in $0.10 / out $0.30 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K2.5</span><span class="mp">in $0.50 / out $2.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K2.6</span><span class="mp">in $0.65 / out $3.41 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K2.7 Code</span><span class="mp">in $0.63 / out $3.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K3 (batch)</span><span class="mp">in $2.28 / out $11.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K3 (US)</span><span class="mp">in $3.63 / out $18.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K3.1 Pro</span><span class="mp">in $1.60 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi K3.1 Pro (batch)</span><span class="mp">in $0.37 / out $5.58 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi Latest</span><span class="mp">in $0.15 / out $12.29 per 1M</span></div>
+          <div class="model-row"><span class="mn">MoonshotAI: Kimi Pro Latest</span><span class="mp">in $0.24 / out $8.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">Motif Technologies: Motif 3</span><span class="mp">in $0.30 / out $1.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">NVIDIA: Nemotron 3 Nano 30B A3B</span><span class="mp">in $0.06 / out $0.24 per 1M</span></div>
+          <div class="model-row"><span class="mn">NVIDIA: Nemotron 3 Ultra</span><span class="mp">in $0.50 / out $2.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">NVIDIA: Nemotron 3.5 Lightning</span><span class="mp">in $0.05 / out $0.16 per 1M</span></div>
+          <div class="model-row"><span class="mn">NVIDIA: Nemotron 3.5 Super VL</span><span class="mp">in $0.15 / out $0.47 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Astra Latest</span><span class="mp">in $8.00 / out $40.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Audio</span><span class="mp">in $2.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Audio Mini</span><span class="mp">in $0.48 / out $1.92 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Chat Latest</span><span class="mp">in $4.00 / out $24.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Luna Latest</span><span class="mp">in $0.10 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Mini Latest</span><span class="mp">in $0.75 / out $4.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Sol Latest</span><span class="mp">in $2.00 / out $10.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT Terra Latest</span><span class="mp">in $1.00 / out $5.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-3.5 Turbo (older v0613)</span><span class="mp">in $0.80 / out $1.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-3.5 Turbo 16k</span><span class="mp">in $2.40 / out $3.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4</span><span class="mp">in $24.00 / out $48.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4.1</span><span class="mp">in $1.60 / out $6.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4.1 Mini</span><span class="mp">in $0.32 / out $1.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4.1 Nano</span><span class="mp">in $0.08 / out $0.32 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4o</span><span class="mp">in $2.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4o (2024-05-13)</span><span class="mp">in $4.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4o (2024-08-06)</span><span class="mp">in $2.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4o (2024-11-20)</span><span class="mp">in $2.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4o-mini</span><span class="mp">in $0.12 / out $0.48 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-4o-mini (2024-07-18)</span><span class="mp">in $0.12 / out $0.48 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5</span><span class="mp">in $1.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5 Mini</span><span class="mp">in $0.20 / out $1.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5 Nano</span><span class="mp">in $0.04 / out $0.32 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5 Nano (batch)</span><span class="mp">in $0.02 / out $0.16 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5 Pro</span><span class="mp">in $12.00 / out $96.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.1</span><span class="mp">in $1.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.1-Codex</span><span class="mp">in $1.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.1-Codex-Max</span><span class="mp">in $1.00 / out $8.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.1-Codex-Mini</span><span class="mp">in $0.20 / out $1.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.2</span><span class="mp">in $1.40 / out $11.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.2 Pro</span><span class="mp">in $16.80 / out $134.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.2-Codex</span><span class="mp">in $1.40 / out $11.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.3-Codex</span><span class="mp">in $1.40 / out $11.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.4</span><span class="mp">in $2.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.4 Nano</span><span class="mp">in $0.16 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.4 Pro</span><span class="mp">in $24.00 / out $144.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Luna</span><span class="mp">in $0.16 / out $0.96 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Luna (batch)</span><span class="mp">in $0.08 / out $0.48 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Luna Pro</span><span class="mp">in $0.16 / out $0.96 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Luna Pro (batch)</span><span class="mp">in $0.08 / out $0.48 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Sol</span><span class="mp">in $4.00 / out $24.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Sol (batch)</span><span class="mp">in $2.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Sol Pro</span><span class="mp">in $4.00 / out $24.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Sol Pro (batch)</span><span class="mp">in $2.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Terra</span><span class="mp">in $1.60 / out $9.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Terra (batch)</span><span class="mp">in $0.80 / out $4.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Terra Pro</span><span class="mp">in $1.60 / out $9.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-5.6 Terra Pro (batch)</span><span class="mp">in $0.80 / out $4.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra (batch)</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Astra Pro (batch)</span><span class="mp">in $4.00 / out $20.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Luna (batch)</span><span class="mp">in $0.04 / out $0.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Luna Pro (batch)</span><span class="mp">in $0.04 / out $0.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Sol (batch)</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6 Sol Pro (batch)</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Sol (batch)</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Sol Pro (batch)</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Terra (batch)</span><span class="mp">in $0.40 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Terra Pro</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.1 Terra Pro (batch)</span><span class="mp">in $0.40 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Astra (batch)</span><span class="mp">in $3.20 / out $16.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Astra Pro (batch)</span><span class="mp">in $3.20 / out $16.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Sol (batch)</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: GPT-6.2 Sol Pro (batch)</span><span class="mp">in $0.80 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: gpt-oss-20b</span><span class="mp">in $0.14 / out $0.29 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: gpt-oss-20b (batch)</span><span class="mp">in $0.02 / out $0.09 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: gpt-oss-120b</span><span class="mp">in $0.02 / out $0.15 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: gpt-oss-120b (batch)</span><span class="mp">in $0.02 / out $0.11 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: gpt-oss-safeguard-20b</span><span class="mp">in $0.14 / out $0.29 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: o3</span><span class="mp">in $1.60 / out $6.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">OpenAI: o3 Pro</span><span class="mp">in $16.00 / out $64.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Ornith: Ornith 1.5 122B</span><span class="mp">in $0.16 / out $0.64 per 1M</span></div>
+          <div class="model-row"><span class="mn">Particle AI: Particle-1</span><span class="mp">in $0.07 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Perceptron: Perceptron Mk1.5</span><span class="mp">in $0.15 / out $1.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">PrismML: Ternary Bonsai 2 9B</span><span class="mp">in $0.08 / out $0.13 per 1M</span></div>
+          <div class="model-row"><span class="mn">PrismML: Ternary Bonsai 2 27B</span><span class="mp">in $0.08 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen-Plus</span><span class="mp">in $0.26 / out $0.78 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 14B</span><span class="mp">in $0.12 / out $0.24 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 30B A3B</span><span class="mp">in $0.12 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 30B A3B Instruct 2507</span><span class="mp">in $0.10 / out $0.30 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 32B</span><span class="mp">in $0.08 / out $0.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 235B A22B Instruct 2507</span><span class="mp">in $0.14 / out $0.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 Coder 30B A3B Instruct</span><span class="mp">in $0.07 / out $0.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 Coder 480B A35B</span><span class="mp">in $0.30 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 Coder Flash</span><span class="mp">in $0.20 / out $0.98 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 Coder Next</span><span class="mp">in $0.12 / out $0.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 Next 80B A3B Instruct</span><span class="mp">in $0.10 / out $1.10 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 VL 8B Instruct</span><span class="mp">in $0.25 / out $0.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 VL 30B A3B Instruct</span><span class="mp">in $0.15 / out $0.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3 VL 235B A22B Instruct</span><span class="mp">in $0.21 / out $1.90 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5 397B A17B</span><span class="mp">in $0.50 / out $3.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5 Plus 2026-02-15</span><span class="mp">in $0.26 / out $1.56 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5 Plus 2026-04-20</span><span class="mp">in $0.30 / out $1.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5-9B</span><span class="mp">in $0.09 / out $0.13 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5-27B</span><span class="mp">in $0.26 / out $2.60 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5-35B-A3B</span><span class="mp">in $0.14 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5-122B-A10B</span><span class="mp">in $0.26 / out $2.08 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.5-Flash</span><span class="mp">in $0.07 / out $0.26 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.6 27B</span><span class="mp">in $0.25 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.6 35B A3B</span><span class="mp">in $0.11 / out $0.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.6 Flash</span><span class="mp">in $0.19 / out $1.13 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.6 Plus</span><span class="mp">in $0.33 / out $1.95 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.7 Flash</span><span class="mp">in $0.03 / out $0.13 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.7 Max</span><span class="mp">in $1.48 / out $4.43 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.7 Plus</span><span class="mp">in $0.32 / out $1.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.7 Plus (batch)</span><span class="mp">in $0.23 / out $0.92 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 2.4T A95B</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 27B</span><span class="mp">in $0.06 / out $1.96 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 27B (batch)</span><span class="mp">in $0.16 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 Max (0902) (batch)</span><span class="mp">in $1.15 / out $3.45 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 Max Prime</span><span class="mp">in $4.00 / out $12.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen3.8 Omni Flash</span><span class="mp">in $0.15 / out $0.47 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen: Qwen4 Max</span><span class="mp">in $1.43 / out $4.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">Qwen2.5 72B Instruct</span><span class="mp">in $0.36 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">RadixArk: DaisyRose 27B</span><span class="mp">in $0.15 / out $1.88 per 1M</span></div>
+          <div class="model-row"><span class="mn">Reflection: Beam 1.0 501B A23B</span><span class="mp">in $0.25 / out $1.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Reka Edge</span><span class="mp">$0.10/1M</span></div>
+          <div class="model-row"><span class="mn">Relace: Relace Search</span><span class="mp">in $1.00 / out $3.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Ricursive: Ripple 65B Preview</span><span class="mp">in $0.10 / out $0.30 per 1M</span></div>
+          <div class="model-row"><span class="mn">Sakana: Fugu Max</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Sakana: Fugu Ultra v2</span><span class="mp">in $5.00 / out $30.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">SpaceXSI: Grok 4.3</span><span class="mp">in $1.25 / out $2.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">SpaceXSI: Grok 4.3 (batch)</span><span class="mp">in $1.00 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">SpaceXSI: Grok 4.6 (batch)</span><span class="mp">in $1.60 / out $4.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">SpaceXSI: Grok 4.7 (batch)</span><span class="mp">in $1.60 / out $4.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">SpaceXSI: Grok 4.20</span><span class="mp">in $1.25 / out $2.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">StepFun: Step 3.7 Flash (free)</span><span class="mp"></span></div>
+          <div class="model-row"><span class="mn">StepFun: Step 5</span><span class="mp">in $1.00 / out $2.70 per 1M</span></div>
+          <div class="model-row"><span class="mn">Tencent: Hy4</span><span class="mp">in $0.17 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Tencent: Hy4 flash</span><span class="mp">in $0.07 / out $0.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">Thinking Machines: Inkling</span><span class="mp">in $1.00 / out $4.05 per 1M</span></div>
+          <div class="model-row"><span class="mn">Thinking Machines: Inkling 2 Mini</span><span class="mp">in $0.06 / out $0.24 per 1M</span></div>
+          <div class="model-row"><span class="mn">Thinking Machines: Inkling 2 Small</span><span class="mp">in $0.15 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Thinking Machines: Inkling Small</span><span class="mp">in $0.45 / out $1.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Thinking Machines: Inkling Small (batch)</span><span class="mp">in $0.36 / out $0.96 per 1M</span></div>
+          <div class="model-row"><span class="mn">Upstage: Solar Mini 4.5</span><span class="mp">in $0.01 / out $0.04 per 1M</span></div>
+          <div class="model-row"><span class="mn">Upstage: Solar Pro 4 Contributor</span><span class="mp">in $0.09 / out $0.36 per 1M</span></div>
+          <div class="model-row"><span class="mn">xAI: Grok 4.5</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">xAI: Grok Latest</span><span class="mp">in $2.00 / out $6.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Xiaomi: MiMo-V2.6-Flash-MOPD</span><span class="mp">in $0.25 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 4.5</span><span class="mp">in $0.60 / out $2.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 4.5 Air</span><span class="mp">in $0.20 / out $1.10 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 4.5V</span><span class="mp">in $0.60 / out $1.80 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 4.6</span><span class="mp">in $0.50 / out $2.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 4.6V</span><span class="mp">in $0.30 / out $0.90 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 4.7</span><span class="mp">in $0.40 / out $1.75 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 4.7 Flash</span><span class="mp">in $0.06 / out $0.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5</span><span class="mp">in $1.00 / out $3.20 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5 Turbo</span><span class="mp">in $1.20 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.1</span><span class="mp">in $1.40 / out $4.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 (batch)</span><span class="mp">in $0.28 / out $1.25 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 (US)</span><span class="mp">in $2.31 / out $7.26 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 Flash (batch)</span><span class="mp">in $0.02 / out $0.07 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 Flash (TEE)</span><span class="mp">in $0.08 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 Flash (US)</span><span class="mp">in $0.25 / out $0.83 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 FlashX Legal</span><span class="mp">in $0.37 / out $1.25 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.3 Prime</span><span class="mp">in $1.68 / out $5.28 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5.4</span><span class="mp">in $1.40 / out $4.40 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM 5V Turbo</span><span class="mp">in $1.20 / out $4.00 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM Flash Latest</span><span class="mp">in $0.04 / out $0.08 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM Flash Latest (TEE)</span><span class="mp">in $0.08 / out $0.50 per 1M</span></div>
+          <div class="model-row"><span class="mn">Z.ai: GLM Latest</span><span class="mp">in $1.20 / out $4.00 per 1M</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head rv">
+      <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg>
+      <h2>Plans and pricing</h2>
+    </div>
+    <p class="field-intro rv">Hermes Agent is free and open source. Nous Portal adds models, hosted tools and Cloud hosting under one account: start with pay as you go, or pick a monthly plan with included usage.</p>
+    <div class="plan-table-wrap rv">
+      <table class="plan-table">
+        <thead><tr><th>Feature</th><th>Free</th><th class="pop-col">Plus <span class="f-badge f-badge--acc" style="margin-left:6px">Popular</span></th><th>Super</th><th>Ultra</th></tr></thead>
+        <tbody>
+          <tr><th>Price</th><td class="price">$0, pay as you go</td><td class="price pop-col">$20 / month</td><td class="price">$100 / month</td><td class="price">$200 / month</td></tr>
+          <tr><th>Best for</th><td>Trying Hermes on free models</td><td class="pop-col">Everyday personal use</td><td>Frequent research and coding</td><td>Heavy individual use</td></tr>
+          <tr><th>Usage</th><td>Free</td><td class="pop-col">Shared 5× Plus</td><td>10× Plus</td><td>Pay-as-you-go top-ups</td></tr>
+          <tr><th>Models</th><td>Free models only</td><td class="pop-col">Free and paid models</td><td>Free and paid models</td><td>Free and paid models</td></tr>
+          <tr><th>Hosted tools</th><td>—</td><td class="pop-col">Web search, images, speech, cloud browser</td><td>Web search, images, speech, cloud browser</td><td>Web search, images, speech, cloud browser</td></tr>
+          <tr><th>Cloud hosting</th><td>—</td><td class="pop-col">One agent, up to this size</td><td>4 GB RAM, 25 GB disk</td><td>4 GB RAM, 100 GB disk</td></tr>
+          <tr><th>Rate limits</th><td>Standard</td><td class="pop-col">High</td><td>High</td><td>High</td></tr>
+          <tr><th></th><td><a class="btn" href="https://portal.nousresearch.com/">Start free</a></td><td class="pop-col"><a class="btn btn-primary" href="https://portal.nousresearch.com/">Start Plus</a></td><td><a class="btn" href="https://portal.nousresearch.com/">Start Super</a></td><td><a class="btn" href="https://portal.nousresearch.com/">Start Ultra</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="portal-note">Cancel anytime · Paid plans are billed monthly · Included usage has daily, weekly and monthly limits. Past them, switch to a free model, wait for the reset, or keep going on pay-as-you-go credits.</p>
+  </div>
+</section>
+
+<!-- ================= HOST ================= -->
+<section class="host" id="host">
+  <div class="wrap">
+    <div class="section-head rv">
+      <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg>
+      <h2>Self-hosted AI on your machine or ours</h2>
+    </div>
+    <div class="host-grid rv">
+      <div class="host-cell"><h3>Hermes Desktop</h3><p>The open-source agent on your own computer, working while your machine is awake.</p><a class="btn" href="desktop.html">Download desktop app</a></div>
+      <div class="host-cell"><h3>Hermes Cloud</h3><p>An agent that stays online with your computer off. Paid plans include one; extra or larger agents are billed by the day.</p><a class="btn btn-primary" href="https://portal.nousresearch.com/cloud">Deploy to the cloud</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faqs" id="faqs" aria-label="Frequently asked questions">
+  <div class="wrap">
+    <div class="section-head rv">
+      <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg>
+      <h2>FAQs</h2>
+      <a class="btn btn-ghost" style="text-decoration:underline" href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener">View Docs</a>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">Is Hermes Agent really free and open source?<span class="pm">+</span></button><div class="faq-a"><p>Yes. Hermes Agent is free and open source under the MIT license — an open source AI agent framework you can read, audit and extend. Model providers and optional hosted services, like always-on cloud agents, have their own pricing.</p></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">What does self-hosting actually give me control over?<span class="pm">+</span></button><div class="faq-a"><p>You control where the agent runs, when it starts and stops, and which model provider it calls. Conversations, memories and skills are stored in your Hermes data directory, so keep a backup when you migrate machines. Model requests go to the provider you configure.</p></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">What's the difference between self-hosting the agent and hosting my own AI model?<span class="pm">+</span></button><div class="faq-a"><p>They are two different layers. Self-hosting Hermes Agent means the agent runtime — memory, skills, tools, messaging — runs on your machine. You can also host your own AI model with your own inference setup, point the agent at a provider you already use, or connect Nous Portal's catalog of models.</p></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">Can I start self-hosted and move to the cloud later?<span class="pm">+</span></button><div class="faq-a"><p>Yes. Run Hermes locally and deploy a hosted agent through Portal later. Back up and transfer the configuration, memories and skills you need; the two installations do not automatically share their histories.</p></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">How do I get models and hosted tools?<span class="pm">+</span></button><div class="faq-a"><p>Run the agent with the model provider of your choice, or sign in to Nous Portal: it adds a catalog of models, hosted tools and always-on cloud agents under one account. Paid plans from $20/month.</p></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">What platforms does it run on?<span class="pm">+</span></button><div class="faq-a"><p>The terminal install works on macOS, Windows and Linux. Hermes Desktop ships as an installer for macOS 12+ and Windows 10/11; on Linux the agent installs through the terminal.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2 class="rv">Run your open source AI assistant</h2>
+    <p class="rv">Install the self-hosted agent in one command, keep control of your runtime and data directory, and add Nous Portal for models and hosted tools when you want them.</p>
+    <div class="hero-actions rv" style="justify-content:center">
+      <a class="btn btn-primary" href="#pricing">Start Plus, $20/mo</a>
+      <a class="btn" href="compare.html">Compare plans</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/hermes-wing.svg" alt="">
+        <p>The Internet's Own AI. Research, products and open-source models from Nous Research.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Research</h4>
+        <a href="https://nousresearch.com">Nous Research</a>
+        <a href="https://nousresearch.com/releases">Releases</a>
+        <a href="https://nousresearch.com/careers">Careers</a>
+        <a href="https://nousresearch.com/blog">Blog</a>
+        <a href="https://shop.nousresearch.com">Shop</a>
+        <a href="https://nousresearch.com/contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Products</h4>
+        <a href="index.html">Hermes Agent</a>
+        <a href="desktop.html">Hermes Desktop</a>
+        <a href="https://portal.nousresearch.com/business">Business</a>
+        <a href="https://portal.nousresearch.com/business#hermes-pro">Enterprise</a>
+        <a href="compare.html">Compare</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Mac OS</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Windows</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Linux</a>
+        <a href="https://portal.nousresearch.com/cloud">In the Cloud</a>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="https://portal.nousresearch.com/">Portal</a>
+        <a href="https://portal.nousresearch.com/">Create account</a>
+        <a href="https://portal.nousresearch.com/login">Sign in</a>
+        <a href="https://portal.nousresearch.com/">Plans</a>
+      </div>
+      <div class="foot-col">
+        <h4>Community</h4>
+        <a href="https://discord.gg/nousresearch">Discord</a>
+        <a href="https://github.com/NousResearch/hermes-agent">GitHub</a>
+        <a href="https://x.com/nousresearch">X.com</a>
+        <a href="https://youtube.com/@NousResearch">YouTube</a>
+      </div>
+    </div>
+    <img class="foot-girl" src="assets/footer.webp" alt="" aria-hidden="true">
+    <div class="foot-word" aria-hidden="true"><span>Nous</span><span class="w2">Research</span></div>
+    <div class="foot-bottom">
+      <span>© 2026, Nous Research, Inc. Open Source · MIT License</span>
+      <span class="legal"><a href="https://nousresearch.com">Terms</a><a href="https://nousresearch.com">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.body.classList.add("ready");
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+
+  var tabs=document.querySelectorAll(".term-tab"),cmd=document.getElementById("termCmd");
+  var cmds={"macOS":"curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash","Linux":"curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash","Windows":"irm https://hermes-agent.nousresearch.com/install.ps1 | iex"};
+  tabs.forEach(function(t){t.addEventListener("click",function(){
+    tabs.forEach(function(x){x.setAttribute("aria-selected","false")});
+    t.setAttribute("aria-selected","true");cmd.textContent=cmds[t.dataset.os];
+  })});
+  var copyBtn=document.getElementById("termCopy");
+  if(copyBtn)copyBtn.addEventListener("click",function(){
+    navigator.clipboard.writeText(cmd.textContent).then(function(){copyBtn.style.color="var(--hermes-accent)";setTimeout(function(){copyBtn.style.color=""},900)});
+  });
+
+  var search=document.getElementById("modelSearch"),rows=document.querySelectorAll(".model-row");
+  if(search)search.addEventListener("input",function(){
+    var q=search.value.toLowerCase();
+    rows.forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(q)>-1?"":"none"});
+  });
+
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q=item.querySelector(".faq-q"),a=item.querySelector(".faq-a");
+    if(!q||!a)return;
+    q.addEventListener("click",function(){
+      var open=item.classList.toggle("open");
+      q.setAttribute("aria-expanded",open);
+      a.style.maxHeight=open?a.scrollHeight+"px":"0px";
+    });
+  });
+})();
+</script>
+</body>
+</html>

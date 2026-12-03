@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>blender | Hermes Marketplace — Nous Research</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://nousresearch.com" aria-label="Nous Research">Nous</a>
+    <span class="brand-sep" aria-hidden="true">/</span>
+    <a class="brand brand--hermes" href="index.html">Hermes</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Hermes Agent</a>
+      <a href="https://portal.nousresearch.com/">Portal</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="https://hermes-agent.nousresearch.com/#install">Install Hermes</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap" style="padding-top:48px">
+  <p class="pd-crumb"><a href="marketplace.html">← All plugins</a></p>
+
+  <div class="pd-head">
+    <div>
+      <div class="pd-badges"><span class="f-badge f-badge--acc">Official</span><span class="f-badge">Blender</span></div>
+      <h1>Blender</h1>
+      <p class="pd-tag">Official Blender Lab MCP server over stdio, pinned to upstream v1.0.3, with a Blender workflow skill. Needs Git and uv; Blender 5.1+ is not needed at install. The skill opens Blender itself when a task needs it and, after you agree, installs Blender and Blender Lab's MCP add-on. First startup downloads Python dependencies; prepare the uv environment before connecting.</p>
+      <div class="pd-meta"><span>NousResearch</span><span>854</span><span>Tools</span><span>v 0.4.1</span><span>Updated 13 days ago</span></div>
+    </div>
+    <div class="pd-side">
+      <a class="btn btn-primary" href="https://hermes-agent.nousresearch.com/#install">Install in Hermes</a>
+      <div class="pd-install-cmd">hermes plugins install blender</div>
+    </div>
+  </div>
+
+  <div class="pd-body">
+    <h2>About</h2>
+    <p>Official Blender Lab MCP server over stdio, pinned to upstream v1.0.3, with a Blender workflow skill. Needs Git and uv; Blender 5.1+ is not needed at install. The skill opens Blender itself when a task needs it and, after you agree, installs Blender and Blender Lab's MCP add-on. First startup downloads Python dependencies; prepare the uv environment before connecting.</p>
+    <p>Disclosure — tools execute arbitrary Python in Blender with your privileges; the skill starts Blender with online access for that session only (your saved preference is unchanged), and the add-on's local server on port 9876 has no password, so any program on this computer can use it while Blender is open; only after you agree does the skill download Blender from download.blender.org (about 400 MB, about 1.5 GB unpacked), check it against blender.org's sha256 list and install it in your own folder without administrator rights (Linux ~/.local/opt, macOS ~/Applications, Windows %LOCALAPPDATA%\Programs\Blender Foundation; never over an existing Blender), and download the v1.0.3 add-on, check its hash and install or enable it; first start downloads the pinned Blender Lab MCP server and its Python dependencies with uv. Server discovery does not prove scene readiness.</p>
+
+    <h2>Blender integration for Hermes</h2>
+    <p>Part of <a href="https://hermes-agent.nousresearch.com/marketplace" style="color:var(--hw-accent)">Hermes Official Plugins</a>, Nous Research's official plugins for Hermes Agent. Formerly NousResearch/hermes-plugin-blender, which is archived; this directory carries its full history.</p>
+    <p>A portable Hermes plugin containing MCP launch configuration and a workflow skill for the official Blender Lab MCP server.</p>
+
+    <h3>Install</h3>
+    <pre><code>hermes plugins install blender
+hermes plugins enable blender</code></pre>
+    <p>Choose the destination profile with the global <code>hermes -p &lt;profile&gt;</code> option.</p>
+
+    <h3>Prerequisites</h3>
+    <ul>
+      <li>Blender 5.1 or newer on the same machine as the Hermes backend. If none is found, the skill offers to install the newest official release from download.blender.org into your own folders (no administrator rights), checked against blender.org's sha256 list. Blender 5.1+ has no build for Intel Macs or Linux on ARM.</li>
+      <li>The official Blender Lab MCP add-on in Blender. The skill offers to install it (the pinned v1.0.3 extension, through Blender's own command line), in the same question when it also installs Blender, or walks you through the official page.</li>
+      <li>Hermes opens Blender itself when a task needs it, with <code>--online-mode</code> so the add-on can start its bridge on loopback port 9876 without changing your saved preferences. A Blender you open yourself needs Allow Online Access turned on for the bridge to start.</li>
+      <li>Git and uv available to the backend. Network access is required for the initial MCP environment setup.</li>
+      <li>Optional, for the <code>*_for_cli</code> tools that open a saved .blend file in a separate background Blender: a <code>blender</code> command on the backend's PATH. <code>BLENDER_PATH</code> set in a shell or .env does not reach the server. See setup and troubleshooting.</li>
+    </ul>
+    <p>Installing this package does not install Blender, change Blender preferences, install its add-on, or open a scene; the skill opens Blender when a task needs it, and installs Blender or the add-on only after you agree.</p>
+
+    <h3>Prepare the server before first activation</h3>
+    <p>The first upstream download/build took several minutes in our Windows checks. Warm its isolated uv environment before asking Hermes to connect, so a normal MCP connection timeout does not interrupt the download:</p>
+    <pre><code>uv tool run --from 'git+https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp' blender-mcp --help</code></pre>
+    <p>Restart Hermes, or use the explicit plugin/MCP reload commands supported by your release. The package's skill is available through <code>skills_list</code> and its qualified name via <code>skill_view</code>. Verify a real <code>get_objects_summary</code> response before treating Blender as ready.</p>
+
+    <h3>What runs</h3>
+    <p>Hermes launches the official server over stdio with the same pinned source as the preparation command. The MCP server connects to the Blender add-on over 127.0.0.1:9876. No native Hermes Python hooks, tool overrides, desktop JavaScript or self-updater are included. The upstream revision is fixed to <code>2cea8d566dde07fbac28a61d698909d69724e853</code> (v1.0.3). uv resolves its Python dependencies in an isolated tool environment; those transitive dependencies are not fully locked by this package.</p>
+
+    <h3>Security and licensing</h3>
+    <p>Blender Lab warns that its tools execute arbitrary Python in Blender without protection against file deletion or data exfiltration. Use only with trusted workflows, keep the bridge loopback-only, and prefer a disposable scene or isolated machine for experiments. This is not a sandbox.</p>
+    <p>This uses Blender Lab's source on projects.blender.org, not the unrelated PyPI package with the same blender-mcp name. Do not substitute an unqualified package install. The wrapper configuration and original documentation are MIT-licensed. The external Blender Lab server and add-on remain GPL-3.0-or-later, owned by their respective authors. No Blender Lab code is vendored here.</p>
+
+    <h3>Verified scope</h3>
+    <p>See verification. Headless scene read/create/transform/readback/delete passed on Windows ARM64 and x64 with Blender 5.2.2 LTS. Graphical screenshots, deferred operations and liveness detection (whether Blender and its bridge are running) are not verified or implemented by this wrapper. MCP tool listing alone does not establish scene readiness. README from the reviewed commit <code>8002533</code>; it updates when the author re-pins.</p>
+  </div>
+
+  <section class="pd-related" id="install">
+    <div class="section-head"><svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg><h2>Install</h2></div>
+    <div class="pd-install-cmd">hermes plugins install blender<br>hermes plugins enable blender</div>
+    <p class="field-intro" style="margin-top:14px">Or from a terminal. Platforms: windows, macos, linux · Added 2 months ago · Source</p>
+  </section>
+
+  <section class="pd-related">
+    <div class="section-head"><svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg><h2>More by NousResearch</h2></div>
+    <div class="mk-grid">
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/accent-picker"><span class="m-author">NousResearch</span><span class="m-name">accent-picker</span><span class="m-desc">OKLCH accent colour picker for the Hermes Desktop status bar: drag it and the whole theme retints live, with palette commands to reset to the theme de…</span><span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">Desktop app</span><span class="m-inst">854</span></span></a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/advanced-delegation"><span class="m-author">NousResearch</span><span class="m-name">advanced-delegation</span><span class="m-desc">Two extra delegation modes for delegate_task, next to the built-in default. Model routes (delegation.backend: model_map): the agent picks a named mode…</span><span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span></a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/agent-importers"><span class="m-author">NousResearch</span><span class="m-name">agent-importers</span><span class="m-desc">hermes import-agent: import an OpenClaw (~/.openclaw, or legacy ~/.clawdbot / ~/.moltbot), Claude Code (~/.claude), Codex CLI (~/.codex), Cursor (~/.c…</span><span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span></a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/bubblewrap"><span class="m-author">NousResearch</span><span class="m-name">bubblewrap</span><span class="m-desc">Bubblewrap terminal backend for Linux: every terminal and execute_code command runs in its own bwrap sandbox on this machine at the host's own paths, …</span><span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/hermes-wing.svg" alt="">
+        <p>The Internet's Own AI. Research, products and open-source models from Nous Research.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Research</h4>
+        <a href="https://nousresearch.com">Nous Research</a>
+        <a href="https://nousresearch.com/releases">Releases</a>
+        <a href="https://nousresearch.com/careers">Careers</a>
+        <a href="https://nousresearch.com/blog">Blog</a>
+        <a href="https://shop.nousresearch.com">Shop</a>
+        <a href="https://nousresearch.com/contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Products</h4>
+        <a href="index.html">Hermes Agent</a>
+        <a href="desktop.html">Hermes Desktop</a>
+        <a href="https://portal.nousresearch.com/business">Business</a>
+        <a href="https://portal.nousresearch.com/business#hermes-pro">Enterprise</a>
+        <a href="compare.html">Compare</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Mac OS</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Windows</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Linux</a>
+        <a href="https://portal.nousresearch.com/cloud">In the Cloud</a>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="https://portal.nousresearch.com/">Portal</a>
+        <a href="https://portal.nousresearch.com/">Create account</a>
+        <a href="https://portal.nousresearch.com/login">Sign in</a>
+        <a href="https://portal.nousresearch.com/">Plans</a>
+      </div>
+      <div class="foot-col">
+        <h4>Community</h4>
+        <a href="https://discord.gg/nousresearch">Discord</a>
+        <a href="https://github.com/NousResearch/hermes-agent">GitHub</a>
+        <a href="https://x.com/nousresearch">X.com</a>
+        <a href="https://youtube.com/@NousResearch">YouTube</a>
+      </div>
+    </div>
+    <img class="foot-girl" src="assets/footer.webp" alt="" aria-hidden="true">
+    <div class="foot-word" aria-hidden="true"><span>Nous</span><span class="w2">Research</span></div>
+    <div class="foot-bottom">
+      <span>© 2026, Nous Research, Inc. Open Source · MIT License</span>
+      <span class="legal"><a href="https://nousresearch.com">Terms</a><a href="https://nousresearch.com">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.body.classList.add("ready");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+const _={MS_PER_SECOND:1e3,SECONDS_PER_MINUTE:60,MINUTES_PER_HOUR:60,MS_PER_DAY:864e5},E=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],S=/^\d{4}-\d{2}-\d{2}$/;export{S as I,E as M,_ as T};

@@ -1,0 +1,1 @@
+import{r as e,j as r}from"./index-BHOdPzg0.js";const a=({isLoading:n,message:t})=>{const[s,o]=e.useState("");return e.useEffect(()=>{o(n?t:"")},[n,t]),r.jsx("p",{role:"status",className:"sr-only",children:s})};export{a as L};

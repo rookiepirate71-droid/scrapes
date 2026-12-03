@@ -1,0 +1,1 @@
+import{r as s}from"./index-BHOdPzg0.js";const c=(e,t)=>{s.useEffect(()=>{if(!e)return;const r=n=>{(n.key==="Escape"||n.key==="Esc")&&t()};return document.addEventListener("keydown",r),()=>{document.removeEventListener("keydown",r)}},[e,t])};export{c as u};

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent Docs — Nous Research</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://nousresearch.com" aria-label="Nous Research">Nous</a>
+    <span class="brand-sep" aria-hidden="true">/</span>
+    <a class="brand brand--hermes" href="index.html">Hermes</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Hermes Agent</a>
+      <a href="https://portal.nousresearch.com/">Portal</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="https://hermes-agent.nousresearch.com/#install">Install Hermes</a>
+    </div>
+  </div>
+</header>
+
+<div class="docs-shell">
+<!-- ================= DOCS SIDEBAR ================= -->
+<aside class="docs-side" aria-label="Documentation">
+  <div class="ds-group"><a class="on" href="docs.html">Home</a></div>
+  <div class="ds-group">
+    <div class="ds-label">Explore</div>
+    <a href="https://hermes-agent.nousresearch.com/user-stories">User Stories &amp; Use Cases</a>
+    <a href="https://hermes-agent.nousresearch.com/marketplace">Browse the Marketplace</a>
+    <a href="https://hermes-agent.nousresearch.com/docs/getting-started">Getting Started</a>
+  </div>
+  <div class="ds-group">
+    <div class="ds-label">Using Hermes</div>
+    <a class="sub" href="https://hermes-agent.nousresearch.com/docs/user-guide/features">Features</a>
+    <a class="sub" href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging">Messaging Platforms</a>
+    <a class="sub" href="https://hermes-agent.nousresearch.com/docs/user-guide/integrations">Integrations</a>
+  </div>
+  <div class="ds-group">
+    <div class="ds-label">Learn</div>
+    <a href="https://hermes-agent.nousresearch.com/docs/guides">Guides &amp; Tutorials</a>
+    <a href="https://hermes-agent.nousresearch.com/docs/developer-guide">Developer Guide</a>
+    <a href="https://hermes-agent.nousresearch.com/docs/reference">Reference</a>
+    <a href="compare.html">Compare</a>
+  </div>
+</aside>
+
+<!-- ================= DOCS MAIN ================= -->
+<main class="docs-main">
+  <h1>Hermes Agent</h1>
+  <p class="docs-tag">The self-improving AI agent built by Nous Research. The only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, and builds a deepening model of who you are across sessions.</p>
+  <div class="docs-cta">
+    <a class="btn btn-primary" href="https://hermes-agent.nousresearch.com/docs/getting-started">Get Started →</a>
+    <a class="btn" href="https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode">Explore Bot Mode</a>
+    <a class="btn" href="desktop.html">Download Desktop</a>
+    <a class="btn btn-ghost" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+
+  <h2 class="docs-h">Install</h2>
+  <h3 style="font-family:var(--font-oswald);font-weight:300;font-size:1.2rem;text-transform:none;margin:18px 0 8px">Windows or macOS</h3>
+  <p style="font-size:14px;line-height:1.7;color:var(--hw-body);text-transform:none">To easily install the command-line and desktop applications, download the Hermes Desktop installer from our website and run it.</p>
+  <h3 style="font-family:var(--font-oswald);font-weight:300;font-size:1.2rem;text-transform:none;margin:18px 0 8px">Without Hermes Desktop:</h3>
+  <p style="font-size:14px;line-height:1.7;color:var(--hw-body);text-transform:none">For a command-line only install without Hermes Desktop, run:</p>
+  <div class="install-cmd"><span class="cm"># Linux / macOS / WSL2</span><br>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</div>
+  <p style="font-size:13px;color:var(--hw-body);text-transform:none">For aarch64 Android devices, use the separate <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" style="color:var(--hw-accent)">Termux APT guide</a>.</p>
+  <div class="install-cmd"><span class="cm"># Windows (native) — run in powershell</span><br>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</div>
+  <p style="font-size:14px;line-height:1.7;color:var(--hw-body);text-transform:none">See the full <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" style="color:var(--hw-accent)">Installation Guide</a> for what the installer does, installation ownership and data locations, and Windows-specific notes. For the complete platform support matrix, see <a href="https://hermes-agent.nousresearch.com/docs/reference/platform-support" style="color:var(--hw-accent)">Platform Support</a>.</p>
+  <p style="font-size:14px;line-height:1.7;color:var(--hw-body);text-transform:none;margin-top:14px"><b style="color:var(--hw-fg)">Fastest path to a working agent</b> — After installing, run <code>hermes setup --portal</code> — one OAuth covers a model plus all four Tool Gateway tools (web search, image generation, TTS, browser). See <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features" style="color:var(--hw-accent)">Nous Portal</a>.</p>
+
+  <h2 class="docs-h">What is Hermes Agent?</h2>
+  <p style="font-size:15px;line-height:1.8;color:var(--hw-body);text-transform:none">It's not a coding copilot tethered to an IDE or a chatbot wrapper around a single API. It's an autonomous agent that gets more capable the longer it runs. It lives wherever you put it — a $5 VPS, a GPU cluster, or serverless infrastructure (Daytona, Modal) that costs nearly nothing when idle. Talk to it from Telegram while it works on a cloud VM you never SSH into yourself. It's not tied to your laptop.</p>
+
+  <h2 class="docs-h" id="quick-links">Quick Links</h2>
+  <div class="ql-grid">
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/getting-started/installation"><span class="e">🚀</span><b>Installation</b><span>Install in 60 seconds on Linux, macOS, WSL2, native Windows, Nix &amp; NixOS or Android</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/getting-started/quickstart"><span class="e">📖</span><b>Quickstart Tutorial</b><span>Your first conversation and key features to try</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/getting-started/learning-path"><span class="e">🗺️</span><b>Learning Path</b><span>Find the right docs for your experience level</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/configuration"><span class="e">⚙️</span><b>Configuration</b><span>Config file, providers, models, and options</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging"><span class="e">💬</span><b>Messaging Gateway</b><span>Set up Telegram, Discord, Slack, WhatsApp, Teams, or more</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode"><span class="e">🤖</span><b>Bot Mode</b><span>Named Bots with their own model, memory, skills, routines, and chats</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/tools"><span class="e">🔧</span><b>Tools &amp; Toolsets</b><span>60+ built-in tools and how to configure them</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory"><span class="e">🧠</span><b>Memory System</b><span>Persistent memory that grows across sessions</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"><span class="e">📚</span><b>Skills System</b><span>Procedural memory the agent creates and reuses</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp"><span class="e">🔌</span><b>MCP Integration</b><span>Connect to MCP servers, filter their tools, and extend Hermes safely</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/guides/use-mcp-with-hermes"><span class="e">🧭</span><b>Use MCP with Hermes</b><span>Practical MCP setup patterns, examples, and tutorials</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/voice-mode"><span class="e">🎙️</span><b>Voice Mode</b><span>Real-time voice interaction in CLI, Telegram, Discord, and Discord VC</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/guides/use-voice-mode-with-hermes"><span class="e">🗣️</span><b>Use Voice Mode with Hermes</b><span>Hands-on setup and usage patterns for Hermes voice workflows</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/personality"><span class="e">✨</span><b>Personality &amp; SOUL.md</b><span>Define Hermes Agent's default voice with a global SOUL.md</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files"><span class="e">📄</span><b>Context Files</b><span>Project context files that shape every conversation</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/user-guide/security"><span class="e">🔒</span><b>Security</b><span>Security model, dangerous command approval, and container isolation</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/guides/tips"><span class="e">💡</span><b>Tips &amp; Best Practices</b><span>Quick wins to get the most out of Hermes Agent</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/developer-guide/architecture"><span class="e">🏗️</span><b>Architecture</b><span>How Hermes Agent works under the hood</span></a>
+    <a class="ql-card" href="https://hermes-agent.nousresearch.com/docs/reference/faq"><span class="e">❓</span><b>FAQ &amp; Troubleshooting</b><span>Common questions and solutions</span></a>
+  </div>
+
+  <h2 class="docs-h">Key Features</h2>
+  <ul class="kf-list">
+    <li><b>A closed learning loop</b> — Agent-curated memory with periodic nudges, autonomous skill creation, skill self-improvement during use, FTS5 cross-session recall with LLM summarization, and Honcho dialectic user modeling</li>
+    <li><b>Runs anywhere, not just your laptop</b> — 6 built-in terminal backends (local, Docker, SSH, Daytona, Modal, Vercel Sandbox) plus plugin backends such as Singularity. Daytona and Modal offer serverless persistence — your environment hibernates when idle, costing nearly nothing</li>
+    <li><b>Lives where you do</b> — CLI, Telegram, Discord, Slack, WhatsApp, Signal, Matrix, Mattermost, Email, SMS, DingTalk, Feishu, WeCom, Weixin, QQ Bot, Yuanbao, BlueBubbles, Home Assistant, Microsoft Teams, Google Chat, and more — 20+ platforms from one gateway</li>
+    <li><b>Built by model trainers</b> — Created by Nous Research, the lab behind Hermes, Nomos, and Psyche. Works with Nous Portal, OpenRouter, OpenAI, or any endpoint</li>
+    <li><b>Scheduled automations</b> — Built-in cron with delivery to any platform</li>
+    <li><b>Bot Mode</b> — Build a durable team of specialist Bots that work together in group chats and through @mentions</li>
+    <li><b>Delegates &amp; parallelizes</b> — Spawn isolated subagents for parallel workstreams. Programmatic Tool Calling via execute_code collapses multi-step pipelines into single inference calls</li>
+    <li><b>Open standard skills</b> — Compatible with agentskills.io. Skills are portable, shareable, and community-contributed via the Skills Hub</li>
+    <li><b>Full web control</b> — Search, extract, browse, vision, image generation, TTS — one subscription via Nous Portal bundles all of them</li>
+    <li><b>MCP support</b> — Connect to any MCP server for extended tool capabilities</li>
+  </ul>
+
+  <h2 class="docs-h">For LLMs and coding agents</h2>
+  <div class="llm-box">
+    <p>Machine-readable entry points to this documentation:</p>
+    <p><code>/llms.txt</code> — curated index of every doc page with short descriptions. ~17 KB, safe to load into an LLM context.</p>
+    <p><code>/llms-full.txt</code> — every doc page concatenated into a single markdown file for one-shot ingestion. ~1.8 MB.</p>
+    <p>Both files also resolve at <code>/docs/llms.txt</code> and <code>/docs/llms-full.txt</code>. Generated fresh on every deploy.</p>
+  </div>
+</main>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/hermes-wing.svg" alt="">
+        <p>The Internet's Own AI. Research, products and open-source models from Nous Research.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Research</h4>
+        <a href="https://nousresearch.com">Nous Research</a>
+        <a href="https://nousresearch.com/releases">Releases</a>
+        <a href="https://nousresearch.com/careers">Careers</a>
+        <a href="https://nousresearch.com/blog">Blog</a>
+        <a href="https://shop.nousresearch.com">Shop</a>
+        <a href="https://nousresearch.com/contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Products</h4>
+        <a href="index.html">Hermes Agent</a>
+        <a href="desktop.html">Hermes Desktop</a>
+        <a href="https://portal.nousresearch.com/business">Business</a>
+        <a href="https://portal.nousresearch.com/business#hermes-pro">Enterprise</a>
+        <a href="compare.html">Compare</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Mac OS</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Windows</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Linux</a>
+        <a href="https://portal.nousresearch.com/cloud">In the Cloud</a>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="https://portal.nousresearch.com/">Portal</a>
+        <a href="https://portal.nousresearch.com/">Create account</a>
+        <a href="https://portal.nousresearch.com/login">Sign in</a>
+        <a href="https://portal.nousresearch.com/">Plans</a>
+      </div>
+      <div class="foot-col">
+        <h4>Community</h4>
+        <a href="https://discord.gg/nousresearch">Discord</a>
+        <a href="https://github.com/NousResearch/hermes-agent">GitHub</a>
+        <a href="https://x.com/nousresearch">X.com</a>
+        <a href="https://youtube.com/@NousResearch">YouTube</a>
+      </div>
+    </div>
+    <img class="foot-girl" src="assets/footer.webp" alt="" aria-hidden="true">
+    <div class="foot-word" aria-hidden="true"><span>Nous</span><span class="w2">Research</span></div>
+    <div class="foot-bottom">
+      <span>© 2026, Nous Research, Inc. Open Source · MIT License</span>
+      <span class="legal"><a href="https://nousresearch.com">Terms</a><a href="https://nousresearch.com">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.body.classList.add("ready");
+})();
+</script>
+</body>
+</html>

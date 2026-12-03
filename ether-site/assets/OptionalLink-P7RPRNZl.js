@@ -1,0 +1,1 @@
+import{j as i,L as s,c as e}from"./index-BHOdPzg0.js";const r=o=>o.stopPropagation(),c=({href:o,className:n,children:t})=>o?i.jsx(s,{to:o,onClick:r,onKeyDown:r,className:e("group/link rounded-control outline-none focus-visible:ring-1 focus-visible:ring-(--color-border-moderate)",n),children:t}):i.jsx("div",{className:n,children:t});export{c as O};

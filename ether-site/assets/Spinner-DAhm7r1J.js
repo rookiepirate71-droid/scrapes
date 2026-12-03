@@ -1,0 +1,1 @@
+import{j as e,c as r}from"./index-BHOdPzg0.js";const n=({className:s})=>e.jsx("div",{className:r("flex flex-1 items-center justify-center",s),children:e.jsx("div",{className:"border-bakery-sand-300 border-t-bakery-sand-600 size-6 animate-spin rounded-full border-2"})});export{n as S};

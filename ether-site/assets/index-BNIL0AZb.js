@@ -1,0 +1,1 @@
+import{j as e,c as n}from"./index-BHOdPzg0.js";import{e as a}from"./X.es-BopMQJZn.js";const l=({onClose:s,label:t,disabled:o=!1,className:r})=>e.jsx("button",{type:"button",onClick:s,disabled:o,"aria-label":t,className:n("flex size-8 shrink-0 items-center justify-center rounded-control hover:bg-bakery-sand-100",r),children:e.jsx(a,{className:"size-4"})});export{l as C};

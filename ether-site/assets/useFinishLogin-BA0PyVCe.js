@@ -1,0 +1,1 @@
+import{a as e,f as h,r as w}from"./index-BHOdPzg0.js";import{u as f}from"./useMfaFlow-D27cL_3j.js";const M=()=>{const r=e(t=>t.checkAuth),o=h(t=>t.openModal),i=f();return w.useCallback(async({showMfa:t,onSuccess:a})=>{if(t){const l=await i();o(l,async()=>{await r(),await(a==null?void 0:a())});return}await r(),await(a==null?void 0:a())},[r,o,i])};export{M as u};

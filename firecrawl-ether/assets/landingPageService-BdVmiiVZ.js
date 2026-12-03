@@ -1,0 +1,1 @@
+import{v as a,T as e}from"./index-BHOdPzg0.js";const n=async s=>{const t=await fetch(s);if(!t.ok)throw new Error(`${t.status} ${t.statusText}`);return t.json()},c=async s=>{await a("contactSubmit",{body:s,fallbackMessage:e.CONTACT_SUBMIT_FAILED})};export{n as f,c as s};

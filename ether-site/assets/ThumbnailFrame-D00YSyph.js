@@ -1,0 +1,1 @@
+import{j as e,c as a}from"./index-BHOdPzg0.js";const d=({children:r,className:o})=>e.jsx("div",{className:a("rounded-control-lg relative aspect-[2/1] w-full shrink-0 overflow-hidden border-[0.5px] border-(--color-border-moderate) bg-(--color-background-primary)",o),children:r});export{d as T};

@@ -1,0 +1,1 @@
+import{J as u}from"./index-BHOdPzg0.js";const r={requestsStats:null},n=u(e=>({...r,setRequestsStats:t=>e({requestsStats:t}),decrementRequestsStat:(t,a)=>e(s=>s.requestsStats===null?s:{requestsStats:{...s.requestsStats,[t]:Math.max(0,s.requestsStats[t]-a)}}),clearAdminStore:()=>e(r)}));export{n as u};

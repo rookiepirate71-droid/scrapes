@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Marketplace — Nous Research</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://nousresearch.com" aria-label="Nous Research">Nous</a>
+    <span class="brand-sep" aria-hidden="true">/</span>
+    <a class="brand brand--hermes" href="index.html">Hermes</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Hermes Agent</a>
+      <a href="https://portal.nousresearch.com/">Portal</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="https://hermes-agent.nousresearch.com/#install">Install Hermes</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero mk-hero" aria-label="Hermes Marketplace">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="vs-eyebrow">Official Marketplace</p>
+      <h1><span>Hermes</span> <span>Marketplace</span></h1>
+      <p>Give Hermes new powers; in memory, voice, messaging, and browsing. Built by the community, for the community.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://hermes-agent.nousresearch.com/#install">Install Hermes</a>
+      </div>
+      <p class="mk-meta">Terms · Privacy Policy · Updated 1 hour ago · 2,846 plugins</p>
+    </div>
+  </div>
+</section>
+
+<section class="featured" id="featured">
+  <div class="wrap">
+    <div class="section-head rv">
+      <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z"/></svg>
+      <h2>Featured Plugins</h2>
+    </div>
+    <div class="feat-row">
+      <article class="feat-card rv">
+        <div class="f-badges"><span class="f-badge f-badge--acc">Official</span><span class="f-badge">Experimental</span></div>
+        <h3>Claude Subscription</h3>
+        <p class="f-desc">Experimental model provider that runs Hermes turns on a Claude Pro/Max subscription through the official Claude Code CLI (the Agent SDK path), so no separate API key or per-token bill. Requires the claude CLI installed and logged in; the plugin checks for it at load, in hermes model, in the pickers and before every request, and refuses cleanly with the install hint when it is missing.</p>
+        <p class="f-disc">Disclosure — every turn is billed against your Claude subscription's Agent SDK allowance, and the provider inherits whatever account claude is logged into. On a Hermes with credential-pool support, hermes auth add can hold several of your own Claude logins in one profile; Hermes moves to the next one when a login hits its plan limit.</p>
+        <div class="f-cmd">hermes plugins install claude-subscription-directsdk</div>
+        <div class="f-actions"><a class="btn" href="https://hermes-agent.nousresearch.com/#install">Install in Hermes</a><a class="btn btn-ghost" href="https://hermes-agent.nousresearch.com/marketplace/claude-subscription-directsdk">Plugin Details</a></div>
+      </article>
+      <article class="feat-card rv">
+        <div class="f-badges"><span class="f-badge f-badge--acc">Official</span></div>
+        <h3>Memory Wiki</h3>
+        <p class="f-desc">Memory Wiki dashboard tab and opt-in native Desktop page: browsable subject pages and daily logs derived from local session history, plus a read-only Persistent Memory (MEMORY.md / USER.md) audit panel.</p>
+        <div class="f-cmd">hermes plugins install hermes-memory-wiki</div>
+        <div class="f-actions"><a class="btn" href="https://hermes-agent.nousresearch.com/#install">Install in Hermes</a><a class="btn btn-ghost" href="https://hermes-agent.nousresearch.com/marketplace/hermes-memory-wiki">Plugin Details</a></div>
+      </article>
+      <article class="feat-card rv">
+        <div class="f-badges"><span class="f-badge f-badge--acc">Official</span></div>
+        <h3>Blender</h3>
+        <p class="f-desc">Official Blender Lab MCP server over stdio, pinned to upstream v1.0.3, with a Blender workflow skill. Needs Git and uv; Blender 5.1+ is not needed at install. The skill opens Blender itself when a task needs it and, after you agree, installs Blender and Blender Lab's MCP add-on. First startup downloads Python dependencies; prepare the uv environment before connecting.</p>
+        <p class="f-disc">Disclosure — tools execute arbitrary Python in Blender with your privileges; the skill starts Blender with online access for that session only (your saved preference is unchanged), and the add-on's local server on port 9876 has no password, so any program on this computer can use it while Blender is open; only after you agree does the skill download Blender from download.blender.org (about 400 MB, about 1.5 GB unpacked), check it against blender.org's sha256 list and install it in your own folder without administrator rights (Linux ~/.local/opt, macOS ~/Applications, Windows %LOCALAPPDATA%\Programs\Blender Foundation; never over an existing Blender), and download the v1.0.3 add-on, check its hash and install or enable it; first start downloads the pinned Blender Lab MCP server and its Python dependencies with uv. Server discovery does not prove scene readiness.</p>
+        <div class="f-cmd">hermes plugins install blender</div>
+        <div class="f-actions"><a class="btn" href="https://hermes-agent.nousresearch.com/#install">Install in Hermes</a><a class="btn btn-ghost" href="https://hermes-agent.nousresearch.com/marketplace/blender">Plugin Details</a></div>
+      </article>
+      <article class="feat-card rv">
+        <div class="f-badges"><span class="f-badge f-badge--acc">Official</span></div>
+        <h3>TouchDesigner</h3>
+        <p class="f-desc">Drive a live TouchDesigner session through the twozero MCP server (Streamable HTTP on 127.0.0.1:40404), with the touchdesigner-mcp workflow skill bundled. Portable Agent Plugins v1 package (mcp.json + skills/); TouchDesigner itself runs on macOS/Windows.</p>
+        <div class="f-cmd">hermes plugins install touchdesigner</div>
+        <div class="f-actions"><a class="btn" href="https://hermes-agent.nousresearch.com/#install">Install in Hermes</a><a class="btn btn-ghost" href="https://hermes-agent.nousresearch.com/marketplace/touchdesigner">Plugin Details</a></div>
+      </article>
+      <article class="feat-card rv">
+        <div class="f-badges"><span class="f-badge">Labs</span></div>
+        <h3>Telegram Business</h3>
+        <p class="f-desc">Observe-with-approval Telegram Business Mode (secretary bot): Hermes drafts replies to your customers' messages and DMs each draft to you with Send, Edit and Discard buttons; nothing reaches a customer until you tap Send. A Hermes Labs plugin: built by Nous Research, not supported.</p>
+        <p class="f-disc">Disclosure — each customer message is sent to your active Hermes model to draft the reply, and drafts and connection records are stored locally in &lt;HERMES_HOME&gt;/telegram-business/state.db.</p>
+        <div class="f-cmd">hermes plugins install hermes-telegram-business</div>
+        <div class="f-actions"><a class="btn" href="https://hermes-agent.nousresearch.com/#install">Install in Hermes</a><a class="btn btn-ghost" href="https://hermes-agent.nousresearch.com/marketplace/hermes-telegram-business">Plugin Details</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="browse" id="browse">
+  <div class="wrap">
+    <div class="mk-chips rv">
+      <span class="mk-chip">Official<b>26</b></span>
+      <span class="mk-chip">Verified<b>19</b></span>
+      <span class="mk-chip">Community<b>2801</b></span>
+      <span class="mk-chip">Automation<b>202</b></span>
+      <span class="mk-chip">Desktop<b>492</b></span>
+      <span class="mk-chip">General<b>146</b></span>
+      <span class="mk-chip">Memory<b>157</b></span>
+      <span class="mk-chip">Models<b>185</b></span>
+      <span class="mk-chip">Platform<b>113</b></span>
+      <span class="mk-chip">Tools<b>1385</b></span>
+      <span class="mk-chip">Voice<b>66</b></span>
+      <span class="mk-chip">Web<b>100</b></span>
+    </div>
+    <div class="mk-grid">
+
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/advanced-delegation">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">advanced-delegation</span>
+        <span class="m-desc">Two extra delegation modes for delegate_task, next to the built-in default. Model routes (delegation.backend: model_map): the agent picks a named model route per subagent from a list you define (e.g. fast, deep, local). Profile routes (delegation.backend: profile_routes):…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/agent-importers">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">agent-importers</span>
+        <span class="m-desc">hermes import-agent: import an OpenClaw (~/.openclaw, or legacy ~/.clawdbot / ~/.moltbot), Claude Code (~/.claude), Codex CLI (~/.codex), Cursor (~/.cursor), Grok Bot (a self-export the Bot writes from a prompt the importer prints) or OpenBot desktop (its openbot.db) setup int…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/blender">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">blender</span>
+        <span class="m-desc">Official Blender Lab MCP server over stdio, pinned to upstream v1.0.3, with a Blender workflow skill. Needs Git and uv; Blender 5.1+ is not needed at install. The skill opens Blender itself when a task needs it and, after you agree, installs Blender and Blender Lab's MCP add-on.…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/bubblewrap">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">bubblewrap</span>
+        <span class="m-desc">Bubblewrap terminal backend for Linux: every terminal and execute_code command runs in its own bwrap sandbox on this machine at the host's own paths, with a read-only root, a writable working directory (per profile: restricted, workspace or network), the dot entries of the home…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/elevenlabs-music">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">elevenlabs-music</span>
+        <span class="m-desc">ElevenLabs Music for Hermes: describe a song or paste your lyrics and Hermes writes, generates and sends the track, 3 seconds to 10 minutes, vocals or instrumental. It can redo one section, extend or loop a song, split it into stems (vocals, drums, bass, guitar, piano, other) an…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/elevenlabs-sound-effects">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">elevenlabs-sound-effects</span>
+        <span class="m-desc">ElevenLabs sound effects for Hermes: one tool, elevenlabs_sound_effect, that turns a text description ('glass shattering on a tile floor', '90s hip-hop drum loop, 90 BPM') into an audio file, 0.5 to 30 seconds, optionally a seamless loop, and sends it to you in chat. Bundles a s…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-security">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">hermes-security</span>
+        <span class="m-desc">Security review for a local repository. The agent builds a threat model, splits the code into chunks and reviews them with parallel subagents, checks each candidate against the code and traces whether an attacker can reach it. Reports keep evidence, rejected candidates and cover…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/mcp-serve">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">mcp-serve</span>
+        <span class="m-desc">Run Hermes as an MCP server: hermes mcp-serve lets any MCP client (Claude Code, Claude Desktop, Cursor, Codex) list and read your messaging conversations, poll live events, send messages (with inline Base64 attachments) and answer approvals over stdio. --tools (off by defaul…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">tools</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/accent-picker">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">accent-picker</span>
+        <span class="m-desc">OKLCH accent colour picker for the Hermes Desktop status bar: drag it and the whole theme retints live, with palette commands to reset to the theme default or copy the current colour. A theme-authoring tool; the colour is scratch state and is never persisted. Desktop-only (deskt…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">Desktop app</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-memory-wiki">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">hermes-memory-wiki</span>
+        <span class="m-desc">Memory Wiki dashboard tab and opt-in native Desktop page: browsable subject pages and daily logs derived from local session history, plus a read-only Persistent Memory (MEMORY.md / USER.md) audit panel.</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">Desktop app</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/mnemosyne-dashboard">
+        <span class="m-author">wysie</span>
+        <span class="m-name">mnemosyne-dashboard</span>
+        <span class="m-desc">Local-only web dashboard for browsing and visualising Mnemosyne memories, triples, stats, and consolidation history.</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">Desktop app</span><span class="m-inst">253</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-genui">
+        <span class="m-author">sagarmainkar</span>
+        <span class="m-name">hermes-genui</span>
+        <span class="m-desc">Generative UI for Hermes Desktop and the Hermes Webapp: the agent answers with interactive blocks drawn inside the chat reply (charts with hover cards, KPI cards, sortable tables, day-by-day plans, photo strips, calculators with sliders and live charts, forms, checklists that ke…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">Desktop app</span><span class="m-inst">171</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/whiteboard">
+        <span class="m-author">Adolanium</span>
+        <span class="m-name">whiteboard</span>
+        <span class="m-desc">An agentic whiteboard. Say what you're planning and Hermes lays it out as a route, columns or a map, with hand-drawn stickers. Add rough notes and Hermes proposes groups, owners and action items that you accept one by one and can take back. Hand an action item to Hermes and an a…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">Desktop app</span><span class="m-inst">112</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/quota">
+        <span class="m-author">rarf</span>
+        <span class="m-name">quota</span>
+        <span class="m-desc">Per-provider quota / rate-limit status via /quota command and desktop widget. Reads precomputed quota_cache.json so the widget never does network I/O. Disclosure — refreshes your Gemini OAuth token using the Gemini CLI's public client identity, in memory only; queries Copilot's…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">Desktop app</span><span class="m-inst">106</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/minimalist-themes">
+        <span class="m-author">mykeura</span>
+        <span class="m-name">minimalist-themes</span>
+        <span class="m-desc">Eighteen warm, readable palettes for Hermes Desktop, assigned natively per profile, with one embedded type system (Figtree + Geist Mono), matching terminal colors and a CLI banner painted per palette. Disclosure — theme-only plugin: it registers eighteen themes through the plugi…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">Desktop app</span><span class="m-inst">95</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-resetwatch">
+        <span class="m-author">Adolanium</span>
+        <span class="m-name">hermes-resetwatch</span>
+        <span class="m-desc">Track subscription quotas and reset times in Hermes Desktop. Disclosure — probe.py re-executes itself under the Hermes Python interpreter located via HERMES_PYTHON / VIRTUAL_ENV / the parent process or the Hermes installer's managed venv (HERMES_HOME/installs). Every credential…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">Desktop app</span><span class="m-inst">93</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/mem0">
+        <span class="m-author">mem0ai</span>
+        <span class="m-name">mem0</span>
+        <span class="m-desc">Mem0 memory provider — server-side LLM fact extraction with semantic search, automatic deduplication and opt-in reranking, in platform, self-hosted or local OSS mode. Maintained by Mem0; the same provider that shipped in-tree. Disclosure — conversation turns and recall queries g…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hindsight">
+        <span class="m-author">vectorize-io</span>
+        <span class="m-name">hindsight</span>
+        <span class="m-desc">Hindsight long-term memory provider — knowledge graph, entity resolution and multi-strategy retrieval (recall/reflect/retain and page tools plus automatic per-turn capture). Maintained by Vectorize; cloud, local external and local embedded modes are available. hermes memory set…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/openviking">
+        <span class="m-author">volcengine</span>
+        <span class="m-name">openviking</span>
+        <span class="m-desc">Long-term memory for Hermes. Capture conversations, recall useful facts across sessions and search your knowledge. Choose Quick Local, OpenViking Service (managed cloud) or your own server. Disclosure — conversation turns, tool results and MEMORY.md / USER.md edits are sent to t…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/cognee">
+        <span class="m-author">Cognee</span>
+        <span class="m-name">cognee</span>
+        <span class="m-desc">Memory that understands, not just stores: Cognee turns your Hermes sessions into a knowledge graph that connects the decisions you make with the reasoning and conversations that led to them, and recalls relevant context on every prompt. Works with Cognee Cloud or a self-hosted c…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/agentmemory">
+        <span class="m-author">rohitg00</span>
+        <span class="m-name">agentmemory</span>
+        <span class="m-desc">Persistent memory provider with automatic recall, conversation capture, and native memory_save, memory_recall, and memory_search tools. Memory is scoped to the active Hermes profile, project, and message author by default. Requires a separately running AgentMemory server. Disclo…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/honcho">
+        <span class="m-author">plastic-labs</span>
+        <span class="m-name">honcho</span>
+        <span class="m-desc">Honcho is memory infrastructure for building stateful agents that understand changing people, agents, groups, projects, and ideas over time. Store messages and events, let Honcho reason in the background, then query peer representations, session context, search results, or natur…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/reme">
+        <span class="m-author">agentscope-ai</span>
+        <span class="m-name">reme</span>
+        <span class="m-desc">Local-first, file-native long-term memory with HTTP and embedded ReMe backends. Disclosure — search queries and full user/assistant turns are sent to the configured ReMe endpoint (default http://127.0.0.1:2333; a non-loopback http:// endpoint receives them in plaintext) or handl…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/mnemosyne">
+        <span class="m-author">mnemosyne-oss</span>
+        <span class="m-name">mnemosyne</span>
+        <span class="m-desc">Local-first memory layer for Hermes Agent — SQLite with vector + FTS5 hybrid recall, episodic consolidation, temporal knowledge graph. Zero cloud. Disclosure — the mnemosyne_remember_media tool refuses local file paths unless MNEMOSYNE_MEDIA_ALLOWED_PATHS is set and sends media…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">memory</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/claude-subscription-directsdk">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">claude-subscription-directsdk</span>
+        <span class="m-desc">Experimental model provider that runs Hermes turns on a Claude Pro/Max subscription through the official Claude Code CLI (the Agent SDK path), so no separate API key or per-token bill. Requires the claude CLI installed and logged in; the plugin checks for it at load, in hermes m…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">models</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/nvidia-switchyard">
+        <span class="m-author">NVIDIA</span>
+        <span class="m-name">nvidia-switchyard</span>
+        <span class="m-desc">Automatic inference routing between local and cloud models, escalating tasks only when needed. With Verification-Gated Routing (VGR), each turn is tried on the local model, checked, and escalated to the cloud model only when the check fails. Either model can be any URL or a thir…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">models</span><span class="m-inst">53</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/together">
+        <span class="m-author">Nutlope</span>
+        <span class="m-name">together</span>
+        <span class="m-desc">Chat with Together AI models using your API key, with live model discovery filtered to chat models. Disclosure — derived from Pepijn Devos's together provider (pepijndevos/hermes-together-provider); Hermes sends your Together API key, model-list requests, prompts, and tool calls…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">models</span><span class="m-inst">1</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/coreweave">
+        <span class="m-author">coreweave</span>
+        <span class="m-name">coreweave</span>
+        <span class="m-desc">Run Hermes on CoreWeave Serverless Inference with live model discovery, streaming responses, and an OpenAI-compatible API. Disclosure — Hermes sends model discovery and chat requests, including prompts and tool results, to https://api.inference.wandb.ai/v1 (CoreWeave / W&amp;B Infer…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">models</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/reka-provider">
+        <span class="m-author">reka-ai</span>
+        <span class="m-name">reka-provider</span>
+        <span class="m-desc">Reka as a Hermes model provider: Reka's agent-capable models on Reka's OpenAI-compatible API, each with its context window, tool support and image input declared, and reasoning effort sent as Reka's top-level reasoning_effort. Pick Reka in hermes model or use --provider reka…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">models</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/junie-acp">
+        <span class="m-author">JetBrains</span>
+        <span class="m-name">junie-acp</span>
+        <span class="m-desc">JetBrains Junie coding agent as a Hermes model provider over ACP.</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">models</span><span class="m-inst">584</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/github-copilot">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">github-copilot</span>
+        <span class="m-desc">GitHub Copilot model providers for Hermes: copilot (the Copilot API with your Copilot subscription: GPT, Claude, Gemini and Grok models, sign in with hermes auth add copilot or COPILOT_GITHUB_TOKEN / GH_TOKEN / GITHUB_TOKEN) and copilot-acp (drives your installed GitHub Co…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">models</span><span class="m-inst">190</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/antigravity-oauth">
+        <span class="m-author">neerazz</span>
+        <span class="m-name">antigravity-oauth</span>
+        <span class="m-desc">Sign in to Google Antigravity with hermes auth add antigravity-oauth (or one command, npx hermes-antigravity-oauth) and run Hermes on the Antigravity plan: Gemini 3.x, Claude 4.6, GPT-OSS. Every request is made by Google's official agy CLI under agy's own login. The plugin w…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">models</span><span class="m-inst">128</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/puppetmaster-learn">
+        <span class="m-author">professorpalmer</span>
+        <span class="m-name">puppetmaster-learn</span>
+        <span class="m-desc">Turns a Puppetmaster swarm into a Hermes skill. Puppetmaster runs durable worker jobs (swarms and flow graphs) for an agent. When a Hermes session ends, this plugin finds the swarm that finished during that session in the session's directory and, if it produced findings or a pat…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">488</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-teammates">
+        <span class="m-author">100yenadmin</span>
+        <span class="m-name">hermes-teammates</span>
+        <span class="m-desc">Give your agent a fixed team. You define each specialist's instructions, toolsets and model once, and the agent picks only a name: a reviewer limited to todo gets no built-in web, file or terminal tools, whatever the prompt says (built-in delegate_task children inherit the paren…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">212</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/workflow-record">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">workflow-record</span>
+        <span class="m-desc">hermes record: demonstrate a browser workflow once (clicks, field values, navigations) and its bundled skill lets /learn turn the recording into a skill that replays it with the browser tools. A Hermes Labs plugin: built by Nous Research, not supported. Disclosure — attaches ove…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">190</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/bot-forge">
+        <span class="m-author">BkashJEE</span>
+        <span class="m-name">bot-forge</span>
+        <span class="m-desc">Say 'make me a &amp;lt;role&amp;gt;' and your agent spawns a complete Bot Mode Bot — name, face, SOUL.md, memory, tools, skills, routines, gateway — tested, with rollback. Then hire a whole crew in one call, ask what is waiting on you, and edit, teach, share and health-check Bots by chatting.…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">170</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-project-stewardship">
+        <span class="m-author">Sahil-SS9</span>
+        <span class="m-name">hermes-project-stewardship</span>
+        <span class="m-desc">Durable project ownership and bounded initiative management for Hermes fleets. Disclosure — a pre_llm_call hook adds a project's saved rules, decisions and facts to turns of bots assigned to that project; objective checks run allowlisted local programs only at autonomy level 3…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">95</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hypruse">
+        <span class="m-author">IlyasKhallouki</span>
+        <span class="m-name">hypruse</span>
+        <span class="m-desc">Hyprland computer use through the hypruse CLI: controls from the accessibility tree clicked by number, typing and keys sent to one window, and a background mode where the agent works in apps on its own workspaces (99 down to 90) while your cursor, focus and workspace stay put. S…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">78</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/nerve">
+        <span class="m-author">keeltrace</span>
+        <span class="m-name">nerve</span>
+        <span class="m-desc">Nerve is a supervisory nervous system for Hermes Agent with provider-neutral Jev, Laya, OpenJev, SystemOne, and Liquid D1 Reflex backends, evidence-backed Kanban supervision, context governance, token-budget trajectory control, and durable SSH workers. Disclosure — the default R…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">63</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/vercel-agent-desktop-support">
+        <span class="m-author">apoapostolov</span>
+        <span class="m-name">vercel-agent-desktop-support</span>
+        <span class="m-desc">Vercel Agent Desktop Support: operate Windows apps through the accessibility tree instead of the screen. Reads a window's real UI as roles, names, states and refs, then clicks, fills a field, selects an option, toggles a checkbox, scrolls, sends a key combo, and manages windows…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">automation</span><span class="m-inst">63</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/camofox">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">camofox</span>
+        <span class="m-desc">Camofox browser backend: browse with a self-hosted anti-detection Firefox (Camoufox, C++ fingerprint spoofing) through the camofox-browser REST server. Registers the browser_* tools (navigate, snapshot with clickable refs, click, type, scroll, back, press, get_images, vision, Ja…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">web</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/tinyfish">
+        <span class="m-author">tinyfish-io</span>
+        <span class="m-name">tinyfish</span>
+        <span class="m-desc">TinyFish: the web, built into Hermes. Free Search and Fetch power Hermes's own web_search and web_extract, and when a site needs clicks, forms or a login, a remote browser and the tinyfish_agent web agent handle it, signed in through saved TinyFish profiles when needed. Disclosu…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">web</span><span class="m-inst">56</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/tavily-plugin">
+        <span class="m-author">tavily-ai</span>
+        <span class="m-name">tavily-plugin</span>
+        <span class="m-desc">Search, extract, map, crawl, and research through Tavily hosted MCP, with Tavily skills. The default connection requires TAVILY_API_KEY; supports Hermes-managed OAuth through a native MCP override. Disclosure — Connects to Tavily's hosted MCP server at mcp.tavily.com and sends…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">web</span><span class="m-inst">20</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/apify">
+        <span class="m-author">apify</span>
+        <span class="m-name">apify</span>
+        <span class="m-desc">Apify, the largest marketplace of tools for AI: discover, run, and collect results from thousands of ready-to-run Actors, from the comfort of your agent, plus an Apify backend for the built-in web_search and web_extract tools.</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">web</span><span class="m-inst">10</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-browser-extension">
+        <span class="m-author">abundantbeing</span>
+        <span class="m-name">hermes-browser-extension</span>
+        <span class="m-desc">Connects Hermes to the separately installed Hermes Browser Extension for user-shared page context, opt-in control of explicitly attached browser tabs, and opt-in background task tabs that a local gateway chat opens in its own Chrome tab group. Full browser control requires Chrom…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">web</span><span class="m-inst">0</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/unbrowse">
+        <span class="m-author">unbrowse-ai</span>
+        <span class="m-name">unbrowse</span>
+        <span class="m-desc">Unbrowse: websites as APIs. Read any page as clean markdown, run tasks on sites through learned first-party APIs (no browser), and drive a cloud browser with saved logins when nothing matches. Also a web_extract backend and a guard that routes public-web browser_* calls to Unbro…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">web</span><span class="m-inst">957</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/web-search-plus">
+        <span class="m-author">robbyczgw-cla</span>
+        <span class="m-name">web-search-plus</span>
+        <span class="m-desc">Multi-provider web search, URL extraction, quality reports, and opt-in research mode. Disclosure — reads the operator's HERMES_HOME/config.yaml (read-only) for its own Desktop settings block (country, language, max_results, auto_routing, provider_order, searxng_url, donsetch_bin…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">web</span><span class="m-inst">452</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/you">
+        <span class="m-author">youdotcom-oss</span>
+        <span class="m-name">you</span>
+        <span class="m-desc">You.com skills for live web search, URL content extraction, cited research, finance research, and integration discovery via the You.com MCP servers (api.you.com). Portable Agent Plugins v1 package (mcp.json + skills/, five skills bundled); auth via YDC_API_KEY, OAuth, or MPP/x40…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">web</span><span class="m-inst">112</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/feishu">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">feishu</span>
+        <span class="m-desc">Feishu / Lark messaging platform (DMs, groups and topics over the official lark-oapi SDK in WebSocket or webhook mode, QR scan-to-create onboarding, native images, files, audio and video, interactive approval and clarify cards, DM pairing and group @mention policies, drive docum…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">platform</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/homeassistant">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">homeassistant</span>
+        <span class="m-desc">Home Assistant gateway platform (state-change events in, persistent notifications and cron notify delivery out) plus the homeassistant toolset (ha_list_entities, ha_get_state, ha_list_services, ha_call_service). Formerly built into Hermes core; existing users are migrated automa…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">platform</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/qqbot">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">qqbot</span>
+        <span class="m-desc">QQ Bot messaging platform on Tencent's official QQ Bot API v2, where messages and media travel between Tencent's QQ Bot servers (bots.qq.com, api.sgroup.qq.com and the bot WebSocket) and your Hermes gateway using your own QQ Bot App ID and App Secret: DMs, group and guild chats…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">platform</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/weixin">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">weixin</span>
+        <span class="m-desc">Weixin (personal WeChat) messaging platform over Tencent's iLink Bot API: QR login in hermes gateway setup, DMs with pairing or allowlists, native images, video, voice and documents through the encrypted CDN, and cron home-channel delivery (deliver=weixin). Installed by defaul…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">platform</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/xchat">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">xchat</span>
+        <span class="m-desc">X Chat gateway platform: talk to Hermes in X's end-to-end encrypted DMs. Hermes runs as the X account you connect: chat with it in your own self-chat ('message yourself'), or give it a separate account and DM that. Messages are decrypted and encrypted locally with X's official C…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">platform</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/stream-platform">
+        <span class="m-author">Sandbar</span>
+        <span class="m-name">stream-platform</span>
+        <span class="m-desc">Talk to Hermes from a Stream voice ring. Stream's iPhone app posts what you say to a signed webhook on your machine; Hermes answers when you address it ('Hermes, …' or 'ask Hermes …'), and the answer is saved as a note in your Stream 'Hermes' folder, where Stream reads it back w…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">platform</span><span class="m-inst">1</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/inline-platform">
+        <span class="m-author">morajabi</span>
+        <span class="m-name">inline-platform</span>
+        <span class="m-desc">Use Hermes Agent from Inline work-chat DMs, chats, and reply threads. Disclosure — the setup wizard can, on explicit opt-in, download https://inline.chat/cli/install.sh and pipe it to sh without a checksum, then run the vendor inline CLI login; on connect the adapter publishes y…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">platform</span><span class="m-inst">915</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/gadget">
+        <span class="m-author">Adolanium</span>
+        <span class="m-name">gadget</span>
+        <span class="m-desc">Talk to your Hermes from small ESP32 devices with a screen, microphone and speaker: hold a button, ask, and hear the answer. Adds a gateway platform where each device is a chat, plus tools to list devices, show a card on a screen and run device actions (LEDs, relays). Disclosure…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">platform</span><span class="m-inst">601</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/fish-audio">
+        <span class="m-author">fishaudio</span>
+        <span class="m-name">fish-audio</span>
+        <span class="m-desc">Your agent speaks and listens with Fish Audio: expressive voices in 80+ languages, voices you design from a sentence, and live word-by-word dictation. The official Fish Audio plugin: Fish's Drama 3 model with word-level direction, speech-to-text, Fish Audio's community voice lib…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Verified</span><span class="m-badge">voice</span><span class="m-inst">363</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-talk">
+        <span class="m-author">TheSmokeDev</span>
+        <span class="m-name">hermes-talk</span>
+        <span class="m-desc">Realtime voice for Hermes through terminal, Discord, dashboard and Desktop. Disclosure — Realtime on the ChatGPT subscription uses the profile's Codex sign-in only through Hermes's credentialed_provider_request (requires_auth: openai-codex); the plugin never reads, refreshes or…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">voice</span><span class="m-inst">212</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-speech">
+        <span class="m-author">moeadham</span>
+        <span class="m-name">hermes-speech</span>
+        <span class="m-desc">Give your agent the voice it deserves. Guided TTS and STT setup for Hermes, with voice search and previews, model switching, testing, and native spoken replies across supported providers. Access 80+ speech models through a single API key with the AllModels router.</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">voice</span><span class="m-inst">183</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-whatsapp-voice">
+        <span class="m-author">ashwanthbalakrishnan5</span>
+        <span class="m-name">hermes-whatsapp-voice</span>
+        <span class="m-desc">Live voice calls with Hermes over WhatsApp, on the linked-device (personal number) setup most Hermes users already have, with no WhatsApp Business account. Call your bot's number and talk to your Hermes: the voice uses Hermes's own persona (a short briefing fetched from Hermes)…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">voice</span><span class="m-inst">175</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-live-voice">
+        <span class="m-author">Synero</span>
+        <span class="m-name">hermes-live-voice</span>
+        <span class="m-desc">Full-duplex Live Voice for Hermes Desktop — GPT-Live-1 on the ChatGPT/Codex subscription via the local Codex app-server, with live transcript, voice tool calls and task delegation to the user chat. Disclosure — subscription voice uses your Hermes openai-codex sign-in through Her…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">voice</span><span class="m-inst">45</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-voice-lab">
+        <span class="m-author">Adolanium</span>
+        <span class="m-name">hermes-voice-lab</span>
+        <span class="m-desc">A voice you can play inside Hermes, made by a physical model of a throat, tongue, lips and nose with air pushed through them in real time: no samples and no TTS model. Drag her tongue and lips on a side-profile portrait with a live cutaway, play notes and sing lyrics from the ke…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">voice</span><span class="m-inst">29</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/voice-unleashed">
+        <span class="m-author">TacoTakumi</span>
+        <span class="m-name">voice-unleashed</span>
+        <span class="m-desc">A hands-free voice interface to Hermes, for any model, on your own VoiceManager server. The plugin serves a web page, so any device with a browser, a microphone and a speaker is the client, a phone, a tablet on a wall or a spare laptop: you talk, Hermes answers out loud while th…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">voice</span><span class="m-inst">22</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/live-translate">
+        <span class="m-author">WestWaters</span>
+        <span class="m-name">live-translate</span>
+        <span class="m-desc">Real-time speech-to-speech translation on your own computer: anyone speaks in any language and you hear them in yours, in their own voice, about 2-3 seconds behind. Hears ~100 languages (Qwen3-ASR + Whisper), translates between 201 (Qwen3.5-4B, a local server, a subscription, or…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">voice</span><span class="m-inst">21</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/google-meet">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">google-meet</span>
+        <span class="m-desc">Google Meet for Hermes: the agent joins a meet.google.com call you give it (meet_join), scrapes live captions into a transcript (meet_status, meet_transcript), can speak in the call in realtime mode (meet_say), leaves (meet_leave), and can run a transcribe-only bot on another ma…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">general</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/langfuse">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">langfuse</span>
+        <span class="m-desc">Langfuse observability for Hermes: one trace per turn, one generation per LLM call (usage and cost from Hermes' own pricing, cache and reasoning tokens included), one observation per tool call and subagent, labelled with service and environment (the machine's hostname only when…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">general</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/teams-pipeline">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">teams-pipeline</span>
+        <span class="m-desc">Microsoft Teams meeting pipeline: turns Microsoft Graph change notifications from the msgraph_webhook gateway platform into durable jobs that fetch the meeting transcript (or the recording, transcribed), summarize it with your auxiliary model and deliver the summary to Teams, pl…</span>
+        <span class="m-foot"><span class="m-badge m-badge--acc">Official</span><span class="m-badge">general</span><span class="m-inst">854</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/inbox">
+        <span class="m-author">NousResearch</span>
+        <span class="m-name">inbox</span>
+        <span class="m-desc">hermes inbox: one read-only view of everything in flight for the active profile: failed or paused cron jobs, stalled or dropped delegations, orphaned background processes, blocked kanban tasks, running work, undelivered delegation results, upcoming cron runs and open chat sessio…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">general</span><span class="m-inst">190</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-jailbreak-kernel">
+        <span class="m-author">briancaffey</span>
+        <span class="m-name">hermes_otel</span>
+        <span class="m-desc">OpenTelemetry for Hermes Agent: sessions, LLM and API calls, tool calls, sub-agents and approvals as OTLP traces, metrics and logs to any OTLP backend. Disclosure — sends span data including prompts, tool arguments and tool output only to backends you configure (a backends: list…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">general</span><span class="m-badge">Community</span><span class="m-badge">general</span><span class="m-inst">92</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/hermes-telemetry">
+        <span class="m-author">nujovich</span>
+        <span class="m-name">hermes-telemetry</span>
+        <span class="m-desc">Observability + budget guardrails for Hermes Agent — tokens, cost, latency, tool calls per session and cron job. Persists to local SQLite. Exposes /stats and /budget slash commands. Disclosure — records per-session tokens, cost, latency, tool names and sender/profile ids (no mes…</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">general</span><span class="m-inst">52</span></span>
+      </a>
+      <a class="mk-card" href="https://hermes-agent.nousresearch.com/marketplace/little-canary">
+        <span class="m-author">roli-lpci (Hermes Labs; independent of Nous Research)</span>
+        <span class="m-name">little-canary</span>
+        <span class="m-desc">Screens user turns and blocks downstream tools on a BLOCK verdict; the original prompt still reaches the model.</span>
+        <span class="m-foot"><span class="m-badge">Community</span><span class="m-badge">general</span><span class="m-inst">43</span></span>
+      </a>
+    </div>
+
+    <div class="dev-cta rv">
+      <div><h2>Developer?</h2><p>Create a Hermes extension for Desktop or agent workflows.</p></div>
+      <a class="btn btn-primary" href="https://hermes-agent.nousresearch.com/docs/developer-guide">Developer Section</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/hermes-wing.svg" alt="">
+        <p>The Internet's Own AI. Research, products and open-source models from Nous Research.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Research</h4>
+        <a href="https://nousresearch.com">Nous Research</a>
+        <a href="https://nousresearch.com/releases">Releases</a>
+        <a href="https://nousresearch.com/careers">Careers</a>
+        <a href="https://nousresearch.com/blog">Blog</a>
+        <a href="https://shop.nousresearch.com">Shop</a>
+        <a href="https://nousresearch.com/contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Products</h4>
+        <a href="index.html">Hermes Agent</a>
+        <a href="desktop.html">Hermes Desktop</a>
+        <a href="https://portal.nousresearch.com/business">Business</a>
+        <a href="https://portal.nousresearch.com/business#hermes-pro">Enterprise</a>
+        <a href="compare.html">Compare</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Mac OS</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Windows</a>
+        <a href="https://hermes-agent.nousresearch.com/desktop">Via Terminal — Linux</a>
+        <a href="https://portal.nousresearch.com/cloud">In the Cloud</a>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="https://portal.nousresearch.com/">Portal</a>
+        <a href="https://portal.nousresearch.com/">Create account</a>
+        <a href="https://portal.nousresearch.com/login">Sign in</a>
+        <a href="https://portal.nousresearch.com/">Plans</a>
+      </div>
+      <div class="foot-col">
+        <h4>Community</h4>
+        <a href="https://discord.gg/nousresearch">Discord</a>
+        <a href="https://github.com/NousResearch/hermes-agent">GitHub</a>
+        <a href="https://x.com/nousresearch">X.com</a>
+        <a href="https://youtube.com/@NousResearch">YouTube</a>
+      </div>
+    </div>
+    <img class="foot-girl" src="assets/footer.webp" alt="" aria-hidden="true">
+    <div class="foot-word" aria-hidden="true"><span>Nous</span><span class="w2">Research</span></div>
+    <div class="foot-bottom">
+      <span>© 2026, Nous Research, Inc. Open Source · MIT License</span>
+      <span class="legal"><a href="https://nousresearch.com">Terms</a><a href="https://nousresearch.com">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.body.classList.add("ready");
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
