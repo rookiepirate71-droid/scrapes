@@ -16,7 +16,7 @@ http.createServer(async(req,res)=>{
  }
  let f;
  if(p.startsWith("/_next/"))f=path.join(CDN,p.slice(1));
- else if(p.startsWith("/front-static/")||p.startsWith("/media/"))f=path.join(CDN,p.slice(1));
+ else if(p.startsWith("/front-static/")||p.startsWith("/media/")||p.startsWith("/images/"))f=path.join(CDN,p.slice(1));
  else {f=path.join(ROOT,p);
   if(!fs.existsSync(f)&&!p.endsWith("/")){const alt=[f+".html",path.join(f,"index.html")];for(const a of alt){if(fs.existsSync(a)){f=a;break}}}}
  if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end("404 "+p)}

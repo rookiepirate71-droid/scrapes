@@ -1,0 +1,424 @@
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://frontierdesign.contralabs.com; style-src 'self' 'unsafe-inline' https://frontierdesign.contralabs.com https://fonts.googleapis.com; font-src 'self' https://frontierdesign.contralabs.com https://fonts.gstatic.com data:; img-src 'self' https://frontierdesign.contralabs.com data: blob:; media-src 'self' https://frontierdesign.contralabs.com blob:; connect-src 'self' https://frontierdesign.contralabs.com; frame-src 'self' https://frontierdesign.contralabs.com; worker-src 'self' blob:; base-uri 'self' https://frontierdesign.contralabs.com; form-action 'self'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer atlas · Frontier Design Benchmark</title>
+<link rel="stylesheet" href="https://frontierdesign.contralabs.com/frontierdesign/assets/css/site.css?h=671ac161f2">
+<link rel="stylesheet" href="https://frontierdesign.contralabs.com/frontierdesign/css/foot-atlas.css?h=4b2cb7981a">
+</head>
+<body>
+<div class="tilt"><iframe title="Atlas" tabindex="-1" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;base href=&quot;https://frontierdesign.contralabs.com/frontierdesign/heroes/&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'self'; script-src 'self' 'unsafe-inline' https://frontierdesign.contralabs.com; style-src 'self' 'unsafe-inline' https://frontierdesign.contralabs.com https://fonts.googleapis.com; font-src 'self' https://frontierdesign.contralabs.com https://fonts.gstatic.com data:; img-src 'self' https://frontierdesign.contralabs.com data: blob:; media-src 'self' https://frontierdesign.contralabs.com blob:; connect-src 'self' https://frontierdesign.contralabs.com; frame-src 'self' https://frontierdesign.contralabs.com; worker-src 'self' blob:; base-uri 'self' https://frontierdesign.contralabs.com; form-action 'self'; object-src 'none'&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;Hero · Atlas · Frontier Design Benchmark&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Onest:wght@400;500;700&amp;family=Source+Serif+4:opsz,wght@8..60,400&amp;display=block&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{
+  --bg:#0A0A0A; --fg:#FFFFFF; --grey-2:#777070; --grey-3:#918989; --hi:#4A6F78; --hover:#E7F2F0;
+  --serif:&quot;Bodoni Moda&quot;,&quot;Didot&quot;,&quot;Bodoni 72&quot;,Georgia,serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;height:100%;background:var(--bg);color:var(--fg);
+  font-family:&quot;Onest&quot;,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;font-size:var(--fs-text-m);line-height:var(--lh-text);
+  display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+main{flex:1;min-height:0;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow:hidden}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+
+.otitle{position:absolute;left:0;bottom:0;padding:150px 220px clamp(28px,6vw,88px) clamp(28px,6vw,88px);background:radial-gradient(ellipse 100% 100% at 0% 100%,rgba(251,250,246,.98) 70%,rgba(251,250,246,0) 100%);z-index:6;pointer-events:none;max-width:min(1100px,100%)}
+.otitle .tw{width:min(672px,calc(100vw - 56px))}
+.otitle h1{margin:0;font-family:var(--font-serif);font-optical-sizing:auto;font-size:var(--fs-h1);font-weight:400;letter-spacing:var(--tracking-tight);line-height:var(--lh-heading)}
+.otitle h1 span{display:block;width:max-content;white-space:nowrap}
+.otitle .lede{margin:18px 0 0;font-family:var(--font-sans);font-size:calc(var(--fs-text-l)*1.15);line-height:var(--lh-ui);letter-spacing:0;color:var(--grey-2)}
+.mapcv{position:absolute;left:0;top:0;display:block;touch-action:none}
+
+#tip{
+  position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--fg);padding:8px 11px;
+  line-height:var(--lh-ui);opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;max-width:250px;z-index:900
+}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:var(--fs-text-l)}
+#tip .tm{display:block;margin-top:3px;font-size:var(--fs-text-s);color:var(--fg)}
+#tip .tc{display:block;margin-top:5px;font-size:10px;letter-spacing:var(--tracking-caps);color:var(--grey-3);font-variant-numeric:tabular-nums}
+#toast{
+  position:absolute;left:50%;top:12px;transform:translate(-50%,-8px);background:var(--fg);color:var(--bg);
+  padding:9px 14px;font-size:var(--fs-text-m);opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;z-index:901
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+&lt;/style&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://frontierdesign.contralabs.com/frontierdesign/assets/css/type.css?h=3a468eb102&quot;&gt;
+&lt;style&gt;.otitle,#tip,#toast{display:none!important}.mapcv{touch-action:pan-y!important}body::before{content:&quot;&quot;;position:fixed;z-index:7;left:0;right:0;top:0;height:35%;background:linear-gradient(var(--bg) 20%,transparent);pointer-events:none}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;main&quot;&gt;
+  &lt;section class=&quot;view&quot; id=&quot;v-atlas&quot; aria-label=&quot;Atlas&quot;&gt;&lt;/section&gt;
+  &lt;div id=&quot;tip&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;toast&quot;&gt;&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GM=8;
+  const SPARSE=true;
+  const CSSV=getComputedStyle(document.documentElement), BG=CSSV.getPropertyValue('--bg').trim(), FG=CSSV.getPropertyValue('--fg').trim(), HOVER=CSSV.getPropertyValue('--hover').trim();
+  const FGC=(n=&gt;[n&gt;&gt;16&amp;255,n&gt;&gt;8&amp;255,n&amp;255].join(','))(parseInt(FG.slice(1),16));
+  const $=id=&gt;document.getElementById(id);
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a&gt;&gt;&gt;15,1|a);t=t+Math.imul(t^t&gt;&gt;&gt;7,61|t)^t;return((t^t&gt;&gt;&gt;14)&gt;&gt;&gt;0)/4294967296}}
+  const clamp=(v,a,b)=&gt;v&lt;a?a:v&gt;b?b:v;
+
+  const WORKS=[{&quot;name&quot;:&quot;Bad Move landing v2 · Home&quot;,&quot;cat&quot;:&quot;Bad Move landing v2&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-bad-move-Final/first.jpg?h=efc95cca44&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · BAD MOVE&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/bad-move&quot;},{&quot;name&quot;:&quot;Bandstand | 18–19 June 2027 · Home&quot;,&quot;cat&quot;:&quot;Bandstand | 18–19 June 2027&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-bandstand-Final/first.jpg?h=10a3dbb95d&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · BANDSTAND&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;21 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/bandstand&quot;},{&quot;name&quot;:&quot;Aquaculture sites and pond leases from Basin · Home&quot;,&quot;cat&quot;:&quot;Aquaculture sites and pond leases from Basin&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-basin-Redesign/first.jpg?h=007fbe4735&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · BASIN&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;21 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/basin&quot;},{&quot;name&quot;:&quot;Broomwagon · Service menus for bike workshops · Home&quot;,&quot;cat&quot;:&quot;Broomwagon · Service menus for bike workshops&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-broomwagon-Final/first.jpg?h=39a54681ec&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · BROOMWAGON&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/broomwagon&quot;},{&quot;name&quot;:&quot;Carafe, hospitality design studio in Bangkok · Home&quot;,&quot;cat&quot;:&quot;Carafe, hospitality design studio in Bangkok&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-carafe-Final/first.jpg?h=2c24962c2e&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · CARAFE&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/carafe&quot;},{&quot;name&quot;:&quot;Compadre Partner Portal · Home&quot;,&quot;cat&quot;:&quot;Compadre Partner Portal&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-compadre-Final/first.jpg?h=7db171ac8e&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · COMPADRE&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/compadre&quot;},{&quot;name&quot;:&quot;Good Creature — Gentle vet care · Home&quot;,&quot;cat&quot;:&quot;Good Creature — Gentle vet care&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-good-creature-Final/first.jpg?h=eabffea9b0&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · GOOD CREATURE&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/good-creature&quot;},{&quot;name&quot;:&quot;Novara AI — Considered intelligence · Home&quot;,&quot;cat&quot;:&quot;Novara AI — Considered intelligence&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-novaraai-Final/first.jpg?h=f25be2d325&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · NOVARAAI&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/novaraai&quot;},{&quot;name&quot;:&quot;Off You Go · fitted car covers for hail, sun and snow · Home&quot;,&quot;cat&quot;:&quot;Off You Go · fitted car covers for hail, sun and snow&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-off-you-go-Redesign/first.jpg?h=70e7312ada&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · OFF YOU GO&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/off-you-go&quot;},{&quot;name&quot;:&quot;Ruckus Expedition Program · Home&quot;,&quot;cat&quot;:&quot;Ruckus Expedition Program&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-ruckus-Redesign/first.jpg?h=21ac00b426&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · RUCKUS&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/ruckus&quot;},{&quot;name&quot;:&quot;Threatlane: clarity under pressure · Home&quot;,&quot;cat&quot;:&quot;Threatlane: clarity under pressure&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-threatlane-Final/first.jpg?h=0d9001efd7&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · THREATLANE&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/threatlane&quot;},{&quot;name&quot;:&quot;Threatlane: clarity under pressure · Features | Threatlane&quot;,&quot;cat&quot;:&quot;Threatlane: clarity under pressure&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-threatlane-Final/page-1.jpg?h=95ec3b677f&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · THREATLANE&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/threatlane&quot;},{&quot;name&quot;:&quot;Threatlane: clarity under pressure · Pricing | Threatlane&quot;,&quot;cat&quot;:&quot;Threatlane: clarity under pressure&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-threatlane-Final/page-2.jpg?h=15e89f7954&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · THREATLANE&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/threatlane&quot;},{&quot;name&quot;:&quot;Vellum Lighting · Home&quot;,&quot;cat&quot;:&quot;Vellum Lighting&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/golden-vellum-Redesign/first.jpg?h=a262ecd90c&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;HUMAN DESIGN · VELLUM&quot;,&quot;short&quot;:&quot;HUMAN DESIGN&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;golden&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/vellum&quot;},{&quot;name&quot;:&quot;Claude Fable 5.2 · Bad Move&quot;,&quot;cat&quot;:&quot;Claude Fable 5.2 · Bad Move&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_7ded9a77/first.jpg?h=16142676be&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · BAD MOVE&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/bad-move&quot;},{&quot;name&quot;:&quot;GPT-6.2 Astra · Bandstand&quot;,&quot;cat&quot;:&quot;GPT-6.2 Astra · Bandstand&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_d0557053/first.jpg?h=b046fddf66&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · BANDSTAND&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;21 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/bandstand&quot;},{&quot;name&quot;:&quot;GPT-6.1 Sol · Basin&quot;,&quot;cat&quot;:&quot;GPT-6.1 Sol · Basin&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_d12a1df0/first.jpg?h=ad08649b9b&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · BASIN&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;21 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/basin&quot;},{&quot;name&quot;:&quot;GPT-6.2 Astra · Broomwagon&quot;,&quot;cat&quot;:&quot;GPT-6.2 Astra · Broomwagon&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_b47372a9/first.jpg?h=ab62d92807&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · BROOMWAGON&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/broomwagon&quot;},{&quot;name&quot;:&quot;Kimi K3.1 Pro · Carafe&quot;,&quot;cat&quot;:&quot;Kimi K3.1 Pro · Carafe&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_9b111533/first.jpg?h=b334cd0c0d&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · CARAFE&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/carafe&quot;},{&quot;name&quot;:&quot;GPT-6.1 Sol · Compadre&quot;,&quot;cat&quot;:&quot;GPT-6.1 Sol · Compadre&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_f0174720/first.jpg?h=1f08760332&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · COMPADRE&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/compadre&quot;},{&quot;name&quot;:&quot;Tencent Hy4 · Good Creature&quot;,&quot;cat&quot;:&quot;Tencent Hy4 · Good Creature&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_b0deb419/first.jpg?h=a8d48ee524&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · GOOD CREATURE&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/good-creature&quot;},{&quot;name&quot;:&quot;Gemini 4 Neon · NovaraAI&quot;,&quot;cat&quot;:&quot;Gemini 4 Neon · NovaraAI&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_0e55d783/first.jpg?h=57ddbce527&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · NOVARAAI&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/novaraai&quot;},{&quot;name&quot;:&quot;GPT-6.1 Sol · Off You Go&quot;,&quot;cat&quot;:&quot;GPT-6.1 Sol · Off You Go&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_b8953c30/first.jpg?h=c302086b9f&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · OFF YOU GO&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/off-you-go&quot;},{&quot;name&quot;:&quot;GPT-6.2 Astra · Ruckus&quot;,&quot;cat&quot;:&quot;GPT-6.2 Astra · Ruckus&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_35a1b23b/first.jpg?h=b42acc5248&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · RUCKUS&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/ruckus&quot;},{&quot;name&quot;:&quot;Tencent Hy4 · Threatlane&quot;,&quot;cat&quot;:&quot;Tencent Hy4 · Threatlane&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_1d15fcd4/first.jpg?h=d9ddf2c587&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · THREATLANE&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/threatlane&quot;},{&quot;name&quot;:&quot;GPT-6.2 Astra · Vellum&quot;,&quot;cat&quot;:&quot;GPT-6.2 Astra · Vellum&quot;,&quot;src&quot;:&quot;https://frontierdesign.contralabs.com/frontierdesign/pics/art_5b25a4b5/first.jpg?h=47db1bd583&quot;,&quot;anim&quot;:null,&quot;label&quot;:&quot;MODEL · VELLUM&quot;,&quot;short&quot;:&quot;MODEL&quot;,&quot;outputs&quot;:&quot;22 outputs&quot;,&quot;kind&quot;:&quot;model&quot;,&quot;job&quot;:&quot;/frontierdesign/jobs/vellum&quot;}];
+  let items=[];
+  function makeItems(){
+    items=WORKS.map(w=&gt;{ const img=new Image(); img.crossOrigin=&quot;anonymous&quot;; img.src=w.src;
+      let sheet=null; if(w.anim){ sheet=new Image(); sheet.crossOrigin=&quot;anonymous&quot;; sheet.src=w.anim.sheet; }
+      return { img, sheet, frames:w.anim?w.anim.n:0, name:w.name, cat:w.cat }; });
+    return Promise.all(items.flatMap(it=&gt;[it.img,it.sheet].filter(Boolean).map(im=&gt;im.decode().catch(()=&gt;{}))));
+  }
+
+  let W=0,H=0;
+  const S={};
+  let POOL=[];
+
+  const LW=120, LH=60;
+
+  const SIZE=192;
+  const FTH=-.45, DEG=Math.PI/180;
+  const FF=(lat,lon)=&gt;.5*Math.sin((lon+40)*DEG)*Math.cos((lat-12)*DEG*2)+.3*Math.sin((lon*2+lat*2)*DEG+1.1)+.2*Math.cos(lat*4*DEG+lon*3*DEG);
+  const dms=(v,pos,neg)=&gt;{ const a=Math.abs(v), d=Math.floor(a), m=Math.floor((a-d)*60); return `${d}°${String(m).padStart(2,'0')}′${v&gt;=0?pos:neg}`; };
+  function drawTileImg(g,it,x,y,s){ g.save(); g.beginPath(); g.roundRect(x,y,s,s,Math.min(NaN,s*.06)); g.clip(); drawTileImg0(g,it,x,y,s); g.restore(); }
+  function drawTileImg0(g,it,x,y,s){
+    g.drawImage(it.img,x,y,s,s);
+  }
+  function setupCanvas(v){
+    const cv=document.createElement('canvas'); cv.className='mapcv'; v.append(cv);
+    const dpr=Math.min(2,window.devicePixelRatio||1,Math.sqrt(2.4e7/(W*H)));
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
+    const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+    return {cv,g};
+  }
+  let mpos=null;
+  function mapPointer(cv,st){
+    cv.addEventListener('pointermove',e=&gt;{ const r=cv.getBoundingClientRect(); mpos={x:e.clientX-r.left,y:e.clientY-r.top}; });
+    cv.addEventListener('pointerleave',()=&gt;{ mpos=null; st.hov=null; tip.classList.remove('on'); });
+    cv.addEventListener('click',()=&gt;{ if(st.pick &amp;&amp; st.pick.it &amp;&amp; st.moved&lt;6) window.top.postMessage({fdbOpen: st.pick.it.name}, self.origin); });
+  }
+  function tileTip(t,x,y,s){
+    const it=t.it; tip.innerHTML='&lt;b&gt;&lt;/b&gt;&lt;span class=&quot;tm&quot;&gt;&lt;/span&gt;&lt;span class=&quot;tc&quot;&gt;&lt;/span&gt;'; tip.querySelector('b').textContent=it.name;
+    tip.querySelector('.tm').textContent=`${it.cat} · ${(WORKS.find(w=&gt;w.name===it.name)||{}).kind==='model'?'Model':'Golden'}`;
+    tip.querySelector('.tc').textContent=`${dms(t.lat,'N','S')} ${dms(t.lon,'E','W')}`;
+    tip.classList.add('on'); const tw=tip.offsetWidth, th=tip.offsetHeight;
+    let tx=clamp(x-tw/2,8,W-tw-8), ty=y+s/2+10; if(ty+th&gt;H-8) ty=y-s/2-th-10;
+    tip.style.left=tx+'px'; tip.style.top=ty+'px';
+  }
+
+
+  // Ours: which work goes in which cell, once the first view is known. That view shows goldens only, nearest first; model outputs come
+  // in beyond it, about one work in three around any point. A page that moves the first view calls st.fdbAssign() again once it settles (home.html keepLayout). No work sits within three cells of its own copy, nor within two of another work of its job,
+  // while the pool allows; inside the first view each golden is used as few times as it can be.
+  function fdbAssign(st){
+    const cells=st.cells, ks=cells.map((c,k)=&gt;k).filter(k=&gt;cells[k].type==='work');
+    if(!ks.length||!items.length) return;
+    const meta=new Map(WORKS.map(w=&gt;[w.name,w])), isModel=it=&gt;(meta.get(it.name)||{}).kind==='model', jobOf=it=&gt;(meta.get(it.name)||{}).job||it.cat;
+    const pool=items, both=pool.some(isModel)&amp;&amp;pool.some(it=&gt;!isModel(it));
+    const R=rng(91), cs=st.cell*(st.z||1), cx=(W/2-st.ox)/cs, cy=(H/2-st.oy)/cs, hw=W/cs/2, hh=H/cs/2;
+    const wd=a=&gt;{ const v=((a%LW)+LW)%LW; return Math.min(v,LW-v); };
+    const dX=c=&gt;wd(c.i+c.s/2-cx), dY=c=&gt;Math.abs(c.j+c.s/2-cy), far=c=&gt;Math.max(dX(c)/hw,dY(c)/hh);
+    const inView=c=&gt;dX(c)&lt;=hw+c.s/2+.5&amp;&amp;dY(c)&lt;=hh+c.s/2+.5;
+    const set=new Uint8Array(cells.length), out=new Uint8Array(cells.length), uses=new Map(), seen=new Map();
+    for(const k of ks.slice().sort((a,b)=&gt;far(cells[a])-far(cells[b]))){
+      const c=cells[k], view=inView(c), near=new Set();
+      for(let y=c.j-4;y&lt;c.j+c.s+4;y++){ if(y&lt;0||y&gt;=LH) continue;
+        for(let x=c.i-4;x&lt;c.i+c.s+4;x++){ const n=st.lut[y*LW+((x%LW)+LW)%LW]; if(n&gt;=0&amp;&amp;n!==k&amp;&amp;set[n]) near.add(n); } }
+      const gap=d=&gt;Math.max(wd(c.i+c.s/2-(d.i+d.s/2))-(c.s+d.s)/2, Math.abs(c.j+c.s/2-(d.j+d.s/2))-(c.s+d.s)/2);
+      // Beyond the first view, a work is a model output while fewer than a third of the placed works around it are.
+      const around=[...near].filter(n=&gt;out[n]), wantModel=!view&amp;&amp;both&amp;&amp;around.filter(n=&gt;isModel(cells[n].it)).length&lt;around.length/3+(R()&lt;.5?.34:0);
+      let best=null, bs=Infinity;
+      for(const it of pool){
+        let s=(uses.get(it)||0)*2+R();
+        if(view) s+=(seen.get(it)||0)*60+(both&amp;&amp;isModel(it)?500:0);
+        else if(both) s+=isModel(it)===wantModel?0:150;
+        for(const n of near){ const d=cells[n], g=gap(d); if(d.it===it&amp;&amp;g&lt;=3) s+=1000; else if(jobOf(d.it)===jobOf(it)&amp;&amp;g&lt;=2) s+=300; }
+        if(s&lt;bs){ bs=s; best=it; }
+      }
+      c.it=best; set[k]=1; out[k]=view?0:1; uses.set(best,(uses.get(best)||0)+1); if(view) seen.set(best,(seen.get(best)||0)+1);
+    }
+    st.anims=[]; cells.forEach((c,k)=&gt;{ if(c.type==='work'&amp;&amp;c.it.sheet) st.anims.push(k); });
+  }
+  function curatedCells(seed){
+    if(!POOL.length) POOL=items.slice();
+    const R=rng(seed), cells=[], recent=[], RG=3, used=new Uint8Array(LW*LH), keyOf=(i,j)=&gt;(((j%LH)+LH)%LH)*LW+((i%LW)+LW)%LW;
+    const okCell=(i,j)=&gt;!used[keyOf(i,j)];
+    const fits=(i,j,s)=&gt;{ for(let b=0;b&lt;s;b++) for(let a=0;a&lt;s;a++) if(!okCell(i+a,j+b)) return false; return j&gt;=0&amp;&amp;j+s&lt;=LH; };
+    const at=new Map();
+    const pick=(i,j,s)=&gt;{ const ex=new Set(); for(let y=j-1;y&lt;=j+s;y++) for(let x=i-1;x&lt;=i+s;x++){ const v=at.get(keyOf(x,y)); if(v!==undefined) ex.add(v); }
+      const all=[...POOL.keys()], ok=all.filter(k=&gt;!ex.has(k)), fresh=ok.filter(k=&gt;!recent.includes(k)), L=fresh.length?fresh:ok.length?ok:all, idx=L[R()*L.length|0];
+      recent.push(idx); if(recent.length&gt;Math.min(14,POOL.length-3)) recent.shift(); for(let y=0;y&lt;s;y++) for(let x=0;x&lt;s;x++) at.set(keyOf(i+x,j+y),idx); return POOL[idx]; };
+    const place=(i,j,s,group)=&gt;{ for(let b=0;b&lt;s;b++) for(let a=0;a&lt;s;a++) used[keyOf(i+a,j+b)]=1; group.push([i,j,s]);
+      cells.push({i:((i%LW)+LW)%LW,j,s,type:'work',it:pick(i,j,s),lat:90-(j+s/2)*3,lon:-180+(i+s/2)*3,ap:R()*1.6}); };
+    const reserve=g=&gt;{ for(const [i,j,s] of g) for(let b=-1;b&lt;=s;b++) for(let a=-1;a&lt;=s;a++){ const y=j+b; if(y&gt;=0&amp;&amp;y&lt;LH) used[keyOf(i+a,y)]=1; } };
+    for(let rj=0;rj&lt;LH;rj+=RG) for(let ri=0;ri&lt;LW;ri+=RG){
+      if(R()&gt;.95) continue;
+      const g=[];
+      if(SPARSE){
+        const try3=()=&gt;{ for(let t=0;t&lt;24&amp;&amp;!g.length;t++){ const i=ri+1+(R()*(RG-4)|0), j=rj+1+(R()*(RG-4)|0); if(fits(i,j,3)) place(i,j,3,g); } };
+        const try2=()=&gt;{ for(let t=0;t&lt;16&amp;&amp;!g.length;t++){ const i=ri+1+((R()*(RG-3))&amp;~1), j=rj+1+((R()*(RG-3))&amp;~1); if(fits(i,j,2)) place(i,j,2,g); } };
+        const try1=()=&gt;{ for(let t=0;t&lt;16&amp;&amp;!g.length;t++){ const i=ri+1+(R()*(RG-3)|0), j=rj+1+(R()*(RG-2)|0); if(fits(i,j,1)) place(i,j,1,g); } };
+        const k=R(), order=k&lt;.35?[try3,try2,try1]:k&lt;.8?[try2,try3,try1]:[try1,try2,try3];
+        for(const f of order) if(!g.length) f();
+      } else if(R()&lt;.35){
+        for(let t=0;t&lt;12&amp;&amp;!g.length;t++){ const i=ri+1+((R()*(RG-3))&amp;~1), j=rj+1+((R()*(RG-3))&amp;~1); if(fits(i,j,2)) place(i,j,2,g); }
+      } else {
+        let seedC=null; for(let t=0;t&lt;12&amp;&amp;!seedC;t++){ const i=ri+1+(R()*(RG-2)|0), j=rj+1+(R()*(RG-2)|0); if(fits(i,j,1)) seedC=[i,j]; }
+        if(seedC){ place(seedC[0],seedC[1],1,g); const want=SPARSE?2+(R()*2|0):3+(R()*3|0); let big=R()&lt;.5;
+          for(let t=0;t&lt;40&amp;&amp;g.length&lt;want;t++){ const [bi,bj,bs]=g[R()*g.length|0], side=R()*4|0;
+            const s=big?2:1, i=side===0?bi+bs:side===1?bi-s:bi+(R()*bs|0)-(s-1)*(R()&lt;.5?1:0), j=side===2?bj+bs:side===3?bj-s:bj+(R()*bs|0)-(s-1)*(R()&lt;.5?1:0);
+            if(s===2&amp;&amp;(i&amp;1||j&amp;1)) continue; if(fits(i,j,s)){ place(i,j,s,g); if(s===2) big=false; } } } }
+      reserve(g);
+    }
+    return cells;
+  }
+
+  const FM=()=&gt;false;
+  const FK=()=&gt;1440&lt;700?.55:1;
+  const FC=new Proxy({&quot;signal&quot;:&quot;#2E5CFF&quot;,&quot;white&quot;:&quot;#FFFFFF&quot;,&quot;ink&quot;:&quot;#0A0A0A&quot;,&quot;mono&quot;:&quot;\&quot;Geist Mono\&quot;, ui-monospace, \&quot;SF Mono\&quot;, Menlo, monospace&quot;,&quot;sans&quot;:&quot;\&quot;GT Standard L\&quot;, \&quot;GT Standard Trial\&quot;, \&quot;Onest\&quot;, system-ui, sans-serif&quot;,&quot;desk&quot;:{&quot;sizes&quot;:[200,260,420],&quot;gridGap&quot;:32,&quot;pad&quot;:16,&quot;lpad&quot;:8,&quot;plate&quot;:24,&quot;row&quot;:6,&quot;gap&quot;:8,&quot;text&quot;:&quot;var(--fs-text-m)&quot;,&quot;label&quot;:&quot;var(--fs-text-xs)&quot;},&quot;mob&quot;:{&quot;sizes&quot;:[120,190,260],&quot;gridGap&quot;:24,&quot;pad&quot;:12,&quot;lpad&quot;:6,&quot;plate&quot;:16,&quot;row&quot;:6,&quot;gap&quot;:8,&quot;text&quot;:&quot;var(--fs-text-xs)&quot;,&quot;label&quot;:&quot;var(--fs-text-2xs)&quot;}},{get:(o,k)=&gt;{ const v=k in o?o[k]:o[FM()?'mob':'desk'][k], s=FK(); return typeof v==='number'?v*s:Array.isArray(v)?v.map(x=&gt;x*s):v; }});
+  const refOf=it=&gt;String(WORKS.findIndex(w=&gt;w.name===it.name)+1).padStart(4,'0');
+  const jit=(c,k)=&gt;{ const v=Math.sin((c.i+1)*12.9898+(c.j+1)*78.233+k*37.719)*43758.5453; return v-Math.floor(v); };
+  let SZ=null; addEventListener('resize',()=&gt;{ SZ=null; });
+  const sizes=()=&gt;SZ||(SZ=(()=&gt;{ const p=document.createElement('span'); document.body.append(p); const read=(f,t)=&gt;{ p.style.fontSize=f; p.style.letterSpacing=t||'0'; const c=getComputedStyle(p); return [parseFloat(c.fontSize),parseFloat(c.letterSpacing)||0]; };
+    const [text]=read(FC.text), [label,track]=read(FC.label,'var(--tracking-figures)'); p.remove(); const s=FK(); return {text:text*s,label:label*s,track:track*s}; })());
+  const FIT=new Map();
+  function fitText(g,t,room){
+    const k=g.font+'|'+room+'|'+t; if(FIT.has(k)) return FIT.get(k);
+    let out=t;
+    if(g.measureText(t).width&gt;room){ let n=t.length; while(n&gt;1&amp;&amp;g.measureText(t.slice(0,n).trimEnd()+'…').width&gt;room) n--; out=t.slice(0,n).trimEnd()+'…'; }
+    FIT.set(k,out); return out;
+  }
+  function cardText(g,t,x,y,f,color,font,align){ g.font=f+'px '+font; g.fillStyle=color; g.textAlign=align||'left'; g.textBaseline='middle'; g.fillText(t,x,y); }
+  function cardBox(c,x,y,slot){
+    const it=c.it, im=it.img, ar=it.sheet?1:(im.naturalWidth||1)/(im.naturalHeight||1), P=FC.pad;
+    if(window.FDB_ORDER){
+      const G=FC.gridGap, cw=slot-G, top=FC.plate+P+FC.row+FC.gap, ch=slot-G, cx=x+G/2, cy=y+G/2;
+      return {cx,cy,cw,ch,ix:cx+P,iy:cy+top,iw:cw-2*P,ih:ch-top-FC.gap-FC.row-P};
+    }
+    const L=FC.sizes[c.s-1], iw=ar&gt;=1?L:L*ar, ih=ar&gt;=1?L/ar:L, cw=iw+2*P, top=FC.plate+P+FC.row+FC.gap, ch=top+ih+FC.gap+FC.row+P;
+    const cx=x+(slot-cw)*(cw&lt;slot?jit(c,1):.5), cy=y+(slot-ch)*(ch&lt;slot?jit(c,2):.5);
+    return {cx,cy,cw,ch,ix:cx+P,iy:cy+top,iw,ih};
+  }
+  function cardFrame(g,c,x,y,S){
+    const b=cardBox(c,x,y,S), it=c.it, P=FC.pad, fb=b.cy+b.ch-P-FC.row/2, Z=sizes(), F=Z.text, LP=FC.lpad;
+    g.save();
+    g.fillStyle='color(srgb 0.201176 0.201176 0.201176)'; g.fillRect(b.cx,b.cy+FC.plate,b.cw,b.ch-FC.plate); g.strokeStyle=FC.signal; g.lineWidth=1; g.strokeRect(b.cx+.5,b.cy+FC.plate+.5,b.cw-1,b.ch-FC.plate-1);
+    g.font=Z.label+'px '+FC.mono; g.letterSpacing=Z.track+'px'; const W0=WORKS.find(w=&gt;w.name===it.name)||{}, full=W0.label||'', label=g.measureText(full).width+2*LP&lt;=b.cw?full:(W0.short||'');
+    g.fillStyle=FC.signal; g.fillRect(b.cx,b.cy,g.measureText(label).width+2*LP,FC.plate+1); g.textAlign='left'; g.textBaseline='alphabetic'; const m=g.measureText(label); g.fillStyle=FC.white; g.fillText(label,b.cx+LP,b.cy+(FC.plate+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2); g.letterSpacing='0px';
+    cardText(g,(WORKS.find(w=&gt;w.name===it.name)||{}).outputs||'',b.cx+b.cw-P,b.cy+FC.plate+P+FC.row/2,F,'#FFFFFF',FC.sans,'right');
+    g.font=F+'px '+FC.sans; const cap=fitText(g,it.cat,b.cw-2*P-FC.gap-F);
+    cardText(g,cap,b.cx+P,fb,F,'#FFFFFF',FC.sans);
+    cardText(g,'↗',b.cx+b.cw-P,fb,F,'#FFFFFF',FC.mono,'right');
+    g.restore();
+  }
+  function cardImg(g,c,x,y,S,src,sx,sy,sw,sh){
+    if(src.complete===true&amp;&amp;!src.naturalWidth) return;
+    const b=cardBox(c,x,y,S), k=Math.min(b.iw/sw,b.ih/sh), w=sw*k, h=sh*k;
+    g.drawImage(src,sx,sy,sw,sh,b.ix+(b.iw-w)/2,b.iy+(b.ih-h)/2,w,h);
+  }
+  function drawCell(g,c,x,y,sz){
+    const im=c.it.img; cardFrame(g,c,x+1,y+1,sz-2); cardImg(g,c,x+1,y+1,sz-2,im,0,0,im.naturalWidth||1,im.naturalHeight||1);
+  }
+  const CH=4;
+  function renderChunk(s,ci,cj){
+    const {cell,dpr}=s, P=CH*cell, c=document.createElement('canvas'); c.width=c.height=Math.round(P*dpr);
+    const g=c.getContext('2d'), X0=ci*P, Y0=cj*P;
+    g.setTransform(dpr,0,0,dpr,-X0*dpr,-Y0*dpr);
+    g.fillStyle=BG; g.fillRect(X0,Y0,P,P);
+    const fs=cell; g.lineWidth=1;
+    g.strokeStyle=`rgba(${FGC},.05)`; g.beginPath();
+    for(let x=X0;x&lt;X0+P;x+=fs){ g.moveTo(x+.5,Y0); g.lineTo(x+.5,Y0+P); }
+    for(let y=Y0;y&lt;Y0+P;y+=fs){ g.moveTo(X0,y+.5); g.lineTo(X0+P,y+.5); }
+    g.stroke();
+    g.strokeStyle=`rgba(${FGC},.11)`; g.beginPath();
+    for(let i=ci*CH;i&lt;ci*CH+CH;i++) if(i%GM===0){ g.moveTo(i*cell+.5,Y0); g.lineTo(i*cell+.5,Y0+P); }
+    for(let j=cj*CH;j&lt;cj*CH+CH;j++) if(j%GM===0){ g.moveTo(X0,j*cell+.5); g.lineTo(X0+P,j*cell+.5); }
+    g.stroke();
+    for(const [k,dx] of (s.byChunk[cj*s.NCX+ci]||[])){ const c2=s.cells[k]; drawCell(g,c2,(c2.i+dx)*cell,c2.j*cell,c2.s*cell); }
+    return c;
+  }
+  function chunkAt(s,ci,cj){
+    const k=cj*s.NCX+ci; let c=s.cache.get(k);
+    if(c){ s.cache.delete(k); s.cache.set(k,c); return c; }
+    c=renderChunk(s,ci,cj); s.cache.set(k,c);
+    if(s.cache.size&gt;s.cap) s.cache.delete(s.cache.keys().next().value);
+    return c;
+  }
+  function buildAtlas(){
+    const v=$('v-atlas'); v.innerHTML='';
+    const {cv,g}=setupCanvas(v);
+    const cell=Math.max(16,Math.round((1440&lt;700?SIZE*.4:150)/4)*4), dpr=Math.min(2,window.devicePixelRatio||1,Math.sqrt(2.4e7/(W*H)));
+    const st={cv,g,cell,dpr,TW:LW*cell,TH:LH*cell,ox:W/2-LW*cell/2,oy:-LH*cell*.02,cells:curatedCells(83),t:0,hov:null,moved:0,
+      NCX:LW/CH,NCY:LH/CH,cache:new Map(),v:16,z:1};
+    st.byChunk=[]; st.lut=new Int32Array(LW*LH).fill(-1);
+    st.cells.forEach((c,k)=&gt;{
+      for(let cj=Math.max(0,Math.floor((c.j-1)/CH)); cj&lt;=Math.min(st.NCY-1,Math.floor((c.j+c.s)/CH)); cj++) for(let ci=Math.floor((c.i-1)/CH); ci&lt;=Math.floor((c.i+c.s)/CH); ci++){
+        const ck=cj*st.NCX+((ci%st.NCX)+st.NCX)%st.NCX; (st.byChunk[ck]=st.byChunk[ck]||[]).push([k, ci&gt;=st.NCX?-LW:ci&lt;0?LW:0]); }
+      if(c.type==='work') for(let b=0;b&lt;c.s;b++) for(let a=0;a&lt;c.s;a++) st.lut[(c.j+b)*LW+(c.i+a)%LW]=k; });
+    st.anims=[]; st.cells.forEach((c,k)=&gt;{ if(c.type==='work'&amp;&amp;c.it.sheet) st.anims.push(k); });
+    st.dx=0; st.dy=-1; st.fx=0; st.fy=0; st.drag=false;
+    st.cap=Math.max(30,Math.floor(120e6/(4*Math.pow(CH*cell*dpr,2))));
+    { const occ=new Float32Array(LW*LH); for(const c of st.cells) for(let b=0;b&lt;c.s;b++) for(let a=0;a&lt;c.s;a++) occ[(c.j+b)*LW+((c.i+a)%LW)]=c.s;
+      const vw=Math.ceil(W/cell), vh=Math.ceil(H/cell); let best=-1e9, bc=[LW/2,LH/2];
+      for(let cy=Math.ceil(vh/2);cy&lt;LH-vh/2;cy++) for(let cx=0;cx&lt;LW;cx+=1){ let works=0, tr=0, bl=0;
+        for(let y=cy-(vh&gt;&gt;1);y&lt;cy+(vh&gt;&gt;1);y++) for(let x=cx-(vw&gt;&gt;1);x&lt;cx+(vw&gt;&gt;1);x++){ const i=((x%LW)+LW)%LW, inTitle=x&lt;cx-(vw&gt;&gt;1)+Math.ceil(800/cell)&amp;&amp;y&gt;=cy+(vh&gt;&gt;1)-Math.ceil(440/cell); works+=occ[y*LW+i]*(inTitle?-1.5:1); if(FF(90-(y+.5)*3,-180+(i+.5)*3)&lt;=FTH){ const rx=x-cx, ry=y-cy; if(rx&gt;0&amp;&amp;ry&lt;0) tr++; else if(rx&lt;0&amp;&amp;ry&gt;=0) bl+=2; else bl++; } }
+        const q=(vw&gt;&gt;1)*(vh&gt;&gt;1), sc=(tr/q&lt;.15?-1e6:0)+works-Math.abs(tr/q-.3)*50-bl/q*80;   if(sc&gt;best){ best=sc; bc=[cx,cy]; } }
+      st.ox=W/2-bc[0]*cell; st.oy=H/2-bc[1]*cell; }
+    fdbAssign(st); st.fdbAssign=()=&gt;{ fdbAssign(st); st.cache.clear(); }; S.atlas=st; window.FDB_ATLAS=st; mapPointer(cv,st);
+    let lx=0, ly=0, lt=0, vx=0, vy=0;
+    cv.addEventListener('pointerdown',e=&gt;{ st.pick=st.hov; st.drag=true; st.moved=0; st.fx=st.fy=0; vx=vy=0; lx=e.clientX; ly=e.clientY; lt=performance.now(); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove',e=&gt;{ if(!st.drag) return;
+      const now=performance.now(), ddx=e.clientX-lx, ddy=e.clientY-ly, dtm=Math.max(1,now-lt);
+      st.ox+=ddx; st.oy+=ddy; st.moved+=Math.abs(ddx)+Math.abs(ddy);
+      vx=vx*.6+ddx/dtm*.4; vy=vy*.6+ddy/dtm*.4; lx=e.clientX; ly=e.clientY; lt=now; });
+    const up=()=&gt;{ if(!st.drag) return; st.drag=false;
+      if(performance.now()-lt&gt;120){ vx=vy=0; }
+      const sp=Math.hypot(vx,vy);
+      if(sp&gt;.08){ st.dx=vx/sp; st.dy=vy/sp; st.fx=clamp(vx*1000,-3000,3000); st.fy=clamp(vy*1000,-3000,3000); } };
+    cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    const t=document.createElement('div'); t.className='otitle';
+    t.innerHTML='&lt;div class=&quot;tw&quot;&gt;&lt;h1&gt;&lt;span&gt;Deconstructing&lt;/span&gt;&lt;span&gt;Real World Creativity.&lt;/span&gt;&lt;/h1&gt;'
+      +'&lt;p class=&quot;lede&quot;&gt;Exploring the frontier of AI design capabilities through real client briefs from Contra’s marketplace, golden designs and model comparisons.&lt;/p&gt;&lt;/div&gt;';
+    v.append(t);
+  }
+  const INTRO=2.2;
+  function tickAtlas(dt){
+    const s=S.atlas; if(!s) return; s.t+=dt;
+    s.v=48; s.dx=Math.sin(s.t*.06)*.45; s.dy=Math.sqrt(1-s.dx*s.dx);
+    if(!s.drag){ const k=Math.exp(-dt*5); s.ox+=(s.dx*s.v+s.fx)*dt; s.oy+=(s.dy*s.v+s.fy)*dt; s.fx*=k; s.fy*=k; }
+    const g=s.g, dpr=s.dpr, sc=s.z, cell=s.cell*sc, TW=LW*cell, TH=LH*cell, wrap=(v,T)=&gt;((v%T)+T)%T;
+    const ox=Math.floor(s.ox), oy=Math.floor(s.oy); s.cv.style.transform=`translate3d(${s.ox-ox}px,${s.oy-oy}px,0)`;
+    const copies=(v,T,lim,m)=&gt;{ const out=[]; for(let k=-1;k&lt;=Math.ceil(lim/T)+1;k++){ const q=v+k*T; if(q&gt;-m&amp;&amp;q&lt;lim+m) out.push(q); } return out; };
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    if(s.t&lt;INTRO){
+      g.save(); g.translate(ox,oy);
+      const fs=cell; g.strokeStyle=`rgba(${FGC},.05)`; g.lineWidth=1; g.beginPath();
+      for(let x=Math.floor(-ox/fs)*fs;x&lt;W-ox;x+=fs){ g.moveTo(x+.5,-oy); g.lineTo(x+.5,H-oy); }
+      for(let y=Math.floor(-oy/fs)*fs;y&lt;H-oy;y+=fs){ g.moveTo(-ox,y+.5); g.lineTo(W-ox,y+.5); }
+      g.stroke(); g.restore();
+      for(const c of s.cells){
+        const a=clamp((s.t-c.ap)/.35,0,1); if(a&lt;=0) continue;
+        const sz=c.s*cell, bx=wrap(ox+c.i*cell,TW), by=wrap(oy+c.j*cell,TH);
+        g.globalAlpha=a;
+        for(const x of copies(bx,TW,W,sz+2)) for(const y of copies(by,TH,H,sz+2)){
+          g.save(); g.translate(x-c.i*cell,y-c.j*cell); drawCell(g,c,c.i*cell,c.j*cell,sz); g.restore(); }
+      }
+      g.globalAlpha=1;
+    } else {
+      const P=CH*cell;
+      g.setTransform(1,0,0,1,0,0);
+      const x0=Math.floor(-wrap(ox,TW)/P)-1, y0=Math.floor(-wrap(oy,TH)/P)-1;
+      for(let cj=y0;cj*P+wrap(oy,TH)&lt;H+P;cj++) for(let ci=x0;ci*P+wrap(ox,TW)&lt;W+P;ci++){
+        const sx=wrap(ox,TW)+ci*P, sy=wrap(oy,TH)+cj*P; if(sx+P&lt;0||sy+P&lt;0||sx&gt;W||sy&gt;H) continue;
+        const cc=chunkAt(s,((ci%s.NCX)+s.NCX)%s.NCX,((cj%s.NCY)+s.NCY)%s.NCY);
+        g.drawImage(cc,Math.round(sx*dpr),Math.round(sy*dpr));
+      }
+    }
+    g.setTransform(dpr,0,0,dpr,0,0);
+    for(const k of s.anims){
+      const c=s.cells[k], it=c.it, sz=c.s*cell, a=s.t&gt;=INTRO?1:clamp((s.t-c.ap)/.35,0,1); if(a&lt;=0) continue;
+      const bx=wrap(ox+c.i*cell,TW), by=wrap(oy+c.j*cell,TH);
+      const f=Math.floor(performance.now()/100+k*7)%it.frames, sx=(f%8)*240, sy=Math.floor(f/8)*240;
+      g.globalAlpha=a;
+      for(const x of copies(bx,TW,W,sz+2)) for(const y of copies(by,TH,H,sz+2)) cardImg(g,c,x+1,y+1,sz-2,it.sheet,sx,sy,240,240);
+    }
+    g.globalAlpha=1;
+    let best=null;
+    if(mpos &amp;&amp; !s.drag){
+      const wx=wrap(mpos.x-ox,TW), wy=wrap(mpos.y-oy,TH), k=s.lut[Math.floor(wy/cell)*LW+Math.floor(wx/cell)];
+      if(k&gt;=0){ const c=s.cells[k], x=mpos.x-(wx-c.i*cell), y=mpos.y-(wy-c.j*cell); if(s.t&gt;=INTRO || s.t&gt;c.ap+.35) best={c,k,x,y,sz:c.s*cell}; }
+    }
+    s.hov=best?best.c:null;
+    if(false){
+      if(s.hk!==best.k){ s.hk=best.k; s.lift=0; }
+      s.lift+=(1-s.lift)*Math.min(1,dt*14);
+      const L=s.lift, sz=best.sz*(1+.08*L), cx=best.x+best.sz/2, cy=best.y+best.sz/2-3*L, x0=cx-sz/2, y0=cy-sz/2, it=best.c.it;
+      g.save(); g.shadowColor=`rgba(${FGC},${.25*L})`; g.shadowBlur=18; g.shadowOffsetY=6*L;
+      cardFrame(g,best.c,best.x,best.y-3*L,best.sz); g.restore();
+      if(it.sheet){ const f=Math.floor(performance.now()/100+best.k*7)%it.frames; cardImg(g,best.c,best.x,best.y-3*L,best.sz,it.sheet,(f%8)*240,Math.floor(f/8)*240,240,240); }
+      else cardImg(g,best.c,best.x,best.y-3*L,best.sz,it.img,0,0,it.img.naturalWidth||1,it.img.naturalHeight||1);
+      tileTip(best.c,cx,cy,sz+8); s.cv.style.cursor='pointer'; }
+    else s.cv.style.cursor=best?'pointer':s.drag?'grabbing':'grab';
+  }
+
+  let ft;
+  function flash(msg){ toast.textContent=msg; toast.classList.add('on'); clearTimeout(ft); ft=setTimeout(()=&gt;toast.classList.remove('on'),1600); }
+
+  const main=$('main'), tip=$('tip'), toast=$('toast');
+
+  let last=performance.now();
+  function loop(now){
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    if(!(window.fdbAtlasPaused||parent.fdbAtlasPaused)||!S.atlas||S.atlas.t&lt;1) tickAtlas(reduced?0:dt);
+    requestAnimationFrame(loop);
+  }
+  function measure(){ const r=main.getBoundingClientRect(); W=Math.round(r.width); H=Math.round(r.height); }
+  let rz,lw=0,lh=0,ready=false;
+  new ResizeObserver(()=&gt;{ if(!ready) return; const r=main.getBoundingClientRect(); if(Math.round(r.width)===lw&amp;&amp;Math.round(r.height)===lh) return; lw=Math.round(r.width); lh=Math.round(r.height); if(!items.length) return; clearTimeout(rz); rz=setTimeout(()=&gt;{ measure(); buildAtlas(); },150); }).observe(main);
+
+  const fontReady=document.fonts&amp;&amp;document.fonts.load?Promise.race([Promise.all([document.fonts.load('700 40px Onest'),document.fonts.load('500 40px &quot;Bodoni Moda&quot;')]),new Promise(r=&gt;setTimeout(r,1500))]):Promise.resolve();
+  Promise.all([fontReady,makeItems()]).then(()=&gt;{ ready=true; clearTimeout(rz); measure(); lw=W; lh=H; buildAtlas(); requestAnimationFrame(loop); });
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div>
+<script>
+  // The page that holds this frame has the data already: use it rather than download and parse it again (half a megabyte).
+  try { if (parent !== window && parent.FDB_OURS) window.FDB_OURS = parent.FDB_OURS; } catch (e) {}
+  if (!window.FDB_OURS) document.write('<script src="https://frontierdesign.contralabs.com/frontierdesign/data/fdb.js?h=beb76448be"><\/script>');
+</script><script src="https://frontierdesign.contralabs.com/frontierdesign/data/fdb.js?h=beb76448be"></script>
+<script src="https://frontierdesign.contralabs.com/frontierdesign/js/data.js?h=8fd7b863ef"></script>
+<script src="https://frontierdesign.contralabs.com/frontierdesign/js/atlas.js?h=391afa47dc"></script>
+<script>
+(() => {
+  const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const f = document.querySelector('.tilt iframe');
+  const resolve = v => { const p = document.createElement('i'); p.style.color = v; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; };
+  const card = resolve('color-mix(in srgb, var(--grey-1) 70%, var(--black))');
+  FDBAtlas.source({
+    gridGap: parseFloat(cssVar('--space-32')),
+    bg: cssVar('--black'),
+    fg: cssVar('--white'),
+    head: '<style>.otitle,#tip,#toast{display:none!important}.mapcv{touch-action:pan-y!important}body::before{content:"";position:fixed;z-index:7;left:0;right:0;top:0;height:35%;background:linear-gradient(var(--bg) 20%,transparent);pointer-events:none}</style>',
+    edits: [
+      ["    if(best){\n      if(s.hk!==best.k){ s.hk=best.k; s.lift=0; }", "    if(false){\n      if(s.hk!==best.k){ s.hk=best.k; s.lift=0; }"],
+      ["else { s.hk=-1; s.lift=0; if(mpos) tip.classList.remove('on'); s.cv.style.cursor=s.drag?'grabbing':'grab'; }", "else s.cv.style.cursor=best?'pointer':s.drag?'grabbing':'grab';"],
+      ["cv.addEventListener('pointerdown',e=>{ st.drag=true;", "cv.addEventListener('pointerdown',e=>{ st.pick=st.hov; st.drag=true;"],
+      ["if(st.hov && st.hov.it && !st.moved) flash(`Opens ${st.hov.it.name}`)", 'if(st.pick && st.pick.it && st.moved<6) window.top.postMessage({fdbOpen: st.pick.it.name}, self.origin)'],
+      [/Math\.min\(2,window\.devicePixelRatio\|\|1\)/g, 'Math.min(2,window.devicePixelRatio||1,Math.sqrt(2.4e7/(W*H)))'],
+      ['const ox=Math.round(s.ox*dpr)/dpr, oy=Math.round(s.oy*dpr)/dpr;', 'const ox=Math.floor(s.ox), oy=Math.floor(s.oy); s.cv.style.transform=`translate3d(${s.ox-ox}px,${s.oy-oy}px,0)`;'],
+      ['(W<700?SIZE*.45:SIZE)', `(${top.innerWidth}<700?SIZE*.4:150)`],
+      ['const FM=()=>W<700', 'const FM=()=>false'],
+      ['const FK=()=>1', `const FK=()=>${top.innerWidth}<700?.55:1`],
+      ['g.fillStyle=FC.white; g.fillRect(b.cx,b.cy+FC.plate', `g.fillStyle='${card}'; g.fillRect(b.cx,b.cy+FC.plate`],
+      [/FC\.ink,FC\.(sans|mono)/g, `'${cssVar('--white')}',FC.$1`],
+      ['s.v+=((s.hov?3:16)-s.v)*Math.min(1,dt*4);', 's.v=48; s.dx=Math.sin(s.t*.06)*.45; s.dy=Math.sqrt(1-s.dx*s.dx);'],
+    ],
+  }).then(doc => { f.srcdoc = doc; });
+  let seen = null;
+  const keepGrid = () => {
+    const w = f.contentWindow, A = w?.FDB_ATLAS;
+    if (A && A !== seen) { seen = A; FDBAtlas.setView(w, true, A.cells, 4); }
+    if (seen && window.fdbAtlasPaused) { setTimeout(keepGrid, 500); return; }
+    requestAnimationFrame(keepGrid);
+  };
+  keepGrid();
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;c18b668d9a38446fb6bdca8d0ae312b2&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

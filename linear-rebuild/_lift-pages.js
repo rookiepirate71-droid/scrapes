@@ -12,7 +12,7 @@ for (const name of PAGES) {
   if (!fs.existsSync(f)) { console.log(name, "MISSING DOM"); continue; }
   const h = fs.readFileSync(f, "utf8");
   const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || name;
-  const st = h.indexOf('<div style="isolation:isolate');
+  let st = h.indexOf('<div style="isolation:isolate'); if(st<0){const i=h.indexOf('isolation: isolate');st=i<0?-1:h.lastIndexOf('<div',i);}
   if (st < 0) { console.log(name, "NO ISOLATION DIV"); continue; }
   let fe = h.indexOf("</footer>", st);
   let sp = h.indexOf('data-sprite-set', fe > 0 ? fe : st);
