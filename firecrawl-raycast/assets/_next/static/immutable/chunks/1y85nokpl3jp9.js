@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="1326146d-a31d-daea-7d77-9cb969823356")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,430907,e=>{"use strict";var o=e.i(843476),t=e.i(348978);e.s(["default",0,function(){return(0,o.jsx)(t.f,{href:"https://developers.raycast.com",onClick:()=>parent.window.open("https://developers.raycast.com"),children:"Join developer program"})}])}]);
+
+//# debugId=1326146d-a31d-daea-7d77-9cb969823356
