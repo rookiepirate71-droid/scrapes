@@ -1,0 +1,1 @@
+:root[data-peel-transition]::view-transition-old(root){mix-blend-mode:normal;animation:none}:root[data-peel-transition]::view-transition-new(root){mix-blend-mode:normal;animation:none}:root[data-peel-transition]::view-transition-new(root){clip-path:inset(0 0 0 100%)}
