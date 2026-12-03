@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="58ad1815-79f4-3f69-4bd4-7b1edd6f6d6a")}catch(e){}}();
+(globalThis["TURBOPACK_remote_chunk_loading_global_vercel-marketing"]||(globalThis["TURBOPACK_remote_chunk_loading_global_vercel-marketing"]=[])).push(["object"==typeof document?document.currentScript:void 0,81267,a=>{"use strict";var b=a.i(8457307);a.i(3463022),a.s(["UnknownConvertedNodeComponent",0,a=>{let{data:c}=a;return(0,b.jsxs)("div",{children:["Unknown converted Slate node: ",(0,b.jsx)("strong",{children:c?.nodeType})]})}])},5477482,a=>{a.v(b=>Promise.all(["static/immutable/chunks/2xehh545zlgo-.js"].map(b=>a.l(b))).then(()=>b(5123970)))}]);
+
+//# debugId=58ad1815-79f4-3f69-4bd4-7b1edd6f6d6a
+//# sourceMappingURL=0iq5i6dsf78-8.js.map
