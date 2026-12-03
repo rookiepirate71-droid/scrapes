@@ -1,0 +1,1 @@
+import{hi as e}from"./index-CiR8uYw9.js?dpl=dpl_BventAZFrf621XW89Bu9nGboqkDb";var t=e(`Check2Icon`,[[`path`,{d:`M2.75 9.5L6.5 13.25L15.25 4.5`,stroke:`currentColor`}]],`outlined`);export{t};
