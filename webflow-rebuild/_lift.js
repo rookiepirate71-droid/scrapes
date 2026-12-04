@@ -9,6 +9,15 @@ const HOSTS = [
   "cdn.prod.website-files.com", "uploads-ssl.webflow.com", "cdn.jsdelivr.net",
   "fonts.gstatic.com", "d3e54v103j8qbb.cloudfront.net", "dhygzobemt712.cloudfront.net",
 ];
+// keep <script> blocks verbatim (prod URLs -> live hydration/animation);
+// stash them out before URL rewriting so their contents/attrs are untouched.
+const stashScripts = (t, stash) => t.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>|<script\b[^>]*\/>/g, (m) => {
+  stash.push(m);
+  return "<!--__SCRIPT" + (stash.length - 1) + "__-->";
+});
+const restoreScripts = (t, stash) => t.replace(/<!--__SCRIPT(\d+)__-->/g, (m, i) => stash[+i]);
+const fixScriptSrcs = (t) => t.replace(/(<script\b[^>]*?\ssrc=")([^"]+)(")/g, (m,a,u,c) => a + rewrite(u) + c);
+
 const rewrite = (h) => {
   for (const host of HOSTS) {
     h = h.split(`https://${host}`).join(`/assets/${host}`);
@@ -31,8 +40,6 @@ for (const f of pages) {
   const htmlTag = (h.match(/<html[^>]*>/) || ["<html>"])[0];
   const hs = h.indexOf("<head"), he = h.indexOf("</head>");
   let head = h.slice(h.indexOf(">", hs) + 1, he);
-  head = head.replace(/<script[\s\S]*?<\/script>/g, "");
-  head = head.replace(/<script[^>]*\/>/g, "");
   // strip integrity/crossorigin on local css (bytes identical anyway, but crossorigin blocks same-origin? keep simple)
   head = head.replace(/ integrity="[^"]*"/g, "");
   if (!/name="viewport"/.test(head)) head = `<meta name="viewport" content="width=device-width, initial-scale=1">` + head;
@@ -43,8 +50,6 @@ for (const f of pages) {
 
   const bi = h.indexOf("<body"), ei = h.lastIndexOf("</body>");
   let body = h.slice(bi, ei);
-  body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "");
-  body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*\/>/g, "");
   body = rewrite(body);
 
   const out = `<!DOCTYPE html>\n${htmlTag}\n<head>${head}</head>\n${body}\n</body>\n</html>`;

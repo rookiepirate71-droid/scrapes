@@ -34,6 +34,18 @@ const rw = (u) => {
   } catch (e) { return u; }
 };
 
+
+
+
+// keep <script> blocks verbatim (prod URLs -> live hydration/animation);
+// stash them out before URL rewriting so their contents/attrs are untouched.
+const stashScripts = (t, stash) => t.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>|<script\b[^>]*\/>/g, (m) => {
+  stash.push(m);
+  return "\u0000SCRIPT" + (stash.length - 1) + "\u0000";
+});
+const restoreScripts = (t, stash) => t.replace(/\u0000SCRIPT(\d+)\u0000/g, (m, i) => stash[+i]);
+const fixScriptSrcs = (t) => t.replace(/(<script[^>]*?\ssrc=")([^"]+)(")/g, (m,a,u,c) => a + rw(u) + c);
+
 const rewrite = (t) => {
   // absolute http(s) urls
   t = t.replace(/https?:\/\/[^\s"'`()\\<>)]+/g, (m) => {
@@ -68,8 +80,6 @@ for (const f of pages) {
   const htmlTag = (h.match(/<html[^>]*>/) || ["<html>"])[0];
   const hs = h.indexOf("<head"), he = h.indexOf("</head>");
   let head = h.slice(h.indexOf(">", hs) + 1, he);
-  head = head.replace(/<script[\s\S]*?<\/script>/g, "");
-  head = head.replace(/<script[^>]*\/>/g, "");
   if (!/name="viewport"/.test(head)) head = `<meta name="viewport" content="width=device-width, initial-scale=1">` + head;
   const title = (h.match(/<title[^>]*>([^<]*)<\/title>/) || [, name])[1];
   if (!/<title/.test(head)) head = `<title>${title}</title>` + head;
@@ -79,8 +89,15 @@ for (const f of pages) {
   body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "");
   body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*\/>/g, "");
 
+  const stash=[];
+  head = stashScripts(head, stash);
+  body = stashScripts(body, stash);
   head = rewrite(head);
   body = rewrite(body);
+  head = restoreScripts(head, stash);
+  body = restoreScripts(body, stash);
+  head = fixScriptSrcs(head);
+  body = fixScriptSrcs(body);
   head += `\n<style>html,body{overflow-x:clip}</style>`;
 
   const out = `<!DOCTYPE html>\n${htmlTag}\n<head>${head}</head>\n${body}\n</body>\n</html>`;
