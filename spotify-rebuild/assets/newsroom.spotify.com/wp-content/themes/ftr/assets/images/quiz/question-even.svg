@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="768" viewBox="0 0 1024 768">
+    <defs>
+        <linearGradient id="b" x1="72.054%" x2="25.083%" y1="-20.015%" y2="162.208%">
+            <stop offset="0%" stop-color="#F037A5"/>
+            <stop offset="100%" stop-color="#FAE62D"/>
+        </linearGradient>
+        <path id="a" d="M659.233 0L490.786 293.94 597.509 0H483.503l-28.171 74.359L260.934 0h-39.949L0 575.378V768h763.251l260.75-527.173V1.123z"/>
+    </defs>
+    <use fill="url(#b)" fill-rule="evenodd" xlink:href="#a"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg width="856" height="441" viewBox="0 0 856 441" fill="none" xmlns="http://www.w3.org/2000/svg" class="lines">
+<line x1="0.5" y1="221" x2="0.49999" y2="440.143" stroke="black"/>
+<line y1="-0.5" x2="215.276" y2="-0.5" transform="matrix(0.181162 0.983453 -0.98762 0.156868 17 221)" stroke="black"/>
+<line y1="-0.5" x2="235.44" y2="-0.5" transform="matrix(0.437479 0.899229 -0.922151 0.38683 27 221)" stroke="black"/>
+<line y1="-0.5" x2="265.485" y2="-0.5" transform="matrix(0.659171 0.751993 -0.797768 0.602964 43 224.715)" stroke="black"/>
+<line x1="187.43" y1="0.25533" x2="89.4298" y2="165.255" stroke="black"/>
+<line x1="638.886" y1="151.045" x2="560.471" y2="229.46" stroke="black"/>
+<line x1="428.943" y1="210.862" x2="215.006" y2="213.5" stroke="black"/>
+<path d="M312.287 212.649C350.043 293.968 453.628 300.745 500.096 212.649" stroke="black"/>
+<line x1="855.41" y1="210.286" x2="755.113" y2="354.275" stroke="black"/>
+</svg>
