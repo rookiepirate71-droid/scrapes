@@ -1,25 +1,45 @@
-// static server for notion rebuild
-// /_next/* -> firecrawl-notion/assets/_next/*
+// static server for uber rebuild
 const http=require("http"),fs=require("fs"),path=require("path");
-const ROOT=__dirname, CDN="C:/Users/pvish/scrapes/firecrawl-notion/assets";
-const MIME={".html":"text/html",".css":"text/css",".js":"text/javascript",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".woff2":"font/woff2",".woff":"font/woff",".json":"application/json",".ico":"image/x-icon",".avif":"image/avif",".jpg":"image/jpeg",".jpeg":"image/jpeg",".gif":"image/gif",".mp4":"video/mp4",".wasm":"application/wasm"};
-http.createServer(async(req,res)=>{
- let p=decodeURIComponent(req.url.split("?")[0]);
- if(p==="/")p="/index.html";
- if(p==="/_next/image"){
-  try{const u=new URL(req.url,"http://x").searchParams.get("url")||"";
-   let t=u.startsWith("http")?u:(u.startsWith("/")?"https://www.notion.com"+u:null);
-   if(t){const r=await fetch(t,{signal:AbortSignal.timeout(20000)});
-    res.writeHead(r.status,{"content-type":r.headers.get("content-type")||"image/png"});
-    return res.end(Buffer.from(await r.arrayBuffer()))}}catch(e){}
-  res.writeHead(502);return res.end()
+const ROOT=__dirname, CDN=path.join(__dirname,"assets");
+const MIME={".html":"text/html",".css":"text/css",".js":"text/javascript",".mjs":"text/javascript",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".avif":"image/avif",".gif":"image/gif",".ico":"image/x-icon",".woff":"font/woff",".woff2":"font/woff2",".ttf":"font/ttf",".otf":"font/otf",".json":"application/json",".mp4":"video/mp4",".webm":"video/webm",".wasm":"application/wasm",".map":"application/json",".eot":"application/vnd.ms-fontobject"};
+const send=(res,f)=>{let ct=MIME[path.extname(f.split("?")[0]).toLowerCase()]||"application/octet-stream";res.writeHead(200,{"content-type":ct});fs.createReadStream(f).pipe(res)};
+http.createServer((req,res)=>{
+ let raw=decodeURIComponent(req.url.split("?")[0]);
+ let rawEnc=req.url.split("?")[0];
+ if(raw==="/")raw="/index.html";
+ let f=path.join(ROOT,raw);
+ if(!fs.existsSync(f)&&!raw.endsWith("/")){const alt=[f+".html",path.join(f,"index.html")];for(const a of alt){if(fs.existsSync(a)&&!fs.statSync(a).isDirectory()){f=a;break}}}
+ if(fs.existsSync(f)&&!fs.statSync(f).isDirectory())return send(res,f);
+ if(raw.startsWith("/front-static/")){
+   for(const h of ["www.notion.com","notion.com","app.notion.com","d34r8q7sht0t9k.cloudfront.net"]){
+     for(const r of [raw,rawEnc].filter(Boolean)){
+       const g=path.join(CDN,h,r);
+       if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())return send(res,g);
+     }
+   }
  }
- let f;
- if(p.startsWith("/_next/"))f=path.join(CDN,p.slice(1));
- else if(p.startsWith("/front-static/")||p.startsWith("/media/")||p.startsWith("/images/"))f=path.join(CDN,p.slice(1));
- else {f=path.join(ROOT,p);
-  if(!fs.existsSync(f)&&!p.endsWith("/")){const alt=[f+".html",path.join(f,"index.html")];for(const a of alt){if(fs.existsSync(a)){f=a;break}}}}
- if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end("404 "+p)}
- res.writeHead(200,{"content-type":MIME[path.extname(f).toLowerCase()]||"application/octet-stream"});
- fs.createReadStream(f).pipe(res);
-}).listen(8432,()=>console.log("notion rebuild on http://localhost:8432"));
+ if(raw.startsWith("/_next/")){
+   try{
+     const nu0=new URL(req.url,"http://localhost");
+     if(nu0.pathname==="/_next/image"){
+       const inner=decodeURIComponent(nu0.searchParams.get("url")||"");
+       const ni=new URL(inner.startsWith("/")?"https://www.notion.com"+inner:inner);
+       const g=path.join(CDN,ni.host,ni.pathname.split("?")[0]);
+       if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())return send(res,g);
+     }
+   }catch(e){}
+   for(const h of ["www.notion.com","notion.com","app.notion.com","d34r8q7sht0t9k.cloudfront.net"]){
+     for(const r of [raw,rawEnc].filter(Boolean)){
+       const g=path.join(CDN,h,r);
+       if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())return send(res,g);
+     }
+   }
+ }
+ if(raw.startsWith("/assets/")||rawEnc.startsWith("/assets/")){
+   for(const r of [raw.startsWith("/assets/")?raw.slice(8):null, rawEnc.startsWith("/assets/")?rawEnc.slice(8):null].filter(Boolean)){
+     const g=path.join(CDN,r);
+     if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())return send(res,g);
+   }
+ }
+ res.writeHead(404);res.end("404 "+raw);
+}).listen(8510,()=>console.log("notion rebuild on http://localhost:8510"));
