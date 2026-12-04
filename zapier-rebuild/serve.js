@@ -1,21 +1,32 @@
 // static server for zapier rebuild
 const http=require("http"),fs=require("fs"),path=require("path");
-const ROOT=__dirname, CDN="C:/Users/pvish/scrapes/firecrawl-zapier/assets";
-const MIME={".html":"text/html",".css":"text/css",".js":"text/javascript",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".woff":"font/woff",".woff2":"font/woff2",".ttf":"font/ttf",".otf":"font/otf",".json":"application/json",".ico":"image/x-icon",".avif":"image/avif",".jpg":"image/jpeg",".jpeg":"image/jpeg",".gif":"image/gif",".mp4":"video/mp4",".webm":"video/webm",".wasm":"application/wasm",".map":"application/json",".eot":"application/vnd.ms-fontobject"};
+const ROOT=__dirname, CDN=path.join(__dirname,"assets");
+const MIME={".html":"text/html",".css":"text/css",".js":"text/javascript",".mjs":"text/javascript",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".avif":"image/avif",".gif":"image/gif",".ico":"image/x-icon",".woff":"font/woff",".woff2":"font/woff2",".ttf":"font/ttf",".otf":"font/otf",".json":"application/json",".mp4":"video/mp4",".webm":"video/webm",".wasm":"application/wasm",".map":"application/json",".eot":"application/vnd.ms-fontobject"};
+const send=(res,f)=>{let ct=MIME[path.extname(f.split("?")[0]).toLowerCase()]||"application/octet-stream";res.writeHead(200,{"content-type":ct});fs.createReadStream(f).pipe(res)};
 http.createServer((req,res)=>{
- let p=decodeURIComponent(req.url.split("?")[0]);
- if(p==="/")p="/index.html";
- const q=req.url.split("?")[1]||"";
- if(p.startsWith("/_next/image")){
-  const m=q.match(/url=([^&]+)/);
-  if(m){let u=decodeURIComponent(m[1]);
-   if(/^https?:/.test(u)){fetch(u,{signal:AbortSignal.timeout(20000)}).then(async r=>{if(!r.ok){res.writeHead(404);return res.end()}res.writeHead(200,{"content-type":r.headers.get("content-type")||"image/webp"});res.end(Buffer.from(await r.arrayBuffer()));}).catch(()=>{if(!res.headersSent)res.writeHead(502);res.end()});return;}
-   if(!u.startsWith("/"))u="/"+u;const g=path.join(CDN,u.slice(1));if(fs.existsSync(g)){p=u;}}
+ // /assets/<host>/_next/image?url=<encoded> -> serve the decoded asset locally
+ if(req.url.includes("/_next/image")){
+   try{
+     const qs=new URL(req.url,"http://x").searchParams;
+     const u=qs.get("url")||"";
+     const nu=new URL(u);
+     const rel=nu.host+nu.pathname.split("?")[0];
+     const g=path.join(CDN,rel);
+     if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())return send(res,g);
+     res.writeHead(404);return res.end("404 img "+rel);
+   }catch(e){res.writeHead(404);return res.end("404 img")}
  }
- let f=path.join(ROOT,p);
- if(!fs.existsSync(f)&&!p.endsWith("/")){const alt=[f+".html",path.join(f,"index.html")];for(const a of alt){if(fs.existsSync(a)){f=a;break}}}
- if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){const g=path.join(CDN,p.slice(1));if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())f=g;}
- if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end("404 "+p)}
- res.writeHead(200,{"content-type":MIME[path.extname(f).toLowerCase()]||"application/octet-stream"});
- fs.createReadStream(f).pipe(res);
-}).listen(8466,()=>console.log("zapier rebuild on http://localhost:8466"));
+ let raw=decodeURIComponent(req.url.split("?")[0]);
+ let rawEnc=req.url.split("?")[0];
+ if(raw==="/")raw="/index.html";
+ let f=path.join(ROOT,raw);
+ if(!fs.existsSync(f)&&!raw.endsWith("/")){const alt=[f+".html",path.join(f,"index.html")];for(const a of alt){if(fs.existsSync(a)&&!fs.statSync(a).isDirectory()){f=a;break}}}
+ if(fs.existsSync(f)&&!fs.statSync(f).isDirectory())return send(res,f);
+ if(raw.startsWith("/assets/")||rawEnc.startsWith("/assets/")){
+   for(const r of [raw.startsWith("/assets/")?raw.slice(8):null, rawEnc.startsWith("/assets/")?rawEnc.slice(8):null].filter(Boolean)){
+     const g=path.join(CDN,r);
+     if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())return send(res,g);
+   }
+ }
+ res.writeHead(404);res.end("404 "+raw);
+}).listen(8491,()=>console.log("zapier rebuild on http://localhost:8491"));
