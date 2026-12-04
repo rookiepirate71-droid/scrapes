@@ -1,0 +1,1 @@
+(function(){function p(){var l=location.pathname.split('/')[1];if(['fr','de','es','pt','ja'].indexOf(l)===-1)return;document.querySelectorAll('[data-button-type="homepage-contact-sales"]').forEach(function(e){e.href='/'+l+'/contact';});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',p);}else{p();}setTimeout(p,300);})();
