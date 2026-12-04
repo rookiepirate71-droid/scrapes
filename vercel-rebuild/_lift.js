@@ -1,68 +1,138 @@
-// Lift vercel.com pages: real DOM + 3 static CSS chunks (Tailwind v4, no runtime CSS needed).
+// Lift squarespace.com DOMs -> static pages. Assets: /assets/<host>/<path>.
 const fs = require("fs");
 const path = require("path");
 const DOM = "C:/Users/pvish/scrapes/firecrawl-vercel/dom";
-const OUT = __dirname;
+const OUT = "C:/Users/pvish/scrapes/vercel-rebuild";
 
-const PAGES = [
-  ["index", "index.html"],
-  ["pricing", "pricing.html"],
-  ["customers", "customers.html"],
-  ["blog", "blog.html"],
-  ["enterprise", "enterprise.html"],
-  ["ai-sdk", "ai-sdk.html"],
-  ["ai-gateway", "ai-gateway.html"],
-  ["sandbox", "sandbox.html"],
-  ["ci", "ci.html"],
-  ["fluid", "fluid.html"],
-  ["security", "security.html"],
-  ["frameworks_nextjs", "frameworks/nextjs.html"],
-  ["agent", "agent.html"],
-  ["domains", "domains.html"],
-  ["about", "about.html"],
-  ["changelog", "changelog.html"],
-  ["templates", "templates.html"],
-];
+const HOSTS = new Set(["vercel.com","www.vercel.com","assets.vercel.com","lishhsx6kmthaacj.public.blob.vercel-storage.com","7nyt0uhk7sse4zvn.public.blob.vercel-storage.com","py8fhxnkzwtsqdo9.public.blob.vercel-storage.com","vercel.shop","ai-gateway.vercel.sh"]);
+const EXT = /\.(css|js|mjs|woff2?|ttf|otf|eot|svg|png|jpe?g|webp|avif|gif|mp4|webm|json|ico|wasm|map)(\?|#|$)/i;
+const PREFIX = /^\/(?:vc-ap-vercel-marketing|_next|_static|static|assets|img|images|fonts|css|js|media|image)\//;
+const IMG_EXT = /\.(svg|png|jpe?g|webp|avif|gif|mp4|webm|ico|woff2?|ttf|otf)(\?|#|$)/i;
+let pageHost = "vercel.com";
+const isAssetPath = (p) => {
+  const clean = p.split("?")[0].split("#")[0];
+  return PREFIX.test(clean) || EXT.test(clean) || IMG_EXT.test(clean);
+};
+const staticSafe = (search) => search.slice(1).replace(/=+/g, "_").replace(/\+/g, "-").replace(/\//g, "_").slice(0, 120);
 
-const CSS = ["0gjpm6nw50y2p", "20ba9fmap6e0r", "3u82rwmj_1n8p"]
-  .map(f => `<link rel="stylesheet" href="/vc/css/${f}.css">`).join("\n");
+// rewrite a url if it's a known asset host/path -> /assets/<host><path>
+const rw = (u) => {
+  if (!u) return u;
+  try {
+    let nu;
+    if (u.startsWith("http")) nu = new URL(u);
+    else if (u.startsWith("//")) nu = new URL("https:" + u);
+    else if (/^\/assets\/[^/]+\//.test(u) && HOSTS.has(u.split("/")[2])) return u;
+    else if (u.startsWith("/")) nu = new URL("https://" + pageHost + u);
+    else return u;
+    if (!HOSTS.has(nu.host)) return u;
+    // Next image optimizer -> decode url= param and rewrite the real target
+    if (nu.pathname.endsWith("/_next/image") && nu.searchParams.get("url")) {
+      let inner = decodeURIComponent(nu.searchParams.get("url"));
+      if (inner.startsWith("/")) inner = "https://" + pageHost + inner;
+      if (!/^https?:/.test(inner)) return u;
+      return rw(inner);
+    }
+    const clean = nu.pathname.split("?")[0].split("#")[0];
+    // Jetpack /_static/??-<payload> combined css — sanitized filename
+    if (nu.pathname === "/_static/" && nu.search) {
+      return `/assets/${nu.host}/_static/${staticSafe(nu.search)}.css`;
+    }
+    if (!isAssetPath(clean)) return u;
+    const qs = nu.search || "";
+    return `/assets/${nu.host}${clean}${qs}`;
+  } catch (e) { return u; }
+};
 
-for (const [domName, route] of PAGES) {
-  const f = path.join(DOM, domName + ".dom.html");
-  if (!fs.existsSync(f)) { console.log(domName, "MISSING"); continue; }
-  const h = fs.readFileSync(f, "utf8");
-  const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || "Vercel";
 
-  // copy real <html> and <body> tags verbatim (theme class, data attrs)
+
+
+// keep <script> blocks verbatim (prod URLs -> live hydration/animation);
+// stash them out before URL rewriting so their contents/attrs are untouched.
+const stashScripts = (t, stash) => t.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>|<script\b[^>]*\/>/g, (m) => {
+  stash.push(m);
+  return "\u0000SCRIPT" + (stash.length - 1) + "\u0000";
+});
+const restoreScripts = (t, stash) => t.replace(/\u0000SCRIPT(\d+)\u0000/g, (m, i) => stash[+i]);
+const fixScriptSrcs = (t) => t.replace(/(<script[^>]*?\ssrc=")([^"]+)(")/g, (m,a,u,c) => a + rw(u) + c);
+
+const rewrite = (t) => {
+  // absolute http(s) urls
+  t = t.replace(/https?:\/\/[^\s"'`()\\<>)]+/g, (m) => {
+    const r = rw(m);
+    return r !== m ? r : m;
+  });
+  // srcset
+  t = t.replace(/srcset="([^"]*)"/g, (m, val) => {
+    const parts = val.split(",").map(part => {
+      const bits = part.trim().split(/\s+/);
+      if (!bits[0]) return part;
+      const nu = rw(bits[0]);
+      return nu + (bits.length > 1 ? " " + bits.slice(1).join(" ") : "");
+    });
+    return `srcset="${parts.join(", ")}"`;
+  });
+  // root-relative asset paths in attributes (lookahead terminator)
+  t = t.replace(/(["'`(=])(\/[^\s"'`()\\]*?)(?=["'`\s)])/g, (m, pre, p) => {
+    if (/^\/assets\/[^/]+\//.test(p) && HOSTS.has(p.split("/")[2])) return m;
+    const r = rw(p);
+    return r !== p ? pre + r : m;
+  });
+  return t;
+};
+
+const pages = fs.readdirSync(DOM).filter(f => f.endsWith(".dom.html"));
+for (const f of pages) {
+  const stem = f.replace(/\.dom\.html$/, "");
+  const name = stem === "vercel_com_index" ? "index"
+    : stem.replace(/^vercel_com_?/, "").replace(/_/g, "-");
+  pageHost = "vercel.com";
+  let h = fs.readFileSync(path.join(DOM, f), "utf8");
+
   const htmlTag = (h.match(/<html[^>]*>/) || ["<html>"])[0];
-  const bodyTag = (h.match(/<body[^>]*>/) || ["<body>"])[0];
+  const hs = h.indexOf("<head"), he = h.indexOf("</head>");
+  let head = h.slice(h.indexOf(">", hs) + 1, he);
+  head = head.replace(/\s+integrity="[^"]*"/g, "").replace(/\s+crossorigin="[^"]*"/g, "");
+  if (!/name="viewport"/.test(head)) head = `<meta name="viewport" content="width=device-width, initial-scale=1">` + head;
+  const title = (h.match(/<title[^>]*>([^<]*)<\/title>/) || [, name])[1];
+  if (!/<title/.test(head)) head = `<title>${title}</title>` + head;
 
-  // head <style> blocks (react-aria etc.)
-  const headEnd = h.indexOf("<body");
-  const head = h.slice(0, headEnd);
-  const styles = [...head.matchAll(/<style[^>]*>[\s\S]*?<\/style>/g)].map(m => m[0]).join("\n");
+  const bi = h.indexOf("<body"), ei = h.lastIndexOf("</body>");
+  let body = h.slice(bi, ei);
 
-  // body content: from after <body...> to content end = last </footer> + following closes/aside/comments, before script run
-  const bs = h.indexOf(">", h.indexOf("<body")) + 1;
-  const fe = h.lastIndexOf("</footer>");
-  let end;
-  if (fe > bs) {
-    // scan forward from </footer>: keep </div>, <aside>...</aside>, <!-- --> until <script or </body>
-    let i = fe + 9, depth = 0;
-    // include everything up to the first <script after footer that starts the payload tail,
-    // but keep any <aside> that appears before it
-    const tail = h.slice(i, h.indexOf("</body>"));
-    const scriptIdx = tail.search(/<script/);
-    const contentEnd = scriptIdx >= 0 ? i + scriptIdx : h.indexOf("</body>");
-    end = contentEnd;
-  } else {
-    end = h.indexOf("</body>");
-  }
-  let body = h.slice(bs, end).replace(/<script[\s\S]*?<\/script>/g, "");
+  const stash=[];
+  head = stashScripts(head, stash);
+  body = stashScripts(body, stash);
+  head = rewrite(head);
+  body = rewrite(body);
+  head = restoreScripts(head, stash);
+  body = restoreScripts(body, stash);
+  head = fixScriptSrcs(head);
+  body = fixScriptSrcs(body);
 
-  const html = `<!DOCTYPE html>${htmlTag}<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>\n${CSS}\n${styles}\n</head>${bodyTag}\n${body}\n</body></html>`;
-  const out = path.join(OUT, route);
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html);
-  console.log(route, html.length);
+  const out = `<!DOCTYPE html>\n${htmlTag}\n<head>${head}</head>\n${body}\n</body>\n</html>`;
+  fs.writeFileSync(path.join(OUT, name + ".html"), out);
+  console.log(name + ".html", (out.length / 1024).toFixed(0) + "KB");
 }
+
+// rewrite url() inside css files under assets/
+const walk = (dir) => {
+  for (const f of fs.readdirSync(dir)) {
+    const fp = path.join(dir, f);
+    if (fs.statSync(fp).isDirectory()) { walk(fp); continue; }
+    if (!f.endsWith(".css")) continue;
+    let t = fs.readFileSync(fp, "utf8"), ch = false;
+    const b4 = t;
+    const seg = path.relative(path.join(OUT, "assets"), fp).replace(/\\/g, "/").split("/");
+    pageHost = seg[0]; // css lives under assets/<host>/ — resolve root-relative urls on that host
+    t = t.replace(/url\((['"]?)([^'")]+)\1\)/g, (m, q, u) => {
+      if (u.startsWith("data:")) return m;
+      const r = rw(u);
+      return r !== u ? `url(${q}${r}${q})` : m;
+    });
+    if (t !== b4) { fs.writeFileSync(fp, t); ch = true; }
+    if (ch) console.log("css:", path.relative(OUT, fp));
+  }
+};
+walk(path.join(OUT, "assets"));
+console.log("css rewritten");
