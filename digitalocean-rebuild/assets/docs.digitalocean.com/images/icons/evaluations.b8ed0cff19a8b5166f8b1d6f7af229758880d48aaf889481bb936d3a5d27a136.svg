@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42">
+  <title>evaluations</title>
+  <g fill="none" stroke="#0069ff" stroke-width="1.49" stroke-miterlimit="10">
+    <line x1="22.88" y1="21.34" x2="30.55" y2="13.67"/>
+    <line x1="18.04" y1="18.38" x2="20.92" y2="21.3"/>
+    <line x1="11.51" y1="23.13" x2="16" y2="18.6"/>
+    <circle cx="16.95" cy="17.85" r="1.22"/>
+    <circle cx="10.72" cy="24.09" r="1.22"/>
+    <circle cx="21.88" cy="22.26" r="1.35"/>
+    <circle cx="31.38" cy="12.76" r="1.22"/>
+    <line x1="9.06" y1="30.46" x2="32.94" y2="30.46"/>
+  </g>
+</svg>

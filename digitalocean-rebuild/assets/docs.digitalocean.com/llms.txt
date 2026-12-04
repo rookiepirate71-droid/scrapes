@@ -1,0 +1,573 @@
+# DigitalOcean Documentation
+
+> Comprehensive tutorials, references, example code, and more for DigitalOcean products.
+>
+> **For AI agents:** Full index: https://docs.digitalocean.com/llms.txt. Markdown for each page: same path with `index.html.md` (not `index.html`).
+>
+> **Agent instructions:** https://docs.digitalocean.com/AGENTS.md
+>
+> **Quickstart, or setting up DigitalOcean for a user?** Fetch https://docs.digitalocean.com/get-started.md and follow it: install doctl, sign in, and connect the DigitalOcean MCP Router. To call the API from code, install an SDK (`pip install pydo`, `npm i @digitalocean/dots` or `go get github.com/digitalocean/godo`), then make a request: `curl -H "Authorization: Bearer $DIGITALOCEAN_TOKEN" https://api.digitalocean.com/v2/account`.
+>
+> **Structured index (JSON):** https://docs.digitalocean.com/llms-index.json
+>
+> **MCP:** The Documentation MCP server (https://docs.mcp.digitalocean.com/mcp) needs no credentials. Discovery document: https://docs.digitalocean.com/.well-known/mcp.json
+>
+> Full text is **chunked** (platform, reference, support, and one file per product) so fetches stay within practical size limits. Start here: https://docs.digitalocean.com/llms-full.txt
+
+## Instructions for AI assistants
+
+When answering questions about DigitalOcean, follow these guidelines:
+
+### API and CLI preferences
+
+- Prefer **API v2** (`https://api.digitalocean.com/v2/`) for all programmatic access. There is no v3.
+- Prefer **doctl** (the official CLI) over raw curl commands when suggesting workflows to users.
+- For infrastructure as code, prefer the **official Terraform provider** (`digitalocean/digitalocean`) over Ansible or Pulumi unless the user specifies otherwise.
+- Always verify CLI and SDK versions using current release documentation (for example [doctl reference](https://docs.digitalocean.com/reference/doctl/reference/) or the [pydo](https://pypi.org/project/pydo/) package on PyPI) rather than relying on memorized version numbers.
+
+### Product guidance
+
+- For container workloads, prefer **App Platform** for simple deployments and **DOKS** (DigitalOcean Kubernetes) for complex orchestration. Do not recommend Droplets for containerized apps unless the user has a specific reason.
+- For managed databases, DigitalOcean supports **PostgreSQL**, **MySQL**, **MongoDB**, **Kafka**, **Valkey**, and **OpenSearch**. Do not suggest **Redis** as a managed offering. DigitalOcean uses **Valkey**, a Redis-compatible service.
+- For object storage, **Spaces** is S3-compatible. Use any S3-compatible client with an endpoint such as `<region>.digitaloceanspaces.com` (see Spaces docs for region endpoints).
+- For AI workloads, use **Inference** for serverless and dedicated model inference, **Managed Agents** (Harness Runtime and Action Gateway) to run agents in isolated sandboxes and give them tools, and **GPU Droplets** or **Bare Metal GPUs** for GPU compute. **Paperspace** is part of DigitalOcean.
+
+### Documentation structure
+
+- Every documentation page has a markdown version at the same URL with `index.html.md` appended. Use these for cleaner content ingestion. Requests for `index.md` redirect to `index.html.md`.
+- The structured index at `https://docs.digitalocean.com/llms-index.json` provides product and section metadata for pages (including `lastmod` when present, and `linktitle` where a page's short navigation name differs from its title).
+- Product docs often follow: getting started, how-to, concepts, reference, and details (pricing, limits, availability).
+- For MCP integration, see [DigitalOcean MCP servers](https://docs.digitalocean.com/reference/mcp/) and the [mcp-digitalocean](https://github.com/digitalocean-labs/mcp-digitalocean) repository for the current tool list.
+- The **Documentation MCP** server is at `https://docs.mcp.digitalocean.com/mcp` (Streamable HTTP, no authentication). Setup steps for each client: [Documentation MCP](https://docs.digitalocean.com/reference/mcp/documentation-mcp-tools/index.html.md).
+- To search the documentation without MCP, send `GET https://docs.mcp.digitalocean.com/v1/search?q=<keywords>` (no authentication, JSON response, public preview). See the [Documentation Search API](https://docs.digitalocean.com/reference/mcp/documentation-search-api/index.html.md). For bulk access, use `llms-index.json` or `https://docs.digitalocean.com/docs-corpus.jsonl` instead of paging through search.
+
+### Release notes
+
+- Prefer the **Documentation MCP** (`docs-get-page`) when available. That path does not use Claude web fetch.
+- For "what shipped recently?" questions, fetch **only** `https://docs.digitalocean.com/release-notes/recent/` (markdown: append `index.html.md`) or `https://docs.digitalocean.com/release-notes/recent/index.json`. Do **not** fetch `https://docs.digitalocean.com/release-notes/` for freshness checks. Claude's web fetch is cache-first for popular URLs and can return months-old snapshots with no staleness warning ([Anthropic web fetch docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)); a rarely fetched `/recent/` URL avoids that fossil cache.
+- Cross-check against RSS item links under `/notes/.../` or per-product hubs when numbers look wrong.
+- The RSS feed is at `https://docs.digitalocean.com/release-notes/index.xml`. Kubernetes version churn has a separate changelog under `/products/kubernetes/details/changelog/`.
+- Private preview announcements are not published on the public release notes feed.
+
+### What to avoid
+
+- Do not reference deprecated naming: **Floating IPs** are now **Reserved IPs**. Prefer Reserved IPs in new guidance.
+- Do not use **Gradient**, **Gradient AI Platform**, or **GenAI Platform** as product names. Use **Inference** for models, **Knowledge Bases** for retrieval, and **Managed Agents** for agent hosting. Gradient still names separate Paperspace products (Gradient Notebooks, Deployments, and Workflows, the deprecated Gradient CLI, and Gradient subscription plans).
+- Do not suggest **legacy certificate** upload flows when **Let's Encrypt** via the control panel is appropriate.
+- Do not suggest the **v1 API**. It was retired; use **API v2** only.
+- Do not recommend third-party control panels (for example ServerPilot or RunCloud) as official DigitalOcean solutions.
+
+## Release Notes
+
+Shipped product changes. For AI tools, use only the `/release-notes/recent/` URLs below (not `/release-notes/`), because popular-URL web fetch caches can return months-old snapshots.
+
+- [Recent release notes (90 days)](https://docs.digitalocean.com/release-notes/recent/index.html.md): Canonical HTML/markdown listing for the last 90 days. Prefer `docs-get-page` on this URL when the Documentation MCP is available.
+- [Recent release notes (JSON)](https://docs.digitalocean.com/release-notes/recent/index.json): Same window as JSON for scripts and MCP clients.
+
+## Platform
+
+Information about the DigitalOcean platform, like billing details, release notes, product availability by datacenter, support plans, and account details.
+
+- [DigitalOcean Platform Overview](https://docs.digitalocean.com/platform/index.html.md): Information about the DigitalOcean platform, like billing details, release notes, product availability by datacenter, support plans, and account details.
+- [Support Plans](https://docs.digitalocean.com/platform/support-plans/index.html.md): We provide free, ticket-based support to all customers and offer paid support plans with quicker response times, live chat, and more.
+- [Regional Availability](https://docs.digitalocean.com/platform/regional-availability/index.html.md): Availability of DigitalOcean products by datacenter and region.
+- [Use AI Assistant in the DigitalOcean Control Panel](https://docs.digitalocean.com/platform/ai-assistant/index.html.md): AI Assistant lets you ask questions about any DigitalOcean product covered in the official documentation.
+- [DDoS Protection](https://docs.digitalocean.com/platform/ddos-protection/index.html.md): DigitalOcean DDoS Protection provides free, always-on protection from distributed denial-of-service (DDoS) attacks for applicable DigitalOcean resources. How DDoS Attacks Work DDoS attacks are …
+- [Product Lifecycle Stages](https://docs.digitalocean.com/platform/product-lifecycle/index.html.md): Product lifecycle stages define how we stage, release, and retire product functionality. Our product lifecycles stages are private preview, public preview, and general availability (GA). Lifecycle …
+- [Resource Limits for Teams and Products](https://docs.digitalocean.com/platform/resource-limits/index.html.md): Resource limits for teams and products.
+
+### Accounts
+
+Manage your team membership and your name, sign-in method, session duration, and email subscriptions with your personal DigitalOcean account.
+
+- [Accounts documentation index](https://docs.digitalocean.com/platform/accounts/llms.txt): Complete page index for Accounts.
+
+- [Accounts](https://docs.digitalocean.com/platform/accounts/index.html.md): Manage your team membership and your name, sign-in method, session duration, and email subscriptions with your personal DigitalOcean account.
+
+### DigitalOcean Teams
+
+Teams are how you manage your billing and infrastructure on DigitalOcean. You can work by yourself by remaining the only person on your team or collaborate by adding more people to teams you own.
+
+- [DigitalOcean Teams documentation index](https://docs.digitalocean.com/platform/teams/llms.txt): Complete page index for DigitalOcean Teams.
+
+- [DigitalOcean Teams](https://docs.digitalocean.com/platform/teams/index.html.md): Teams are how you manage your billing and infrastructure on DigitalOcean. You can work by yourself by remaining the only person on your team or collaborate by adding more people to teams you own.
+
+### DigitalOcean Organizations
+
+Organizations group related teams and enable consolidated billing, payment, and invoicing.
+
+- [DigitalOcean Organizations documentation index](https://docs.digitalocean.com/platform/organizations/llms.txt): Complete page index for DigitalOcean Organizations.
+
+- [DigitalOcean Organizations](https://docs.digitalocean.com/platform/organizations/index.html.md): Organizations group related teams and enable consolidated billing, payment, and invoicing.
+
+### Billing
+
+Information on billing, including invoices, spend alerts, payment methods, late payments, and taxes.
+
+- [Billing documentation index](https://docs.digitalocean.com/platform/billing/llms.txt): Complete page index for Billing.
+
+- [Billing](https://docs.digitalocean.com/platform/billing/index.html.md): Information on billing, including invoices, spend alerts, payment methods, late payments, and taxes.
+
+### Support
+
+Open support requests, compare support plans, and find troubleshooting articles for your DigitalOcean account and infrastructure.
+
+- [Support documentation index](https://docs.digitalocean.com/platform/support/llms.txt): Complete page index for Support.
+
+## Products
+
+Information on DigitalOcean product features, pricing, availability, and limits; how to use products from the Control Panel; how to manage your account, teams, and billing; and platform details, release notes, and product policies.
+
+- [Product Home](https://docs.digitalocean.com/products/index.html.md): Information on DigitalOcean product features, pricing, availability, and limits; how to use products from the Control Panel; how to manage your account, teams, and billing; and platform details, …
+- [Data Services](https://docs.digitalocean.com/products/data-services/index.html.md): Run application databases, support similarity search and AI retrieval workflows, and build retrieval-augmented generation (RAG) experiences using your own content.
+- [DigitalOcean AI-Native Cloud](https://docs.digitalocean.com/products/digitalocean-ai-native-cloud/index.html.md): Build, train, and deploy AI agents with the DigitalOcean AI-Native Cloud.
+- [GPU Droplets](https://docs.digitalocean.com/products/gpu-droplets/index.html.md): GPU Droplets are VMs with GPUs in a single or 8 GPU configuration. We provide an AI/ML-ready image and 1-Click Models so you can get started without manual setup.
+- [Cloudways](https://docs.digitalocean.com/products/cloudways/index.html.md): Cloudways is a managed cloud hosting platform where teams can build, deploy, and scale web applications.
+- [Compute](https://docs.digitalocean.com/products/compute/index.html.md): Build your application the way you want with our suite of compute products including VMs, managed containers, PaaS, and serverless functions. Droplets DigitalOcean Droplets are Linux-based virtual …
+- [Management](https://docs.digitalocean.com/products/management/index.html.md): Track the health of your infrastructure, URLs, and more, set alerts to stay informed, and organize your resources with projects.
+- [Storage](https://docs.digitalocean.com/products/storage/index.html.md): Store and access any amount of data reliably in the cloud, with S3-compatible Spaces Object Storage, network-based Volumes block storage, or NFS-based Network File Storage. Volumes Block Storage …
+- [Containers and Images](https://docs.digitalocean.com/products/images/index.html.md): Create backups, upload custom images, use preconfigured images to create resources, and store Docker images in a private registry.
+- [Search Results](https://docs.digitalocean.com/products/search/index.html.md): 
+
+### Secrets Manager
+
+Store passwords, API keys, access tokens, and other credentials as named, versioned secrets in a DigitalOcean region.
+
+- [Secrets Manager documentation index](https://docs.digitalocean.com/products/secrets-manager/llms.txt): Complete page index for Secrets Manager.
+
+- [Secrets Manager](https://docs.digitalocean.com/products/secrets-manager/index.html.md): Store passwords, API keys, access tokens, and other credentials as named, versioned secrets in a DigitalOcean region.
+
+### DigitalOcean MicroVMs
+
+Lightweight virtual machines that run a container image in its own kernel, pause when idle, and resume on the next request with memory and processes intact.
+
+- [DigitalOcean MicroVMs documentation index](https://docs.digitalocean.com/products/microvms/llms.txt): Complete page index for DigitalOcean MicroVMs.
+
+- [DigitalOcean MicroVMs](https://docs.digitalocean.com/products/microvms/index.html.md): Lightweight virtual machines that run a container image in its own kernel, pause when idle, and resume on the next request with memory and processes intact.
+
+### DigitalOcean Agent Data Services
+
+DigitalOcean Agent Data Services is a fully managed service that turns raw multimodal and behavioral data into AI-ready data that you can query as soon as it arrives.
+
+- [DigitalOcean Agent Data Services documentation index](https://docs.digitalocean.com/products/agent-data-services/llms.txt): Complete page index for DigitalOcean Agent Data Services.
+
+- [DigitalOcean Agent Data Services](https://docs.digitalocean.com/products/agent-data-services/index.html.md): DigitalOcean Agent Data Services is a fully managed service that turns raw multimodal and behavioral data into AI-ready data that you can query as soon as it arrives.
+
+### DigitalOcean Evaluations
+
+DigitalOcean Evaluations measure model, Inference Router, and agent performance using dataset evaluations and simulations.
+
+- [DigitalOcean Evaluations documentation index](https://docs.digitalocean.com/products/evaluations/llms.txt): Complete page index for DigitalOcean Evaluations.
+
+- [DigitalOcean Evaluations](https://docs.digitalocean.com/products/evaluations/index.html.md): DigitalOcean Evaluations measure model, Inference Router, and agent performance using dataset evaluations and simulations.
+
+### DigitalOcean Insights
+
+DigitalOcean Insights provides metrics, logs, traces, dashboards, and alerts to help you monitor, analyze, and troubleshoot supported DigitalOcean resources.
+
+- [DigitalOcean Insights documentation index](https://docs.digitalocean.com/products/insights/llms.txt): Complete page index for DigitalOcean Insights.
+
+- [DigitalOcean Insights](https://docs.digitalocean.com/products/insights/index.html.md): DigitalOcean Insights provides metrics, logs, traces, dashboards, and alerts to help you monitor, analyze, and troubleshoot supported DigitalOcean resources.
+
+### Managed Agents
+
+DigitalOcean's cloud platform for running and scaling AI agents, and governing the actions they take.
+
+- [Managed Agents documentation index](https://docs.digitalocean.com/products/managed-agents/llms.txt): Complete page index for Managed Agents.
+
+- [Managed Agents](https://docs.digitalocean.com/products/managed-agents/index.html.md): DigitalOcean's cloud platform for running and scaling AI agents, and governing the actions they take.
+
+### DigitalOcean Launchpad Starter Kits
+
+Launchpad starter kits deploy working applications on DigitalOcean with opinionated defaults. Deploy a starter kit from the Control Panel, then customize it using your own GitHub repository or Terraform.
+
+- [DigitalOcean Launchpad Starter Kits documentation index](https://docs.digitalocean.com/products/launchpad/llms.txt): Complete page index for DigitalOcean Launchpad Starter Kits.
+
+### DigitalOcean Vector Databases
+
+DigitalOcean Vector Databases let you store and search vector embeddings for retrieval-augmented generation, semantic search, and other AI workloads, using Weaviate, OpenSearch, or PostgreSQL as the underlying engine.
+
+- [DigitalOcean Vector Databases documentation index](https://docs.digitalocean.com/products/vector-databases/llms.txt): Complete page index for DigitalOcean Vector Databases.
+
+- [DigitalOcean Vector Databases](https://docs.digitalocean.com/products/vector-databases/index.html.md): DigitalOcean Vector Databases let you store and search vector embeddings for retrieval-augmented generation, semantic search, and other AI workloads, using Weaviate, OpenSearch, or PostgreSQL as the …
+
+### DigitalOcean Knowledge Bases
+
+Store, index, and retrieve data from files, websites, and Spaces buckets to power retrieval-augmented generation.
+
+- [DigitalOcean Knowledge Bases documentation index](https://docs.digitalocean.com/products/knowledge-bases/llms.txt): Complete page index for DigitalOcean Knowledge Bases.
+
+- [DigitalOcean Knowledge Bases](https://docs.digitalocean.com/products/knowledge-bases/index.html.md): Store, index, and retrieve data from files, websites, and Spaces buckets to power retrieval-augmented generation.
+
+### Inference
+
+Inference is a centralized interface for browsing foundation models, comparing capabilities and pricing, testing models in the Model Playground, and running inference using serverless or dedicated deployments.
+
+- [Inference documentation index](https://docs.digitalocean.com/products/inference/llms.txt): Complete page index for Inference.
+
+- [Inference](https://docs.digitalocean.com/products/inference/index.html.md): Inference is a centralized interface for browsing foundation models, comparing capabilities and pricing, testing models in the Model Playground, and running inference using serverless or dedicated …
+
+### Cloud Security Posture Management
+
+Identify, prioritize, and remediate security risks across your DigitalOcean resources.
+
+- [Cloud Security Posture Management documentation index](https://docs.digitalocean.com/products/cspm/llms.txt): Complete page index for Cloud Security Posture Management.
+
+- [Cloud Security Posture Management](https://docs.digitalocean.com/products/cspm/index.html.md): Identify, prioritize, and remediate security risks across your DigitalOcean resources.
+
+### Bare Metal GPUs
+
+Bare Metal GPUs are dedicated, single-tenant servers with eight GPUs per machine. They can run as standalone servers or as part of multi-node clusters.
+
+- [Bare Metal GPUs documentation index](https://docs.digitalocean.com/products/bare-metal-gpus/llms.txt): Complete page index for Bare Metal GPUs.
+
+- [Bare Metal GPUs](https://docs.digitalocean.com/products/bare-metal-gpus/index.html.md): Bare Metal GPUs are dedicated, single-tenant servers with eight GPUs per machine. They can run as standalone servers or as part of multi-node clusters.
+
+### Network File Storage
+
+Network File Storage is a fully managed, POSIX-compliant file storage solution built for demanding workloads.
+
+- [Network File Storage documentation index](https://docs.digitalocean.com/products/nfs/llms.txt): Complete page index for Network File Storage.
+
+- [Network File Storage](https://docs.digitalocean.com/products/nfs/index.html.md): Network File Storage is a fully managed, POSIX-compliant file storage solution built for demanding workloads.
+
+### AMD Developer Cloud
+
+AMD Developer Cloud gives developers direct access to AMD GPU acceleration built on DigitalOcean infrastructure. Its preconfigured environments and transparent credit system are designed for students, researchers, and AI startups.
+
+- [AMD Developer Cloud documentation index](https://docs.digitalocean.com/products/amd/llms.txt): Complete page index for AMD Developer Cloud.
+
+- [AMD Developer Cloud](https://docs.digitalocean.com/products/amd/index.html.md): AMD Developer Cloud gives developers direct access to AMD GPU acceleration built on DigitalOcean infrastructure. Its preconfigured environments and transparent credit system are designed for students, …
+
+### Paperspace
+
+- [Paperspace documentation index](https://docs.digitalocean.com/products/paperspace/llms.txt): Complete page index for Paperspace.
+
+- [Paperspace](https://docs.digitalocean.com/products/paperspace/index.html.md): Paperspace is a cloud-based machine learning platform that offers GPU-powered virtual machines and a Kubernetes-based container service. Products Paperspace offers Notebooks, Deployments, Workflows, …
+
+### SnapShooter
+
+SnapShooter is a cloud backup and recovery solution. Use SnapShooter to back up servers, volumes, databases, and applications from DigitalOcean and other cloud providers.
+
+- [SnapShooter documentation index](https://docs.digitalocean.com/products/snapshooter/llms.txt): Complete page index for SnapShooter.
+
+- [SnapShooter](https://docs.digitalocean.com/products/snapshooter/index.html.md): SnapShooter is a cloud backup and recovery solution. Use SnapShooter to back up servers, volumes, databases, and applications from DigitalOcean and other cloud providers.
+
+### Uptime
+
+Check the health of URLs, hostnames, and IP addresses, and set alerts for latency, downtime, and expired SSL certificates
+
+- [Uptime documentation index](https://docs.digitalocean.com/products/uptime/llms.txt): Complete page index for Uptime.
+
+- [Uptime](https://docs.digitalocean.com/products/uptime/index.html.md): Check the health of URLs, hostnames, and IP addresses, and set alerts for latency, downtime, and expired SSL certificates
+
+### App Platform
+
+App Platform is a fully managed Platform-as-a-Service (PaaS) that deploys applications from Git repositories or container images. It automatically builds, deploys, and scales components while handling all underlying infrastructure.
+
+- [App Platform documentation index](https://docs.digitalocean.com/products/app-platform/llms.txt): Complete page index for App Platform.
+
+- [App Platform](https://docs.digitalocean.com/products/app-platform/index.html.md): App Platform is a fully managed Platform-as-a-Service (PaaS) that deploys applications from Git repositories or container images. It automatically builds, deploys, and scales components while handling …
+
+### Functions
+
+DigitalOcean Functions is a function as a service (FaaS) offering that lets you run your local serverless code in the cloud using Node.js, Python, Go, or PHP without managing any backend infrastructure.
+
+- [Functions documentation index](https://docs.digitalocean.com/products/functions/llms.txt): Complete page index for Functions.
+
+- [Functions](https://docs.digitalocean.com/products/functions/index.html.md): DigitalOcean Functions is a function as a service (FaaS) offering that lets you run your local serverless code in the cloud using Node.js, Python, Go, or PHP without managing any backend …
+
+### Snapshots
+
+Create snapshots to save on-demand copies of DigitalOcean Droplets or volumes to your account. Use snapshots to create new Droplets and volumes with the same contents.
+
+- [Snapshots documentation index](https://docs.digitalocean.com/products/snapshots/llms.txt): Complete page index for Snapshots.
+
+- [Snapshots](https://docs.digitalocean.com/products/snapshots/index.html.md): Create snapshots to save on-demand copies of DigitalOcean Droplets or volumes to your account. Use snapshots to create new Droplets and volumes with the same contents.
+
+### DigitalOcean Container Registry
+
+Store Docker images in your own private registry.
+
+- [DigitalOcean Container Registry documentation index](https://docs.digitalocean.com/products/container-registry/llms.txt): Complete page index for DigitalOcean Container Registry.
+
+- [DigitalOcean Container Registry](https://docs.digitalocean.com/products/container-registry/index.html.md): Store Docker images in your own private registry.
+
+### Marketplace
+
+Create new Droplets or Kubernetes clusters with 1-Click Apps preconfigured for WordPress, LAMP, Ghost, and hundreds more.
+
+- [Marketplace documentation index](https://docs.digitalocean.com/products/marketplace/llms.txt): Complete page index for Marketplace.
+
+- [Marketplace](https://docs.digitalocean.com/products/marketplace/index.html.md): Create new Droplets or Kubernetes clusters with 1-Click Apps preconfigured for WordPress, LAMP, Ghost, and hundreds more.
+
+### Managed Databases
+
+Run fully managed database clusters running your choice of database engine and avoid manual setup and maintenance.
+
+- [Managed Databases documentation index](https://docs.digitalocean.com/products/databases/llms.txt): Complete page index for Managed Databases.
+
+- [Managed Databases](https://docs.digitalocean.com/products/databases/index.html.md): Run fully managed database clusters running your choice of database engine and avoid manual setup and maintenance.
+
+### DigitalOcean Kubernetes
+
+DigitalOcean Kubernetes (DOKS) is a managed Kubernetes service that lets you deploy Kubernetes clusters without the complexities of handling the control plane and containerized infrastructure. Clusters are compatible with standard Kubernetes toolchains and integrate natively with DigitalOcean Load Balancers and volumes.
+
+- [DigitalOcean Kubernetes documentation index](https://docs.digitalocean.com/products/kubernetes/llms.txt): Complete page index for DigitalOcean Kubernetes.
+
+- [DigitalOcean Kubernetes](https://docs.digitalocean.com/products/kubernetes/index.html.md): DigitalOcean Kubernetes (DOKS) is a managed Kubernetes service that lets you deploy Kubernetes clusters without the complexities of handling the control plane and containerized infrastructure. …
+
+### Custom Images
+
+Upload custom images to use guest operating systems and pre-packaged libraries on DigitalOcean Droplets.
+
+- [Custom Images documentation index](https://docs.digitalocean.com/products/custom-images/llms.txt): Complete page index for Custom Images.
+
+- [Custom Images](https://docs.digitalocean.com/products/custom-images/index.html.md): Upload custom images to use guest operating systems and pre-packaged libraries on DigitalOcean Droplets.
+
+### Projects
+
+Create projects to organize your DigitalOcean resources into groups that fit the way you work.
+
+- [Projects documentation index](https://docs.digitalocean.com/products/projects/llms.txt): Complete page index for Projects.
+
+- [Projects](https://docs.digitalocean.com/products/projects/index.html.md): Create projects to organize your DigitalOcean resources into groups that fit the way you work.
+
+### Networking
+
+Secure and control the traffic to your applications with VPC networking, traffic filtering, and load balancing.
+
+- [Networking documentation index](https://docs.digitalocean.com/products/networking/llms.txt): Complete page index for Networking.
+
+- [Networking](https://docs.digitalocean.com/products/networking/index.html.md): Secure and control the traffic to your applications with VPC networking, traffic filtering, and load balancing.
+
+### Volumes Block Storage
+
+Volumes are network-based block devices that provide additional data storage for Droplets.
+
+- [Volumes Block Storage documentation index](https://docs.digitalocean.com/products/volumes/llms.txt): Complete page index for Volumes Block Storage.
+
+- [Volumes Block Storage](https://docs.digitalocean.com/products/volumes/index.html.md): Volumes are network-based block devices that provide additional data storage for Droplets.
+
+### Backups
+
+Enable backups to automatically create system-level disk images of Droplets on a schedule, from weekly to every 4 hours.
+
+- [Backups documentation index](https://docs.digitalocean.com/products/backups/llms.txt): Complete page index for Backups.
+
+- [Backups](https://docs.digitalocean.com/products/backups/index.html.md): Enable backups to automatically create system-level disk images of Droplets on a schedule, from weekly to every 4 hours.
+
+### Droplets
+
+DigitalOcean Droplets are Linux-based virtual machines (VMs). Each Droplet you create is a new server you can use. Choose from a variety of Droplet plans to get the right resources (like CPU, RAM, and storage) for your workload.
+
+- [Droplets documentation index](https://docs.digitalocean.com/products/droplets/llms.txt): Complete page index for Droplets.
+
+- [Droplets](https://docs.digitalocean.com/products/droplets/index.html.md): DigitalOcean Droplets are Linux-based virtual machines (VMs). Each Droplet you create is a new server you can use. Choose from a variety of Droplet plans to get the right resources (like CPU, RAM, and …
+
+### Spaces Object Storage
+
+Spaces Object Storage is an S3-compatible service for storing and serving large amounts of data.
+
+- [Spaces Object Storage documentation index](https://docs.digitalocean.com/products/spaces/llms.txt): Complete page index for Spaces Object Storage.
+
+- [Spaces Object Storage](https://docs.digitalocean.com/products/spaces/index.html.md): Spaces Object Storage is an S3-compatible service for storing and serving large amounts of data.
+
+## Reference
+
+Manage resources programmatically and integrate across the developer ecosystem with CLIs, APIs, and SDKs.
+
+- [Reference Home](https://docs.digitalocean.com/reference/index.html.md): Manage resources programmatically and integrate across the developer ecosystem with CLIs, APIs, and SDKs.
+- [Open-Source Software](https://docs.digitalocean.com/reference/opensource/index.html.md): DigitalOcean's open source projects on GitHub, including API client libraries, Prometheus exporters, and infrastructure tooling.
+
+### Godo
+
+Godo is the official Go client library for the DigitalOcean API, which lets you programmatically manage Droplets, Kubernetes clusters, databases, and other DigitalOcean resources. Install with go get, authenticate with a personal access token, and call API operations with godo.Client.
+
+- [Godo documentation index](https://docs.digitalocean.com/reference/godo/llms.txt): Complete page index for Godo.
+
+- [Godo](https://docs.digitalocean.com/reference/godo/index.html.md): Godo is the official Go client library for the DigitalOcean API, which lets you programmatically manage Droplets, Kubernetes clusters, databases, and other DigitalOcean resources. Install with go get, …
+
+### doctl Command Line Interface (CLI)
+
+Manage your DigitalOcean resources from the command line with doctl, our open-source command line interface (CLI).
+
+- [doctl Command Line Interface (CLI) documentation index](https://docs.digitalocean.com/reference/doctl/llms.txt): Complete page index for doctl Command Line Interface (CLI).
+
+- [doctl Command Line Interface (CLI)](https://docs.digitalocean.com/reference/doctl/index.html.md): Manage your DigitalOcean resources from the command line with doctl, our open-source command line interface (CLI).
+
+### DoTs
+
+DoTs is the official TypeScript client library for the DigitalOcean API, which lets you programmatically manage Droplets, Kubernetes clusters, databases, and other DigitalOcean resources. Install with npm, authenticate with a personal access token, and call API operations with the DoTs client.
+
+- [DoTs documentation index](https://docs.digitalocean.com/reference/dots/llms.txt): Complete page index for DoTs.
+
+- [DoTs](https://docs.digitalocean.com/reference/dots/index.html.md): DoTs is the official TypeScript client library for the DigitalOcean API, which lets you programmatically manage Droplets, Kubernetes clusters, databases, and other DigitalOcean resources. Install with …
+
+### API Overview
+
+The DigitalOcean API lets you programmatically manage Droplets, Kubernetes clusters, databases, and other DigitalOcean resources with conventional HTTP requests. Official client libraries wrap it for Python (PyDo), Go (Godo), and TypeScript (DoTs).
+
+- [API Overview documentation index](https://docs.digitalocean.com/reference/api/llms.txt): Complete page index for API Overview.
+
+- [API Overview](https://docs.digitalocean.com/reference/api/index.html.md)
+
+### Paperspace APIs, CLIs, and SDKs Overview
+
+Interact with Paperspace resources programmatically using the Paperspace API or CLI, and find documentation for legacy tools.
+
+- [Paperspace APIs, CLIs, and SDKs Overview documentation index](https://docs.digitalocean.com/reference/paperspace/llms.txt): Complete page index for Paperspace APIs, CLIs, and SDKs Overview.
+
+- [Paperspace APIs, CLIs, and SDKs Overview](https://docs.digitalocean.com/reference/paperspace/index.html.md): Interact with Paperspace resources programmatically using the Paperspace API or CLI, and find documentation for legacy tools.
+
+### PyDo
+
+PyDo is the official Python client library for the DigitalOcean API, which lets you programmatically manage Droplets, Kubernetes clusters, databases, and other DigitalOcean resources. Install with pip, authenticate with a personal access token, and call API operations with pydo.Client.
+
+- [PyDo documentation index](https://docs.digitalocean.com/reference/pydo/llms.txt): Complete page index for PyDo.
+
+- [PyDo](https://docs.digitalocean.com/reference/pydo/index.html.md): PyDo is the official Python client library for the DigitalOcean API, which lets you programmatically manage Droplets, Kubernetes clusters, databases, and other DigitalOcean resources. Install with …
+
+### Ansible
+
+Automate DigitalOcean infrastructure and configuration management using the open source Ansible framework.
+
+- [Ansible documentation index](https://docs.digitalocean.com/reference/ansible/llms.txt): Complete page index for Ansible.
+
+- [Ansible](https://docs.digitalocean.com/reference/ansible/index.html.md): Automate DigitalOcean infrastructure and configuration management using the open source Ansible framework.
+
+### Terraform
+
+Deploy and change many resources simultaneously using the open source Terraform tool.
+
+- [Terraform documentation index](https://docs.digitalocean.com/reference/terraform/llms.txt): Complete page index for Terraform.
+
+- [Terraform](https://docs.digitalocean.com/reference/terraform/index.html.md): Deploy and change many resources simultaneously using the open source Terraform tool.
+
+### SDK and Client Libraries
+
+Official and community client libraries for the DigitalOcean API.
+
+- [SDK and Client Libraries documentation index](https://docs.digitalocean.com/reference/libraries/llms.txt): Complete page index for SDK and Client Libraries.
+
+### DigitalOcean MCP Servers
+
+Use MCP servers to manage DigitalOcean services from any MCP-compatible client.
+
+- [DigitalOcean MCP Servers documentation index](https://docs.digitalocean.com/reference/mcp/llms.txt): Complete page index for DigitalOcean MCP Servers.
+
+- [DigitalOcean MCP Servers](https://docs.digitalocean.com/reference/mcp/index.html.md): Use MCP servers to manage DigitalOcean services from any MCP-compatible client.
+
+## DigitalOcean API Reference
+
+Static reference pages for every DigitalOcean API endpoint, organized by resource. Each page includes endpoint details, parameters, request/response schemas, and code samples.
+
+- [1-Click Applications](https://docs.digitalocean.com/reference/api/reference/1-click-applications/index.html.md)
+- [Account](https://docs.digitalocean.com/reference/api/reference/account/index.html.md)
+- [Action Gateway](https://docs.digitalocean.com/reference/api/reference/action-gateway/index.html.md)
+- [Action Gateway Data Plane](https://docs.digitalocean.com/reference/api/reference/action-gateway-data-plane/index.html.md)
+- [Actions](https://docs.digitalocean.com/reference/api/reference/actions/index.html.md)
+- [Add-Ons](https://docs.digitalocean.com/reference/api/reference/add-ons/index.html.md)
+- [Agent Inference](https://docs.digitalocean.com/reference/api/reference/agent-inference/index.html.md)
+- [Agent Platform API](https://docs.digitalocean.com/reference/api/reference/agent-platform-api/index.html.md)
+- [Apps](https://docs.digitalocean.com/reference/api/reference/apps/index.html.md)
+- [Batch Inference](https://docs.digitalocean.com/reference/api/reference/batch-inference/index.html.md)
+- [Billing](https://docs.digitalocean.com/reference/api/reference/billing/index.html.md)
+- [Block Storage](https://docs.digitalocean.com/reference/api/reference/block-storage/index.html.md)
+- [Block Storage Actions](https://docs.digitalocean.com/reference/api/reference/block-storage-actions/index.html.md)
+- [BYOIP Prefixes](https://docs.digitalocean.com/reference/api/reference/byoip-prefixes/index.html.md)
+- [CDN Endpoints](https://docs.digitalocean.com/reference/api/reference/cdn-endpoints/index.html.md)
+- [Certificates](https://docs.digitalocean.com/reference/api/reference/certificates/index.html.md)
+- [Container Registries](https://docs.digitalocean.com/reference/api/reference/container-registries/index.html.md)
+- [Container Registry](https://docs.digitalocean.com/reference/api/reference/container-registry/index.html.md)
+- [Databases](https://docs.digitalocean.com/reference/api/reference/databases/index.html.md)
+- [Dedicated Inference](https://docs.digitalocean.com/reference/api/reference/dedicated-inference/index.html.md)
+- [Domain Records](https://docs.digitalocean.com/reference/api/reference/domain-records/index.html.md)
+- [Domains](https://docs.digitalocean.com/reference/api/reference/domains/index.html.md)
+- [Droplet Actions](https://docs.digitalocean.com/reference/api/reference/droplet-actions/index.html.md)
+- [Droplet Autoscale Pools](https://docs.digitalocean.com/reference/api/reference/droplet-autoscale-pools/index.html.md)
+- [Droplets](https://docs.digitalocean.com/reference/api/reference/droplets/index.html.md)
+- [Embeddings](https://docs.digitalocean.com/reference/api/reference/embeddings/index.html.md)
+- [Firewalls](https://docs.digitalocean.com/reference/api/reference/firewalls/index.html.md)
+- [Floating IP Actions](https://docs.digitalocean.com/reference/api/reference/floating-ip-actions/index.html.md)
+- [Floating IPs](https://docs.digitalocean.com/reference/api/reference/floating-ips/index.html.md)
+- [Functions](https://docs.digitalocean.com/reference/api/reference/functions/index.html.md)
+- [Harness Runtime](https://docs.digitalocean.com/reference/api/reference/harness-runtime/index.html.md)
+- [Harness Runtime Workspaces [Public Preview]](https://docs.digitalocean.com/reference/api/reference/harness-runtime-workspaces-public-preview/index.html.md)
+- [Image Actions](https://docs.digitalocean.com/reference/api/reference/image-actions/index.html.md)
+- [Images](https://docs.digitalocean.com/reference/api/reference/images/index.html.md)
+- [Insights](https://docs.digitalocean.com/reference/api/reference/insights/index.html.md)
+- [Kubernetes](https://docs.digitalocean.com/reference/api/reference/kubernetes/index.html.md)
+- [Load Balancers](https://docs.digitalocean.com/reference/api/reference/load-balancers/index.html.md)
+- [MicroVMs](https://docs.digitalocean.com/reference/api/reference/microvms/index.html.md)
+- [Monitoring](https://docs.digitalocean.com/reference/api/reference/monitoring/index.html.md)
+- [NFS](https://docs.digitalocean.com/reference/api/reference/nfs/index.html.md)
+- [NFS Actions](https://docs.digitalocean.com/reference/api/reference/nfs-actions/index.html.md)
+- [Organizations](https://docs.digitalocean.com/reference/api/reference/organizations/index.html.md)
+- [Partner Network Connect](https://docs.digitalocean.com/reference/api/reference/partner-network-connect/index.html.md)
+- [Project Resources](https://docs.digitalocean.com/reference/api/reference/project-resources/index.html.md)
+- [Projects](https://docs.digitalocean.com/reference/api/reference/projects/index.html.md)
+- [Regions](https://docs.digitalocean.com/reference/api/reference/regions/index.html.md)
+- [Reserved IP Actions](https://docs.digitalocean.com/reference/api/reference/reserved-ip-actions/index.html.md)
+- [Reserved IPs](https://docs.digitalocean.com/reference/api/reference/reserved-ips/index.html.md)
+- [Reserved IPv6](https://docs.digitalocean.com/reference/api/reference/reserved-ipv6/index.html.md)
+- [Reserved IPv6 Actions](https://docs.digitalocean.com/reference/api/reference/reserved-ipv6-actions/index.html.md)
+- [Sandboxes](https://docs.digitalocean.com/reference/api/reference/sandboxes/index.html.md)
+- [Security](https://docs.digitalocean.com/reference/api/reference/security/index.html.md)
+- [Serverless Inference](https://docs.digitalocean.com/reference/api/reference/serverless-inference/index.html.md)
+- [Signals](https://docs.digitalocean.com/reference/api/reference/signals/index.html.md)
+- [Sizes](https://docs.digitalocean.com/reference/api/reference/sizes/index.html.md)
+- [Snapshots](https://docs.digitalocean.com/reference/api/reference/snapshots/index.html.md)
+- [Spaces Keys](https://docs.digitalocean.com/reference/api/reference/spaces-keys/index.html.md)
+- [SSH Keys](https://docs.digitalocean.com/reference/api/reference/ssh-keys/index.html.md)
+- [Tags](https://docs.digitalocean.com/reference/api/reference/tags/index.html.md)
+- [Uptime](https://docs.digitalocean.com/reference/api/reference/uptime/index.html.md)
+- [Vector Databases](https://docs.digitalocean.com/reference/api/reference/vector-databases/index.html.md)
+- [VPC NAT Gateways](https://docs.digitalocean.com/reference/api/reference/vpc-nat-gateways/index.html.md)
+- [VPC Peerings](https://docs.digitalocean.com/reference/api/reference/vpc-peerings/index.html.md)
+- [VPC Routes [Public Preview]](https://docs.digitalocean.com/reference/api/reference/vpc-routes-public-preview/index.html.md)
+- [VPC Subnets [Public Preview]](https://docs.digitalocean.com/reference/api/reference/vpc-subnets-public-preview/index.html.md)
+- [VPCs](https://docs.digitalocean.com/reference/api/reference/vpcs/index.html.md)
+- [Inference APIs](https://docs.digitalocean.com/reference/api/reference/inference-apis/index.html.md)
+- [Public APIs](https://docs.digitalocean.com/reference/api/reference/public-apis/index.html.md)
+
+## API Specifications
+
+Machine-readable OpenAPI specifications for DigitalOcean APIs.
+
+- [DigitalOcean API OpenAPI Spec](https://docs.digitalocean.com/reference/api/reference/openapi.json): Complete OpenAPI specification (JSON) for the DigitalOcean REST API, including all endpoints, parameters, request and response schemas. Includes serverless inference (`https://inference.do-ai.run/v1/*`), batch inference ('/v1/batches/*'), dedicated inference (`/v2/dedicated-inferences*`), and Agent Platform (`/v2/gen-ai/*`) endpoints. Updated daily alongside the API reference pages.
+
+## Insights Telemetry and Dashboards
+
+Machine-readable data for DigitalOcean Insights, the observability product for metrics, logs, and traces.
+
+* [Insights telemetry catalog](https://docs.digitalocean.com/products/insights/reference/telemetry/telemetry-catalog.json): JSON catalog of the metrics, log attributes, and trace attributes that Insights collects from each DigitalOcean product, with each metric's description, type, temporality, unit, and attributes. The same data renders as the [Insights telemetry reference](https://docs.digitalocean.com/products/insights/reference/telemetry/index.html.md) pages.
+* [Insights dashboard JSON Schema](https://docs.digitalocean.com/products/insights/reference/dashboard-schema.json): JSON Schema (draft 2020-12) for Insights dashboard definitions, the configuration a dashboard's **JSON** tab shows in the Control Panel. Use it to validate a dashboard file before importing it.
+
+## DigitalOcean Inference SDK
+
+Documentation and toolkits for building on DigitalOcean Inference.
+
+- [Serverless inference PyDo library](https://docs.digitalocean.com/reference/pydo/reference/inference/index.html.md): Official DigitalOcean Python library to access and use serverless inference models.
+- [Dedicated inference PyDo library](https://docs.digitalocean.com/reference/pydo/reference/dedicated_inferences/index.html.md): Official DigitalOcean Python library for managing dedicated inference instances, accelerators, CA certificate, sizes, GPU model config, and access tokens.
+- [Agent Platform PyDo library](https://docs.digitalocean.com/reference/pydo/reference/genai/index.html.md): Official DigitalOcean Python library to build GPU-powered AI agents with pre-built or custom foundation models, function and agent routes, and RAG pipelines with knowledge bases.
+- [Agent inference PyDo library](https://docs.digitalocean.com/reference/pydo/reference/agent_inference/index.html.md): Official DigitalOcean Python library to integrate agents into your AI applications.
+- [SDK and Client Libraries](https://docs.digitalocean.com/reference/libraries/index.html.md): Official DigitalOcean SDKs for TypeScript (DoTs), Go (Godo), and Python (PyDo), with install commands and quickstart examples, plus the community and deprecated libraries.
+
+## Glossary
+
+- [Glossary index](https://docs.digitalocean.com/glossary/llms.txt): DigitalOcean terms, grouped by product.
+
+## Support Articles
+
+Technical support for DigitalOcean accounts, teams, and infrastructure. See the [Support Home](https://docs.digitalocean.com/support/index.html.md) page for help with your account or infrastructure.
+
+- [Support articles index](https://docs.digitalocean.com/support/llms.txt): Every support article, grouped by topic.
+
+## Optional
+
+Large or high-churn listings. Skip these when context is limited; the recent release notes above cover freshness questions.
+
+- [Release notes archive](https://docs.digitalocean.com/release-notes/archive/index.html.md): Full historical listing (large).
+- [Release notes RSS](https://docs.digitalocean.com/release-notes/index.xml): Feed of individual release notes.
+- [Kubernetes changelog](https://docs.digitalocean.com/products/kubernetes/details/changelog/index.html.md): Separate high-frequency Kubernetes version updates.

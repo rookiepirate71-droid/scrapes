@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="2 2 28 28">
+  <title>managed-agents</title>
+  <path d="M9.19995 14.2H22.8" stroke="#005DFF" stroke-width="1.08" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M7.19995 17.8H24.8" stroke="#005DFF" stroke-width="1.08" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M5.19995 21.3999H26.8" stroke="#005DFF" stroke-width="1.08" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M3.19995 25H28.8" stroke="#005DFF" stroke-width="1.08" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M16 14.2C17.9882 14.2 19.6 12.5882 19.6 10.6C19.6 8.61177 17.9882 7 16 7C14.0118 7 12.4 8.61177 12.4 10.6C12.4 12.5882 14.0118 14.2 16 14.2Z" stroke="#005DFF" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 11.72C16.6186 11.72 17.12 11.2185 17.12 10.6C17.12 9.98142 16.6186 9.47998 16 9.47998C15.3814 9.47998 14.88 9.98142 14.88 10.6C14.88 11.2185 15.3814 11.72 16 11.72Z" fill="#005DFF"/>
+</svg>

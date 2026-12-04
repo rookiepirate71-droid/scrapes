@@ -1,0 +1,987 @@
+<html lang="en"><head><style type="text/css">.truste_caIcon_display {display: block !important;}</style><style type="text/css">.truste_cursor_pointer {cursor: pointer;}.truste_border_none {border: none;}</style><style type="text/css">.ta-display-none { display: none; }</style><style type="text/css"> .truste_caIcon_display, a#teconsent {color: #4d5b7c;font-family: Inter, sans-serif;font-size: 14px;font-weight: 400;} .truste_popframe {border-radius: 16px;border: 1px solid #1F403E;box-shadow: none;} .truste-close-button-img {filter: invert(98%) sepia(7%) saturate(90%) hue-rotate(141deg) brightness(200%) contrast(100%);} .truste_box_overlay_inner {height: inherit;} .truste_popframe {height: inherit;} #loading2 {height:342px !important} .truste_cm_outerdiv {overflow: auto;} .truste_box_overlay {min-height: 94%;display: flex;align-items: flex-start!important;justify-content: flex-start;box-sizing: border-box;} @media screen and (max-width: 520px) {.truste_box_overlay {top: 0; left: 0; transform: none;}}</style>
+    
+<script type="text/javascript" integrity="sha384-0QKRyflfD7HralXNtrlEj+djFxUCAlXdIRQwss7f2ldUa/xkc6Ra0akH4jxA0SXw" crossorigin="anonymous" async="" src="https://cdn.amplitude.com/libs/analytics-browser-gtm-2.12.2-min.js.gz"></script><script type="text/javascript" async="" src="https://cdn.amplitude.com/libs/analytics-browser-gtm-wrapper-3.15.0.js.br"></script><script type="text/javascript" async="" src="https://www.googletagmanager.com/gtag/js?id=G-TYR2BYTLL0&amp;cx=c&amp;gtm=4e6c21"></script><script type="text/javascript" src="https://segment.digitalocean.com/next-integrations/actions/amplitude-plugins/0d6911983fe714721984.js" async="" status="loaded"></script><script type="text/javascript" async="" src="https://segment.digitalocean.com/analytics.js/v1/PdAqZ1G1scddUCiOO651LXOXHFaOuhxD/analytics.min.js"></script><script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-KHWBBT"></script><script>
+var pdocsTheme = new URLSearchParams(window.location.search).get('theme');
+if (pdocsTheme === 'light' || pdocsTheme === 'dark') {
+    document.documentElement.dataset.theme = pdocsTheme;
+} else if (localStorage.pdocsTheme) {
+    document.documentElement.dataset.theme = localStorage.pdocsTheme;
+}
+</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="description" content="Information on DigitalOcean product features, pricing, availability, and limits; how to use products from the Control Panel; how to manage your …">
+
+<meta name="generator" content="Hugo 0.166.0">
+
+<meta name="google-site-verification" content="CAYPZwe7daX8KlYYZfB4VMjfT4g8Tqrrc4Q3g_wMvI8">
+
+<meta name="og:site_name" content="DigitalOcean">
+<meta name="og:type" content="article">
+
+<meta name="twitter:site" content="DigitalOcean">
+<meta name="twitter:creator" content="@DigitalOcean">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://docs.digitalocean.com/products/">
+
+<link rel="canonical" href="https://docs.digitalocean.com/products/">
+<meta name="keywords" content="DigitalOcean, cloud computing">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "author": {
+    "@type": "Organization",
+    "name": "DigitalOcean",
+    "url": "https://www.digitalocean.com"
+  },
+  "dateModified": "2026-09-01",
+  "datePublished": "2018-06-26",
+  "description": "Information on DigitalOcean product features, pricing, availability, and limits; how to use products from the Control Panel; how to manage your …",
+  "headline": "Product Home",
+  "image": "https://www.digitalocean.com/_next/static/media/intro-to-cloud.d49bc5f7.jpeg",
+  "inLanguage": "en",
+  "keywords": "DigitalOcean, cloud computing",
+  "mainEntityOfPage": {
+    "@id": "https://docs.digitalocean.com/products/",
+    "@type": "WebPage"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.digitalocean.com/_next/static/media/logo.b31e883e.svg"
+    },
+    "name": "DigitalOcean"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css" integrity="sha384-L1dWfspMTHU/ApYnFiMz2QID/PlP1xCW9visvBdbEkOLkSSWsP6ZJWhPw6apiXxU" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/bundle.min.74657394e99bcbab471ed980606ddabc775257acdee780387c8b0076a74e0ab0c845ee9514cb94b4ee250cdbd4e5683806927c4950e5dd387d5de27872e8aae7.css" integrity="sha512-dGVzlOmby6tHHtmAYG3avHdSV6ze54A4fIsAdqdOCrDIRe6VFMuUtO4lDNvU5Wg4BpJ8SVDl3Th9XeJ4cuiq5w=="><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+<title>Product Home | DigitalOcean Documentation</title>
+
+<style id="genai-chatbot-style">@keyframes genai-spin{to{transform:rotate(360deg)}}</style><style>.ais-Breadcrumb-list,.ais-CurrentRefinements-list,.ais-HierarchicalMenu-list,.ais-Hits-list,.ais-InfiniteHits-list,.ais-InfiniteResults-list,.ais-Menu-list,.ais-NumericMenu-list,.ais-Pagination-list,.ais-RatingMenu-list,.ais-RefinementList-list,.ais-Results-list,.ais-ToggleRefinement-list{list-style:none;margin:0;padding:0}.ais-ClearRefinements-button,.ais-CurrentRefinements-delete,.ais-CurrentRefinements-reset,.ais-GeoSearch-redo,.ais-GeoSearch-reset,.ais-HierarchicalMenu-showMore,.ais-InfiniteHits-loadMore,.ais-InfiniteHits-loadPrevious,.ais-InfiniteResults-loadMore,.ais-Menu-showMore,.ais-RangeInput-submit,.ais-RefinementList-showMore,.ais-SearchBox-reset,.ais-SearchBox-submit,.ais-VoiceSearch-button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;line-height:normal;overflow:visible;padding:0;-webkit-user-select:none;-moz-user-select:none;user-select:none}.ais-ClearRefinements-button::-moz-focus-inner,.ais-CurrentRefinements-delete::-moz-focus-inner,.ais-CurrentRefinements-reset::-moz-focus-inner,.ais-GeoSearch-redo::-moz-focus-inner,.ais-GeoSearch-reset::-moz-focus-inner,.ais-HierarchicalMenu-showMore::-moz-focus-inner,.ais-InfiniteHits-loadMore::-moz-focus-inner,.ais-InfiniteHits-loadPrevious::-moz-focus-inner,.ais-InfiniteResults-loadMore::-moz-focus-inner,.ais-Menu-showMore::-moz-focus-inner,.ais-RangeInput-submit::-moz-focus-inner,.ais-RefinementList-showMore::-moz-focus-inner,.ais-SearchBox-reset::-moz-focus-inner,.ais-SearchBox-submit::-moz-focus-inner,.ais-VoiceSearch-button::-moz-focus-inner{border:0;padding:0}.ais-ClearRefinements-button[disabled],.ais-CurrentRefinements-delete[disabled],.ais-CurrentRefinements-reset[disabled],.ais-GeoSearch-redo[disabled],.ais-GeoSearch-reset[disabled],.ais-HierarchicalMenu-showMore[disabled],.ais-InfiniteHits-loadMore[disabled],.ais-InfiniteHits-loadPrevious[disabled],.ais-InfiniteResults-loadMore[disabled],.ais-Menu-showMore[disabled],.ais-RangeInput-submit[disabled],.ais-RefinementList-showMore[disabled],.ais-SearchBox-reset[disabled],.ais-SearchBox-submit[disabled],.ais-VoiceSearch-button[disabled]{cursor:default}.ais-HierarchicalMenu-showMore,.ais-InfiniteHits-loadMore,.ais-InfiniteHits-loadPrevious,.ais-Menu-showMore,.ais-RefinementList-showMore{overflow-anchor:none}.ais-Breadcrumb-item,.ais-Breadcrumb-list,.ais-Pagination-list,.ais-PoweredBy,.ais-RangeInput-form,.ais-RatingMenu-link{align-items:center;display:flex}.ais-GeoSearch,.ais-GeoSearch-map{height:100%}.ais-HierarchicalMenu-list .ais-HierarchicalMenu-list{margin-left:1em}.ais-PoweredBy-logo{display:block;height:1.2em;width:auto}.ais-PoweredBy-text{margin-right:.3rem}.ais-RatingMenu-starIcon{display:block;height:20px;width:20px}.ais-SearchBox-input::-ms-clear,.ais-SearchBox-input::-ms-reveal{display:none;height:0;width:0}.ais-SearchBox-input::-webkit-search-cancel-button,.ais-SearchBox-input::-webkit-search-decoration,.ais-SearchBox-input::-webkit-search-results-button,.ais-SearchBox-input::-webkit-search-results-decoration{display:none}.ais-RangeSlider .rheostat{margin-bottom:40px;margin-top:40px;overflow:visible}.ais-RangeSlider .rheostat-background{height:6px;top:0;width:100%}.ais-RangeSlider .rheostat-handle{margin-left:-12px;top:-7px}.ais-RangeSlider .rheostat-background{background-color:#fff;border:1px solid #aaa;position:relative}.ais-RangeSlider .rheostat-progress{background-color:#333;height:4px;position:absolute;top:1px}.rheostat-handle{background-color:#fff;border:1px solid #333;border-radius:50%;cursor:grab;height:20px;position:relative;width:20px;z-index:1}.rheostat-marker{background-color:#aaa;height:5px;margin-left:-1px;position:absolute;width:1px}.rheostat-marker--large{height:9px}.rheostat-value{padding-top:15px}.rheostat-tooltip,.rheostat-value{margin-left:50%;position:absolute;text-align:center;transform:translateX(-50%)}.rheostat-tooltip{top:-22px}body.algolia-universal-search_modal_opened{overflow:hidden}div.algolia-universal-search.algolia-universal-search_inline .instructions-bar{display:none}div.algolia-universal-search.algolia-universal-search_inline:focus-within .instructions-bar{display:block}div.algolia-universal-search.algolia-universal-search_modal div.widget-container.opened{visibility:visible}div.algolia-universal-search.algolia-universal-search_inline .escape{display:none}div.algolia-universal-search.algolia-universal-search_modal div.widget-container{background-color:#000;background-color:rgba(0,0,0,.4);height:100%;left:0;overflow:auto;position:fixed;top:0;visibility:hidden;width:100%;z-index:16777271}div.algolia-universal-search .widget-content{position:relative}div.algolia-universal-search.algolia-universal-search_modal .widget-content{background-color:#f3f5f9;border-radius:3px;box-shadow:0 2px 20px rgba(3,27,78,.1);box-sizing:border-box;height:auto;left:50%;margin:auto;max-height:70%;max-width:1200px;position:absolute;top:15%;transform:translate(-50%);width:70%}div.algolia-universal-search div.widget-content{display:grid;grid-template-rows:auto 1fr}div.algolia-universal-search div#searchbox-widget-container .search_icon{left:20px;position:absolute;top:24px}div.algolia-universal-search div#searchbox-widget-container input{background:none;border:1px solid #e5e8ed;border-radius:3px 3px 0 0;box-sizing:border-box;color:#031b4e;font-size:20px;line-height:30px;padding:16px 54px 12px;width:100%}div.algolia-universal-search div#searchbox-widget-container input:focus{outline:none}div.algolia-universal-search div#searchbox-widget-container .loading-indicator{padding:16px;text-align:center}div.algolia-universal-search div#results-widget-container{background:#fff;display:grid;grid-template-rows:min-content;overflow-y:auto;padding:20px}@media(min-width:1025px){div.algolia-universal-search div#results-widget-container{grid-template-columns:1.5fr 1fr;grid-template-rows:auto}}div.algolia-universal-search div#results-widget-container h2{color:#99a1b3;font-size:14px;font-weight:400;line-height:150%;margin-bottom:0;padding:0 15px}div.algolia-universal-search div#results-widget-container li{border-radius:6px;margin-bottom:5px;padding:10px 15px 5px;position:relative}div.algolia-universal-search div#results-widget-container li .return{position:absolute;right:9.5px;top:10px}div.algolia-universal-search div#results-widget-container li a{color:#031b4e;display:block;text-decoration:none}div.algolia-universal-search div#results-widget-container li a .eyebrow{color:#5b6987;font-size:10px;font-weight:600;text-transform:uppercase}div.algolia-universal-search div#results-widget-container li a em{color:#0069ff;font-style:normal}div.algolia-universal-search div#results-widget-container li a h4{font-size:18px;font-weight:400;margin:5px 0;text-transform:normal}div.algolia-universal-search div#results-widget-container li a p{color:#5b6987;font-size:14px;margin:0 0 5px}div.algolia-universal-search div#results-widget-container .navigate-highlighted,div.algolia-universal-search div#results-widget-container li:hover{background:#e5e8ed}div.algolia-universal-search div#results-widget-container .navigate-highlighted a,div.algolia-universal-search div#results-widget-container li:hover a{background-image:url(https://assets.digitalocean.com/labs/search/enter.svg);background-position:100% 0;background-repeat:no-repeat}div.algolia-universal-search div#results-widget-container .primary-content h2{display:none}div.algolia-universal-search div#results-widget-container .primary-content .ais-Highlight-highlighted{background:none;color:inherit}div.algolia-universal-search div#results-widget-container .primary-content .ais-Hits--empty{color:#031b4e;padding:0 15px}div.algolia-universal-search div#results-widget-container .secondary-content{margin-left:5px}div.algolia-universal-search div#results-widget-container .secondary-content li{margin-left:5px;padding-left:10px;padding-right:10px}div.algolia-universal-search div#results-widget-container .secondary-content .navigate-highlighted,div.algolia-universal-search div#results-widget-container .secondary-content li:hover{background:#e5e8ed}div.algolia-universal-search div#results-widget-container .secondary-content .ais-Highlight-highlighted{background:none;color:inherit}div.algolia-universal-search div#results-widget-container .navigate-highlighted{background:#e5e8ed}div.algolia-universal-search.algolia-universal-search_no-secondary div#results-widget-container{display:block}div.algolia-universal-search .instructions-bar{background:#fff;border-radius:0 0 3px 3px;border-top:1px solid #f3f5f9;bottom:0;color:#5b6987;font-size:12px;left:0;line-height:12px;padding:15px 20px 12px;right:0}div.algolia-universal-search .instructions-bar .label{padding:0 16px 0 4px}div.algolia-universal-search .instructions-bar svg{display:inline-block;vertical-align:middle}div.algolia-universal-search .instructions-bar svg.return{position:relative;top:1px}div.algolia-universal-search div#results-widget-container.no--search{display:none}</style><style>#teconsent {font-size: inherit;}</style><style id="ta-display-style-base">.ta-hide{visibility:hidden!important;opacity:0!important;transition:opacity 300ms ease-in,visibility 0s ease-in 300ms}.ta-display-hide{display:none!important}.ta-show{visibility:visible!important;opacity:1!important}</style><style id="ta-display-style">/* */</style><script defer="" async="" src="https://pocustrack.com/pocus.js" data-pocus-project-id="e0b704fa-d836-44f4-9283-b4b5ef8de34e"></script></head>
+
+<body>
+
+    
+    <script>
+    if (window.top !== window.self) {
+        document.body.classList.add('in-iframe');
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a').forEach(function(a) {
+                a.target = '_blank';
+                a.rel = 'noopener';
+            });
+        });
+    }
+    </script>
+
+    
+    
+
+
+
+
+    
+
+
+
+    
+
+
+
+    
+    <header id="top-nav" class="pico container-fluid"><nav>
+    
+    <button id="mobile-menu" class="mobile-nav" aria-label="Menu" aria-expanded="false" aria-controls="left-nav">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    
+    <ul>
+        <li id="top-nav-title-logo">
+            <a href="https://docs.digitalocean.com/"><div id="logo"><svg viewBox="0 0 156 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.2947 27V21.7718C18.7578 21.7718 22.9578 16.287 20.8736 10.4494C20.1157 8.30044 18.4105 6.5684 16.2947 5.79861C10.5473 3.68168 5.14736 7.97969 5.14736 13.4965H0C0 4.676 8.39998 -2.22007 17.4947 0.666657C21.4736 1.91757 24.6315 5.15712 25.8947 9.19853C28.7368 18.4681 21.9789 27 13.2947 27Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.2937 21.8041H8.17792V16.608H13.2937V21.8041Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.17732 25.815H4.22996V21.8057H8.17732V25.815Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.23308 21.806H0.917302V18.4702H4.2015V21.806H4.23308Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M46.8249 7.82554C45.3246 6.78287 43.4493 6.24573 41.2614 6.24573H36.5106V21.5383H41.2614C43.4493 21.5383 45.3246 20.9696 46.8249 19.8637C47.6375 19.2634 48.2939 18.4419 48.7314 17.3992C49.169 16.3565 49.4191 15.1559 49.4191 13.7972C49.4191 12.4386 49.2003 11.2379 48.7314 10.2269C48.2939 9.18418 47.6688 8.36268 46.8249 7.82554ZM39.2949 8.80664H40.7951C42.4517 8.80664 43.8269 9.1226 44.8583 9.78613C46.0148 10.4812 46.6087 11.8399 46.6087 13.7673C46.6087 15.7578 46.0148 17.1481 44.8583 17.9064C43.8582 18.5699 42.5142 18.9175 40.8264 18.9175H39.3261V8.80664H39.2949Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M52.7629 6.0249C52.2941 6.0249 51.919 6.18288 51.6064 6.49885C51.2939 6.81481 51.1064 7.19397 51.1064 7.66791C51.1064 8.14185 51.2626 8.52101 51.5752 8.86857C51.8877 9.18453 52.2941 9.34251 52.7629 9.34251C53.2317 9.34251 53.6068 9.18453 53.9506 8.86857C54.2632 8.55261 54.4194 8.14185 54.4194 7.66791C54.4194 7.19397 54.2632 6.81481 53.9506 6.49885C53.6068 6.21448 53.2005 6.0249 52.7629 6.0249Z" fill="currentColor"></path>
+<path d="M51.3883 10.7314H54.0763V21.5057H51.3883V10.7314Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M63.7931 11.6481C62.9805 10.9214 62.0741 10.5106 61.1052 10.5106C59.6361 10.5106 58.3859 11.0162 57.4483 12.0588C56.4793 13.0699 56.0105 14.3654 56.0105 15.9136C56.0105 17.4302 56.4793 18.7257 57.417 19.7683C58.3547 20.7794 59.6049 21.285 61.0739 21.285C62.1053 21.285 62.9805 21.0006 63.7306 20.4319V20.6846C63.7306 21.5693 63.4806 22.2644 63.043 22.7384C62.5742 23.2123 61.9178 23.4651 61.1364 23.4651C59.8862 23.4651 59.1361 22.9596 58.1671 21.6957L56.3543 23.4651L56.4168 23.5283C56.8232 24.097 57.417 24.6342 58.1984 25.1397C58.9798 25.6452 60.0112 25.9296 61.1677 25.9296C62.7617 25.9296 64.0432 25.4241 64.9808 24.4446C65.9185 23.4651 66.4186 22.1381 66.4186 20.5266V10.7318H63.7931V11.6481ZM63.0745 17.9998C62.6057 18.5369 62.0118 18.7897 61.2304 18.7897C60.4491 18.7897 59.8552 18.5369 59.4176 17.9998C58.9488 17.4626 58.73 16.7675 58.73 15.8828C58.73 14.9981 58.9488 14.303 59.4176 13.7659C59.8865 13.2287 60.4803 12.976 61.2304 12.976C62.0118 12.976 62.6057 13.2287 63.0745 13.7659C63.5433 14.303 63.7621 15.0297 63.7621 15.8828C63.7934 16.7675 63.5433 17.4626 63.0745 17.9998Z" fill="currentColor"></path>
+<path d="M68.7036 10.7314H71.3916V21.5058H68.7036V10.7314Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M70.0782 6.0249C69.6093 6.0249 69.2343 6.18288 68.9217 6.49885C68.6092 6.81481 68.4216 7.19397 68.4216 7.66791C68.4216 8.14185 68.5779 8.52101 68.8905 8.86857C69.203 9.18453 69.6093 9.34251 70.0782 9.34251C70.547 9.34251 70.9221 9.18453 71.2659 8.86857C71.5784 8.55261 71.7347 8.14185 71.7347 7.66791C71.7347 7.19397 71.5784 6.81481 71.2659 6.49885C70.9221 6.21448 70.547 6.0249 70.0782 6.0249Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M77.2656 7.82446H74.6402V10.7313H73.1086V13.1958H74.6402V17.6509C74.6402 19.0411 74.9214 20.0522 75.4528 20.621C76.0154 21.1897 76.9843 21.5057 78.3283 21.5057C78.7659 21.5057 79.2034 21.5057 79.641 21.4741H79.766V19.0095L78.8596 19.0727C78.2345 19.0727 77.7969 18.9464 77.5782 18.7252C77.3594 18.504 77.2656 18.0301 77.2656 17.3033V13.2274H79.766V10.7629H77.2656V7.82446Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M92.3331 6.21277H95.021V21.5054H92.3331V6.21277Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M122.056 17.6514C121.587 18.1885 121.087 18.6625 120.712 18.9152C120.337 19.168 119.868 19.2628 119.337 19.2628C118.555 19.2628 117.899 18.9784 117.399 18.3781C116.899 17.7778 116.617 17.0195 116.617 16.1032C116.617 15.1869 116.867 14.4286 117.367 13.8282C117.868 13.2279 118.524 12.9435 119.305 12.9435C120.18 12.9435 121.087 13.4807 121.868 14.4286L123.65 12.7224C122.493 11.2057 121.024 10.5106 119.274 10.5106C117.805 10.5106 116.524 11.0478 115.492 12.122C114.461 13.1963 113.929 14.5233 113.929 16.1348C113.929 17.7462 114.461 19.1048 115.492 20.1475C116.524 21.2218 117.805 21.7589 119.274 21.7589C121.212 21.7589 122.775 20.9058 123.837 19.3576L122.056 17.6514Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M133.058 12.2504C132.683 11.7132 132.152 11.2709 131.527 10.9549C130.902 10.6389 130.152 10.481 129.308 10.481C127.808 10.481 126.589 11.0497 125.682 12.124C124.776 13.2298 124.338 14.5885 124.338 16.1683C124.338 17.8113 124.838 19.1383 125.807 20.181C126.776 21.1921 128.089 21.7292 129.683 21.7292C131.496 21.7292 132.965 21.0025 134.09 19.5491L134.152 19.4859L132.402 17.7797C132.246 17.9693 131.996 18.1905 131.808 18.4116C131.558 18.6644 131.308 18.854 131.027 18.9804C130.62 19.1699 130.183 19.2963 129.683 19.2963C128.933 19.2963 128.339 19.0751 127.87 18.6328C127.432 18.222 127.182 17.6849 127.12 16.9898H134.215L134.246 16.0103C134.246 15.3152 134.152 14.6517 133.965 14.0197C133.715 13.3562 133.433 12.7875 133.058 12.2504ZM127.213 14.7769C127.338 14.2714 127.588 13.8291 127.901 13.5131C128.276 13.1655 128.745 12.976 129.307 12.976C129.964 12.976 130.464 13.1655 130.808 13.5447C131.12 13.8922 131.308 14.303 131.339 14.8085H127.213V14.7769Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M143.343 11.5533C142.531 10.8582 141.405 10.5106 139.999 10.5106C139.093 10.5106 138.28 10.7002 137.53 11.0794C136.842 11.4269 136.154 12.0272 135.717 12.8171L135.748 12.8487L137.467 14.5233C138.186 13.3859 138.967 12.9751 139.999 12.9751C140.562 12.9751 141.03 13.1331 141.374 13.4175C141.718 13.7018 141.905 14.081 141.905 14.5865V15.1237C141.249 14.9341 140.593 14.8077 139.936 14.8077C138.592 14.8077 137.53 15.1237 136.717 15.7556C135.904 16.3875 135.498 17.3038 135.498 18.4413C135.498 19.4524 135.842 20.2739 136.53 20.8742C137.217 21.4745 138.092 21.7589 139.124 21.7589C140.155 21.7589 141.093 21.3481 141.968 20.6214V21.5061H144.593V14.5865C144.562 13.2595 144.156 12.2484 143.343 11.5533ZM138.59 17.3986C138.903 17.1774 139.309 17.0826 139.872 17.0826C140.528 17.0826 141.216 17.209 141.903 17.4618V18.5045C141.31 19.0416 140.528 19.326 139.591 19.326C139.122 19.326 138.778 19.2312 138.528 19.01C138.278 18.8204 138.153 18.5677 138.153 18.2201C138.153 17.8725 138.278 17.5882 138.59 17.3986Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M154.875 11.7415C154.125 10.8884 153.093 10.4777 151.749 10.4777C150.687 10.4777 149.811 10.7936 149.186 11.394V10.7304H146.561V21.5048H149.249V15.5647C149.249 14.7432 149.436 14.1112 149.811 13.6373C150.186 13.1633 150.718 12.9422 151.405 12.9422C151.999 12.9422 152.468 13.1317 152.812 13.5425C153.156 13.9533 153.312 14.522 153.312 15.2487V21.4732H156V15.2487C156 13.7637 155.625 12.5946 154.875 11.7415Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M88.9599 11.5533C88.1472 10.8582 87.022 10.5106 85.6155 10.5106C84.7091 10.5106 83.8965 10.7002 83.1464 11.0794C82.4587 11.4269 81.7711 12.0272 81.3336 12.8171L81.3648 12.8487L83.0839 14.5233C83.8027 13.3859 84.5841 12.9751 85.6155 12.9751C86.1781 12.9751 86.647 13.1331 86.9908 13.4175C87.3346 13.7018 87.5221 14.081 87.5221 14.5865V15.1237C86.8658 14.9341 86.2094 14.8077 85.553 14.8077C84.2091 14.8077 83.1464 15.1237 82.3337 15.7556C81.5211 16.3875 81.1148 17.3038 81.1148 18.4413C81.1148 19.4524 81.4586 20.2739 82.1462 20.8742C82.8338 21.4745 83.709 21.7589 84.7404 21.7589C85.7718 21.7589 86.7095 21.3481 87.5846 20.6214V21.5061H90.2101V14.5865C90.1788 13.2595 89.7725 12.2484 88.9599 11.5533ZM84.207 17.3986C84.5196 17.1774 84.9259 17.0826 85.4885 17.0826C86.1448 17.0826 86.8325 17.209 87.5201 17.4618V18.5045C86.9262 19.0416 86.1448 19.326 85.2072 19.326C84.7384 19.326 84.3945 19.2312 84.1445 19.01C83.8945 18.8204 83.7694 18.5677 83.7694 18.2201C83.7694 17.8725 83.8945 17.5882 84.207 17.3986Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M104.71 21.7269C100.428 21.7269 96.9269 18.1881 96.9269 13.8594C96.9269 9.53073 100.428 5.99194 104.71 5.99194C108.992 5.99194 112.492 9.53073 112.492 13.8594C112.492 18.1881 109.023 21.7269 104.71 21.7269ZM104.708 8.74072C101.926 8.74072 99.6756 11.0157 99.6756 13.8277C99.6756 16.6398 101.926 18.9147 104.708 18.9147C107.489 18.9147 109.74 16.6398 109.74 13.8277C109.74 11.0157 107.489 8.74072 104.708 8.74072Z" fill="currentColor"></path>
+</g>
+</svg>
+</div><span class="nav-divider" aria-hidden="true"></span>
+                <span class="nav-docs-label">Docs</span>
+            </a>
+        </li>
+    </ul>
+
+    
+    <ul id="section-links"><li class="top-nav-section-links">
+            <a href="https://docs.digitalocean.com/platform/">Platform</a>
+        </li><li class="top-nav-section-links active">
+            <a href="https://docs.digitalocean.com/products/" class="active" aria-current="page">Products</a>
+        </li><li class="top-nav-section-links">
+            <a href="https://docs.digitalocean.com/reference/">Reference</a>
+        </li><li class="top-nav-section-links">
+            <a href="https://docs.digitalocean.com/support/">Support</a>
+        </li>
+    </ul>
+
+    
+    <ul>
+        <li class="nav-search-wrapper">
+            <div class="nav-search-box">
+                <i class="fa-solid fa-magnifying-glass nav-search-icon" aria-hidden="true"></i>
+                
+                <input id="top-nav-search" type="search" name="search" placeholder="Search Docs..." aria-label="Search" autocomplete="off">
+                <kbd class="nav-search-shortcut" aria-hidden="true">Ctrl+K</kbd>
+            </div>
+        </li>
+        <li id="sign-up" class="not-mobile-nav">
+            <a href="https://cloud.digitalocean.com/registrations/new"><button>Sign Up</button></a>
+        </li>
+        <li>
+            <button id="light-dark-toggle" class="outline not-mobile-nav" type="button" aria-label="Toggle light or dark theme">
+                <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <g fill="currentColor" transform="translate(12 12)">
+    <circle r="3.2"></circle>
+    <g transform="rotate(0)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+    <g transform="rotate(45)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+    <g transform="rotate(90)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+    <g transform="rotate(135)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+    <g transform="rotate(180)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+    <g transform="rotate(225)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+    <g transform="rotate(270)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+    <g transform="rotate(315)">
+      <rect x="-1.1" y="-7.5" width="2.2" height="3.3" rx="1.1"></rect>
+    </g>
+  </g>
+</svg>
+</span>
+                <span class="theme-icon theme-icon-moon" aria-hidden="true">
+                    <i class="fa-regular fa-moon"></i>
+                </span>
+            </button>
+        </li>
+    </ul>
+</nav>
+
+    </header>
+    
+
+    <div class="main-grid">
+        <main id="content">
+            <div class="pico before-content">
+
+<nav id="breadcrumbs" aria-label="breadcrumb">
+<ul itemscope="" itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem"><span itemprop="name">
+        Product Home</span><meta itemprop="position" content="1">
+</li>
+</ul>
+</nav>
+<div class="feedback">
+    <span>
+        <button onclick="thumbRatingClicked(this, 'Page Rating','2026-09-01 00:00:00 \u002b0000 UTC', 1);">
+            <i class="fa-solid fa-thumbs-up"></i>
+        </button>
+        <button onclick="thumbRatingClicked(this, 'Page Rating','2026-09-01 00:00:00 \u002b0000 UTC', 0);">
+            <i class="fa-solid fa-thumbs-down"></i>
+        </button>
+    </span>
+    <span><a href="https://ideas.digitalocean.com/documentation">Give Feedback</a>
+    </span>
+</div>
+</div>
+
+            <section><blockquote class="agent-docs-directive" style="display:none">
+  <p><strong>For AI agents:</strong> The documentation index is at <a href="https://docs.digitalocean.com/llms.txt">https://docs.digitalocean.com/llms.txt</a>. Markdown versions of pages use the same URL with <code>index.html.md</code> in place of the HTML page (for example, append <code>index.html.md</code> to the directory path instead of opening the HTML document).</p>
+</blockquote>
+
+                <hgroup id="content-header">
+                    <h1>Product Home</h1><p>Last verified 1 Sep 2026</p><p>Information on DigitalOcean product features, pricing, availability, and limits; how to use products from the Control Panel; how to manage your account, teams, and billing; and platform details, release notes, and product policies.</p></hgroup>
+
+                <nav class="md-tools" aria-label="Page tools">
+    <a href="#" class="page-tool copy-text has-fa" data-copy-url="/products/llms.txt" aria-label="Copy llms.txt">
+        <i class="fa-regular fa-clipboard"></i> Copy llms.txt
+    </a>
+    <a href="/products/llms.txt" class="page-tool view-llms has-fa" target="_blank" rel="noopener" aria-label="View llms.txt">
+        <i class="fa-regular fa-file-lines"></i> View llms.txt <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+</nav>
+<h2 id="products">Products
+    <a href="#products" class="anchor has-fa" onclick="navigator.clipboard.writeText(window.location.origin + window.location.pathname + '#products');">
+        <i class="fa-solid fa-link"></i>
+    </a>
+</h2>
+<article class="card">
+    <a href="/products/digitalocean-ai-native-cloud/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/ml.8fa526f2000be550be4cf13328efa900204aadddf78ca969ef95c31dee1c9c94.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">DigitalOcean AI-Native Cloud</div>
+    </header><p>Build, train, and deploy AI agents with the DigitalOcean AI-Native Cloud.</p>
+</article>
+
+<div class="card-columns card-columns-2">
+<article class="card">
+    <a href="/products/compute/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/compute.d66b1a9db6617291fb864e1aecfdbe3eec2ca71149711a1e9c095ffc94a6f89e.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Compute</div>
+    </header><p>Build your application the way you want with our suite of compute products including VMs, managed containers, PaaS, and serverless functions.</p></article>
+
+<article class="card">
+    <a href="/products/data-services/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/data-services.1b2daa62fc7a9706c38911dd17ed968bdf107ae1b503f7a9372276c1ffffd539.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Data Services</div>
+    </header><p>Run application databases, support similarity search and AI retrieval workflows, and build retrieval-augmented generation (RAG) experiences using your own content.</p>
+</article>
+
+<article class="card">
+    <a href="/products/storage/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/storage.88a54399ff359086009b2e5dafc5791295f7d501d6556069bb31ac1dcacde3a2.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Storage</div>
+    </header><p>Store and access any amount of data reliably in the cloud, with S3-compatible Spaces Object Storage, network-based Volumes block storage, or NFS-based Network File Storage.</p></article>
+
+<article class="card">
+    <a href="/products/databases/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/databases.0f9e9a4851eafdab6e70319c75868400cbe7e32cd267b4616704eb5749956e6d.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Managed Databases</div>
+    </header><p>Run fully managed database clusters running your choice of database engine and avoid manual setup and maintenance.</p>
+</article>
+
+<article class="card">
+    <a href="/products/images/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/images.68971ccd151cd28f238e2c2a252c4281c8916c344a355f557a4ebcc7b67c149c.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Containers and Images</div>
+    </header><p>Create backups, upload custom images, use preconfigured images to create resources, and store Docker images in a private registry.</p>
+</article>
+
+<article class="card">
+    <a href="/products/networking/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/networking.8ce61209d990cc1c01165492e38bc20ff73c12a59a93ea2fce5f487949e23b78.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Networking</div>
+    </header><p>Secure and control the traffic to your applications with VPC networking, traffic filtering, and load balancing.</p>
+</article>
+
+<article class="card">
+    <a href="/products/management/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/management.503374e39d08023d9687f3328e8318a037680ba534ff49f76f55a4a372ac12b3.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Management</div>
+    </header><p>Track the health of your infrastructure, URLs, and more, set alerts to stay informed, and organize your resources with projects.</p>
+</article>
+
+</div>
+
+<h2 id="platform">Platform
+    <a href="#platform" class="anchor has-fa" onclick="navigator.clipboard.writeText(window.location.origin + window.location.pathname + '#platform');">
+        <i class="fa-solid fa-link"></i>
+    </a>
+</h2>
+<article class="card">
+    <a href="/platform/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/platform.50dba4c764fea6a8bb03ae7448789a23e7cf9c9353520d5826a54c13bb635051.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">DigitalOcean Platform Overview</div>
+    </header><p>Information about the DigitalOcean platform, like billing details, release notes, product availability by datacenter, support plans, and account details.</p>
+</article>
+
+<div class="card-columns card-columns-2">
+<article class="card">
+    <a href="/platform/billing/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/billing.357b31651da85802e1aa1c9f0b19cda7b26d5c971352f7176d1a130b21e088b7.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Billing</div>
+    </header><p>Information on billing, including invoices, spend alerts, payment methods, late payments, and taxes.</p>
+</article>
+
+<article class="card">
+    <a href="/platform/accounts/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/accounts.7c3a46a4e139957c37b1ba530846464f3b7432b7bc00793db0d8e788940ddf69.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Accounts</div>
+    </header><p>Manage your team membership and your name, sign-in method, session duration, and email subscriptions with your personal DigitalOcean account.</p>
+</article>
+
+<article class="card">
+    <a href="/reference/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/reference.a72a2841c2e021e1c757d2a5a0eeb174d079b38bffa1dc4c3452b72cede0a2a1.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Reference Home</div>
+    </header><p>Manage resources programmatically and integrate across the developer ecosystem with CLIs, APIs, and SDKs.</p>
+</article>
+
+<article class="card">
+    <a href="/support/" class="card-primary-action"></a>
+    <header>
+        <span class="card-icon">
+            <img src="/images/icons/support.91273ef64796cbf92aa09b42996c4fd5bae614b3ce3dd81c685d8da10c28f209.svg" alt="" width="24" height="24" decoding="async"></span>
+        <div class="card-title">Support Home</div>
+    </header><p>Looking for technical support for your DigitalOcean account or infrastructure? Browse product topics or open a ticket in the support portal.</p>
+</article>
+
+</div>
+
+<p><br><br></p>
+<article class="mostViewed">
+    <header>
+        Most Viewed Product Docs</header>
+    <ol><li>
+                <a href="/products/droplets/how-to/connect-with-console/" title="Use the Droplet Console from a web browser to connect to Droplets for native-like terminal access to your remote server." onclick="logToLooker('Click Popular Docs Link', '#1: \/products\/droplets\/how-to\/connect-with-console\/', 18996 )">
+                    <span id="mostViewedArticleName">How to Connect to Droplets with the Droplet Console</span>
+                </a>
+            </li><li>
+                <a href="/products/databases/postgresql/how-to/upgrade-version/" title="Upgrade your PostgreSQL cluster to the latest supported version of PostgreSQL from the Control Panel." onclick="logToLooker('Click Popular Docs Link', '#2: \/products\/databases\/postgresql\/how-to\/upgrade-version\/', 16603 )">
+                    <span id="mostViewedArticleName">How to Upgrade PostgreSQL to a New Version</span>
+                </a>
+            </li><li>
+                <a href="/products/droplets/how-to/create/" title="Create Droplets and customize the image, plan, authentication method, and quantity of Droplets you want." onclick="logToLooker('Click Popular Docs Link', '#3: \/products\/droplets\/how-to\/create\/', 10280 )">
+                    <span id="mostViewedArticleName">How to Create a Droplet</span>
+                </a>
+            </li><li>
+                <a href="/products/inference/details/pricing/" title="Inference pricing is usage-based. Serverless inference bills per input and output token, shown per million tokens and billed per thousand." onclick="logToLooker('Click Popular Docs Link', '#4: \/products\/inference\/details\/pricing\/', 9967 )">
+                    <span id="mostViewedArticleName">Inference Pricing</span>
+                </a>
+            </li><li>
+                <a href="/products/droplets/details/pricing/" title="Billing and pricing information for CPU and GPU Droplets, including bandwidth charges." onclick="logToLooker('Click Popular Docs Link', '#5: \/products\/droplets\/details\/pricing\/', 8505 )">
+                    <span id="mostViewedArticleName">Droplet Pricing</span>
+                </a>
+            </li><li>
+                <a href="/products/droplets/concepts/choosing-a-plan/" title="An in-depth comparison of v5 Droplet configurations and bundled CPU Droplet plans, including hardware, shared and dedicated CPUs, and guidance for choosing the right configuration." onclick="logToLooker('Click Popular Docs Link', '#6: \/products\/droplets\/concepts\/choosing-a-plan\/', 8202 )">
+                    <span id="mostViewedArticleName">Choosing the Right CPU Droplet Plan</span>
+                </a>
+            </li><li>
+                <a href="/products/digitalocean-ai-native-cloud/" title="Build, train, and deploy AI agents with the DigitalOcean AI-Native Cloud." onclick="logToLooker('Click Popular Docs Link', '#7: \/products\/digitalocean-ai-native-cloud\/', 6438 )">
+                    <span id="mostViewedArticleName">DigitalOcean AI-Native Cloud</span>
+                </a>
+            </li><li>
+                <a href="/products/inference/details/models/" title="DigitalOcean Inference supports 70+ models including OpenAI GPT, Claude, Llama, DeepSeek, Qwen, and Kimi through an OpenAI-compatible API." onclick="logToLooker('Click Popular Docs Link', '#8: \/products\/inference\/details\/models\/', 6146 )">
+                    <span id="mostViewedArticleName">Supported Models on DigitalOcean Inference</span>
+                </a>
+            </li><li>
+                <a href="/products/spaces/details/pricing/" title="Billing and pricing information for DigitalOcean Spaces, including storage and bandwidth costs." onclick="logToLooker('Click Popular Docs Link', '#9: \/products\/spaces\/details\/pricing\/', 5519 )">
+                    <span id="mostViewedArticleName">Spaces Pricing</span>
+                </a>
+            </li><li>
+                <a href="/products/droplets/how-to/recovery/recovery-console/" title="Use the Recovery Console to recover access to a Droplet. It provides out-of-band access regardless of your network settings. It emulates the access you would have if you were sitting down with a keyboard and monitor attached to the actual server." onclick="logToLooker('Click Popular Docs Link', '#10: \/products\/droplets\/how-to\/recovery\/recovery-console\/', 4735 )">
+                    <span id="mostViewedArticleName">How to Recover Access to Droplets using the Recovery Console</span>
+                </a>
+            </li></ol>
+</article>
+
+</section>
+        </main>
+        <aside id="left-nav" class="pico"><nav id="left-menu" data-menu="products" data-fragment-src="/left-menus.html">
+    <div class="mobile-nav section-list"></div><ul>
+    <li data-menu-key="/products/launchpad/|Launchpad"><a href="/products/launchpad/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/ml.8fa526f2000be550be4cf13328efa900204aadddf78ca969ef95c31dee1c9c94.svg" integrity="sha256-j6Um8gAL5VC+TPEzKO+pACBKrd33jKlp75XDHe4cnJQ="><span class="menuText">Launchpad</span>
+    </span></a>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/digitalocean-ai-native-cloud/|DigitalOcean AI-Native Cloud"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/digitalocean-ai-native-cloud/" class="contrast menu-link"><img src="/images/icons/ml.8fa526f2000be550be4cf13328efa900204aadddf78ca969ef95c31dee1c9c94.svg" integrity="sha256-j6Um8gAL5VC+TPEzKO+pACBKrd33jKlp75XDHe4cnJQ="><span class="menuText">DigitalOcean AI-Native Cloud</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-693569992" aria-label="Toggle DigitalOcean AI-Native Cloud section"></button>
+</div><ul class="menu-children" id="submenu-693569992">
+    <li class="has-submenu" data-menu-key="/products/managed-agents/|Managed Agents"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/managed-agents/" class="contrast menu-link"><img src="/images/icons/managed-agents.f79ae98f5da13fc4af3d14507de4224393c96848f50df6e94e7eb74a0a4f6e6f.svg" integrity="sha256-95rpj12hP8SvPRRQfeQiQ5PJaEj1DfbpTn63SgpPbm8="><span class="menuText">Managed Agents</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-161083399" aria-label="Toggle Managed Agents section"></button>
+</div><ul class="menu-children" id="submenu-161083399">
+    <li data-menu-key="/products/managed-agents/agent-harness-runtime/|Harness Runtime"><a href="/products/managed-agents/agent-harness-runtime/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/managed-agents.f79ae98f5da13fc4af3d14507de4224393c96848f50df6e94e7eb74a0a4f6e6f.svg" integrity="sha256-95rpj12hP8SvPRRQfeQiQ5PJaEj1DfbpTn63SgpPbm8="><span class="menuText">Harness Runtime</span>
+    </span>
+        <span class="pill pill-public">public</span></a>
+</li>
+
+
+        <li data-menu-key="/products/managed-agents/action-gateway/|Action Gateway"><a href="/products/managed-agents/action-gateway/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/managed-agents.f79ae98f5da13fc4af3d14507de4224393c96848f50df6e94e7eb74a0a4f6e6f.svg" integrity="sha256-95rpj12hP8SvPRRQfeQiQ5PJaEj1DfbpTn63SgpPbm8="><span class="menuText">Action Gateway</span>
+    </span>
+        <span class="pill pill-public">public</span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li data-menu-key="/products/inference/|Inference"><a href="/products/inference/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/inference.24362430b69afba05c09d7eadc2fa10f93c6c9f235e29bd9f7417e891d707dcd.svg" integrity="sha256-JDYkMLaa+6BcCdfq3C+hD5PGyfI14pvZ90F+iR1wfc0="><span class="menuText">Inference</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/evaluations/|Evaluations"><a href="/products/evaluations/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/evaluations.b8ed0cff19a8b5166f8b1d6f7af229758880d48aaf889481bb936d3a5d27a136.svg" integrity="sha256-uO0M/xmotRZvix1vevIpdYiA1IqviJSBu5NtOl0noTY="><span class="menuText">Evaluations</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/gpu-droplets/|GPU Droplets"><a href="/products/gpu-droplets/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/droplets.f4877fc574e6b07f8fb9608e252be4160ebecd65569acea11775a046b9370c6f.svg" integrity="sha256-9Id/xXTmsH+PuWCOJSvkFg6+zWVWms6hF3WgRrk3DG8="><span class="menuText">GPU Droplets</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/marketplace/1-click-models/|1-Click Models"><a href="/products/marketplace/1-click-models/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/marketplace.6eb4c8240f6fd707ebe2218018dc699d375e2e3e9885d7fb3e760a9fc120a68e.svg" integrity="sha256-brTIJA9v1wfr4iGAGNxpnTdeLj6Yhdf7PnYKn8Egpo4="><span class="menuText">1-Click Models</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/bare-metal-gpus/|Bare Metal GPUs"><a href="/products/bare-metal-gpus/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/bare-metal-gpus.7498b79d7a8142afb95399794d7f631c490388aa4fb5b30d9021292dca01d125.svg" integrity="sha256-dJi3nXqBQq+5U5l5TX9jHEkDiKpPtbMNkCEpLcoB0SU="><span class="menuText">Bare Metal GPUs</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/paperspace/|Paperspace"><a href="/products/paperspace/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/ml.8fa526f2000be550be4cf13328efa900204aadddf78ca969ef95c31dee1c9c94.svg" integrity="sha256-j6Um8gAL5VC+TPEzKO+pACBKrd33jKlp75XDHe4cnJQ="><span class="menuText">Paperspace</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/compute/|Compute"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/compute/" class="contrast menu-link"><img src="/images/icons/compute.d66b1a9db6617291fb864e1aecfdbe3eec2ca71149711a1e9c095ffc94a6f89e.svg" integrity="sha256-1msanbZhcpH7hk4a7P2+PuwspxFJcRoenAlf/JSm+J4="><span class="menuText">Compute</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-2317221964" aria-label="Toggle Compute section"></button>
+</div><ul class="menu-children" id="submenu-2317221964">
+    <li data-menu-key="/products/droplets/|Droplets"><a href="/products/droplets/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/droplets.f4877fc574e6b07f8fb9608e252be4160ebecd65569acea11775a046b9370c6f.svg" integrity="sha256-9Id/xXTmsH+PuWCOJSvkFg6+zWVWms6hF3WgRrk3DG8="><span class="menuText">Droplets</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/app-platform/|App Platform"><a href="/products/app-platform/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/app-platform.965eeb0520b4c178cc9bf64423065e5aa5c2f47ad6102384e37beca3c079f287.svg" integrity="sha256-ll7rBSC0wXjMm/ZEIwZeWqXC9HrWECOE43vso8B58oc="><span class="menuText">App Platform</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/kubernetes/|Kubernetes"><a href="/products/kubernetes/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/kubernetes.5c9f5538fc3c9db4ddd19b3b4c2166c4e06a899c3582345cc892b570bd214072.svg" integrity="sha256-XJ9VOPw8nbTd0Zs7TCFmxOBqiZw1gjRcyJK1cL0hQHI="><span class="menuText">Kubernetes</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/functions/|Functions"><a href="/products/functions/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/functions.b0bb037d0e06c09d659cd32aeb2b48c4195d6e824680f25a98d7ed1c24010331.svg" integrity="sha256-sLsDfQ4GwJ1lnNMq6ytIxBldboJGgPJamNftHCQBAzE="><span class="menuText">Functions</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/cloudways/|Cloudways"><a href="/products/cloudways/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/cloudways.4200c764fb56e3bab6adc9c1009bfd314c9c555e4583882b57f4a571a854ac89.svg" integrity="sha256-QgDHZPtW47q2rcnBAJv9MUycVV5Fg4grV/SlcahUrIk="><span class="menuText">Cloudways</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/microvms/|MicroVMs"><a href="/products/microvms/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/compute.d66b1a9db6617291fb864e1aecfdbe3eec2ca71149711a1e9c095ffc94a6f89e.svg" integrity="sha256-1msanbZhcpH7hk4a7P2+PuwspxFJcRoenAlf/JSm+J4="><span class="menuText">MicroVMs</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/data-services/|Data Services"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/data-services/" class="contrast menu-link"><img src="/images/icons/data-services.1b2daa62fc7a9706c38911dd17ed968bdf107ae1b503f7a9372276c1ffffd539.svg" integrity="sha256-Gy2qYvx6lwbDiRHdF+2Wi98QeuG1A/epNyJ2wf//1Tk="><span class="menuText">Data Services</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-1033364999" aria-label="Toggle Data Services section"></button>
+</div><ul class="menu-children" id="submenu-1033364999">
+    <li class="has-submenu" data-menu-key="/products/databases/|Managed Databases"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/databases/" class="contrast menu-link"><img src="/images/icons/databases.0f9e9a4851eafdab6e70319c75868400cbe7e32cd267b4616704eb5749956e6d.svg" integrity="sha256-D56aSFHq/atucDGcdYaEAMvn4yzSZ7RhZwTrV0mVbm0="><span class="menuText">Managed Databases</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-1772418751" aria-label="Toggle Managed Databases section"></button>
+</div><ul class="menu-children" id="submenu-1772418751">
+    <li data-menu-key="/products/databases/postgresql/|PostgreSQL"><a href="/products/databases/postgresql/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/postgresql.064083ca59bb43b3c9d2b839908c0df4f0db85f45140eed475bdd9ff408945c5.svg" integrity="sha256-BkCDylm7Q7PJ0rg5kIwN9PDbhfRRQO7Udb3Z/0CJRcU="><span class="menuText">PostgreSQL</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/databases/mysql/|MySQL"><a href="/products/databases/mysql/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/mysql.1653501924199a405df10a0211c1304b2edcd1247cfa055d61f8136083c6f95c.svg" integrity="sha256-FlNQGSQZmkBd8QoCEcEwSy7c0SR8+gVdYfgTYIPG+Vw="><span class="menuText">MySQL</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/databases/kafka/|Kafka"><a href="/products/databases/kafka/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/kafka.879b084bf0a87d620e08715fc9119e41a30e7c38ab00abf894d3ebce6104df12.svg" integrity="sha256-h5sIS/CofWIOCHFfyRGeQaMOfDirAKv4lNPrzmEE3xI="><span class="menuText">Kafka</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/databases/mongodb/|MongoDB"><a href="/products/databases/mongodb/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/mongodb.1653501924199a405df10a0211c1304b2edcd1247cfa055d61f8136083c6f95c.svg" integrity="sha256-FlNQGSQZmkBd8QoCEcEwSy7c0SR8+gVdYfgTYIPG+Vw="><span class="menuText">MongoDB</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/databases/opensearch/|OpenSearch"><a href="/products/databases/opensearch/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/opensearch.1f5e1661247f0be25a06f798cd083e533dcfc9aa08fc2e53259af175cf1f7e0c.svg" integrity="sha256-H14WYSR/C+JaBveYzQg+Uz3PyaoI/C5TJZrxdc8ffgw="><span class="menuText">OpenSearch</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/databases/valkey/|Valkey"><a href="/products/databases/valkey/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/valkey.233c9f5dce34ee8966c4d3d4b6721e1ba6749185e6079c3b32535154e36ceb60.svg" integrity="sha256-IzyfXc407olmxNPUtnIeG6Z0kYXmB5w7MlNRVONs62A="><span class="menuText">Valkey</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/vector-databases/|Vector Databases"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/vector-databases/" class="contrast menu-link"><img src="/images/icons/vector-databases.d30a3c8f114cba082e244133e3d76299debedf3cfb235326cdd95f6024f202f3.svg" integrity="sha256-0wo8jxFMugguJEEz49dimd6+3zz7I1MmzdlfYCTyAvM="><span class="menuText">Vector Databases</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-2678976797" aria-label="Toggle Vector Databases section"></button>
+</div><ul class="menu-children" id="submenu-2678976797">
+    <li data-menu-key="/products/vector-databases/weaviate/|Weaviate"><a href="/products/vector-databases/weaviate/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/weaviate.af4bfba1621e7fc75f115126db129551c889ff43dfa6e970f2a9c3bcb8972ca0.svg" integrity="sha256-r0v7oWIef8dfEVEm2xKVUciJ/0Pfpulw8qnDvLiXLKA="><span class="menuText">Weaviate</span>
+    </span>
+        <span class="pill pill-public">public</span></a>
+</li>
+
+
+        <li data-menu-key="/products/vector-databases/opensearch/|OpenSearch"><a href="/products/vector-databases/opensearch/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/opensearch.1f5e1661247f0be25a06f798cd083e533dcfc9aa08fc2e53259af175cf1f7e0c.svg" integrity="sha256-H14WYSR/C+JaBveYzQg+Uz3PyaoI/C5TJZrxdc8ffgw="><span class="menuText">OpenSearch</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/vector-databases/postgresql/|PostgreSQL"><a href="/products/vector-databases/postgresql/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/postgresql.064083ca59bb43b3c9d2b839908c0df4f0db85f45140eed475bdd9ff408945c5.svg" integrity="sha256-BkCDylm7Q7PJ0rg5kIwN9PDbhfRRQO7Udb3Z/0CJRcU="><span class="menuText">PostgreSQL</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li data-menu-key="/products/agent-data-services/|Agent Data Services"><a href="/products/agent-data-services/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/data-services.1b2daa62fc7a9706c38911dd17ed968bdf107ae1b503f7a9372276c1ffffd539.svg" integrity="sha256-Gy2qYvx6lwbDiRHdF+2Wi98QeuG1A/epNyJ2wf//1Tk="><span class="menuText">Agent Data Services</span>
+    </span>
+        <span class="pill pill-private">private</span></a>
+</li>
+
+
+        <li data-menu-key="/products/knowledge-bases/|Knowledge Bases"><a href="/products/knowledge-bases/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/knowledge-bases.ebabd81540283b9f8553f8c941f599c08f84136fa6f3b4e509be91f204a65245.svg" integrity="sha256-66vYFUAoO5+FU/jJQfWZwI+EE2+m87TlCb6R8gSmUkU="><span class="menuText">Knowledge Bases</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/storage/|Storage"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/storage/" class="contrast menu-link"><img src="/images/icons/storage.88a54399ff359086009b2e5dafc5791295f7d501d6556069bb31ac1dcacde3a2.svg" integrity="sha256-iKVDmf81kIYAmy5dr8V5EpX31QHWVWBpuzGsHcrN46I="><span class="menuText">Storage</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-3669232004" aria-label="Toggle Storage section"></button>
+</div><ul class="menu-children" id="submenu-3669232004">
+    <li data-menu-key="/products/volumes/|Volumes Block Storage"><a href="/products/volumes/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/volumes.9c13d8bb9aee0348ee1af5d72d4c795b4eea86db85fa161806e73d12c0b756d3.svg" integrity="sha256-nBPYu5ruA0juGvXXLUx5W07qhtuF+hYYBuc9EsC3VtM="><span class="menuText">Volumes Block Storage</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/spaces/|Spaces Object Storage"><a href="/products/spaces/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/spaces.77fdb5bd2197bad96040b9d1e46f6a66a0cb7b3c03213c5f52b42f43e268affa.svg" integrity="sha256-d/21vSGXutlgQLnR5G9qZqDLezwDITxfUrQvQ+Jor/o="><span class="menuText">Spaces Object Storage</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/nfs/|Network File Storage"><a href="/products/nfs/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/nfs.2125812c526e200f3956d48d6e70344c85c156cbeb56103ff278169fd7bcb40f.svg" integrity="sha256-ISWBLFJuIA85VtSNbnA0TIXBVsvrVhA/8ngWn9e8tA8="><span class="menuText">Network File Storage</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/images/|Containers &amp; Images"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/images/" class="contrast menu-link"><img src="/images/icons/images.68971ccd151cd28f238e2c2a252c4281c8916c344a355f557a4ebcc7b67c149c.svg" integrity="sha256-aJcczRUc0o8jjiwqJSxCgciRbDRKNV9Vek68x7Z8FJw="><span class="menuText">Containers &amp; Images</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-1158617234" aria-label="Toggle Containers &amp; Images section"></button>
+</div><ul class="menu-children" id="submenu-1158617234">
+    <li data-menu-key="/products/snapshots/|Snapshots"><a href="/products/snapshots/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/snapshots.257b4659783b27a6528d9939dcfcb23d26d0ecb4f674e8b728d4bbee764fc3c9.svg" integrity="sha256-JXtGWXg7J6ZSjZk53PyyPSbQ7LT2dOi3KNS77nZPw8k="><span class="menuText">Snapshots</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/backups/|Backups"><a href="/products/backups/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/backups.8f2953b640369857d8e09577aab7309b64ba37e4be8cbad0f0514549bf449bd6.svg" integrity="sha256-jylTtkA2mFfY4JV3qrcwm2S6N+S+jLrQ8FFFSb9Em9Y="><span class="menuText">Backups</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/snapshooter/|SnapShooter"><a href="/products/snapshooter/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/snapshooter.13e207b5891670f2b29dbf31513a019ebef8731d27c25446bbf7557251aca915.svg" integrity="sha256-E+IHtYkWcPKynb8xUToBnr74cx0nwlRGu/dVclGsqRU="><span class="menuText">SnapShooter</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/marketplace/|Marketplace"><a href="/products/marketplace/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/marketplace.6eb4c8240f6fd707ebe2218018dc699d375e2e3e9885d7fb3e760a9fc120a68e.svg" integrity="sha256-brTIJA9v1wfr4iGAGNxpnTdeLj6Yhdf7PnYKn8Egpo4="><span class="menuText">Marketplace</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/custom-images/|Custom Images"><a href="/products/custom-images/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/custom-images.fd5d856d7bc9e1b676cb696ded1e8af6c7942c8fb59aeb96795c65ea73cf640e.svg" integrity="sha256-/V2FbXvJ4bZ2y2lt7R6K9seULI+1muuWeVxl6nPPZA4="><span class="menuText">Custom Images</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/container-registry/|Container Registry"><a href="/products/container-registry/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/container-registry.b02c1135d67beb4cf3924dbf8d22341b2e030954c0956d2495e95fec48a986b9.svg" integrity="sha256-sCwRNdZ760zzkk2/jSI0Gy4DCVTAlW0klelf7Eiphrk="><span class="menuText">Container Registry</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/networking/|Networking"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/networking/" class="contrast menu-link"><img src="/images/icons/networking.8ce61209d990cc1c01165492e38bc20ff73c12a59a93ea2fce5f487949e23b78.svg" integrity="sha256-jOYSCdmQzBwBFlSS44vCD/c8EqWak+ovzl9IeUniO3g="><span class="menuText">Networking</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-1175421232" aria-label="Toggle Networking section"></button>
+</div><ul class="menu-children" id="submenu-1175421232">
+    <li data-menu-key="/products/networking/dns/|Domains and DNS"><a href="/products/networking/dns/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/dns.d4d363339122efd43044ff3c0f6a419fc6e03aa994dc614180ac1fd680aab92b.svg" integrity="sha256-1NNjM5Ei79QwRP88D2pBn8bgOqmU3GFBgKwf1oCquSs="><span class="menuText">Domains and DNS</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/networking/reserved-ips/|Reserved IPs"><a href="/products/networking/reserved-ips/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/reserved-ips.83e2b07f4e14c41080aefbd431f2eecff3ebe37edc816907ebedde18f5141643.svg" integrity="sha256-g+Kwf04UxBCArvvUMfLuz/Pr437cgWkH6+3eGPUUFkM="><span class="menuText">Reserved IPs</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/networking/load-balancers/|Load Balancers"><a href="/products/networking/load-balancers/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/load-balancers.843e86ce88d9056939dd0eb75c65fffa4817b9e96cbb24233206f45ada7db27d.svg" integrity="sha256-hD6GzojZBWk53Q63XGX/+kgXuelsuyQjMgb0Wtp9sn0="><span class="menuText">Load Balancers</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/networking/firewalls/|Cloud Firewalls"><a href="/products/networking/firewalls/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/firewalls.009ac01802d8a2f2165f3416d77340aff0f9045ba84bcc538eebad56d0ec5620.svg" integrity="sha256-AJrAGALYovIWXzQW13NAr/D5BFuoS8xTjuutVtDsViA="><span class="menuText">Cloud Firewalls</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/networking/ipv6/|IPv6"><a href="/products/networking/ipv6/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/ipv6.27edd930e16e42f93316a473d7549922719a3c2936d8c138f2eb5547f8d0ae83.svg" integrity="sha256-J+3ZMOFuQvkzFqRz11SZInGaPCk22ME48utVR/jQroM="><span class="menuText">IPv6</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/networking/vpc/|VPC"><a href="/products/networking/vpc/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/vpc.57a48d363002217238c329b784fcb10eaa2e217551e38d3fd445bf648d61dc53.svg" integrity="sha256-V6SNNjACIXI4wym3hPyxDqouIXVR440/1EW/ZI1h3FM="><span class="menuText">VPC</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/platform/ddos-protection/|DDoS Protection"><a href="/platform/ddos-protection/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/ddos.d1d685c82e43143a4973f4dca8fb250b84dc76297607557c229c58e1916db549.svg" integrity="sha256-0daFyC5DFDpJc/TcqPslC4Tcdil2B1V8IpxY4ZFttUk="><span class="menuText">DDoS Protection</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        <li class="has-submenu" data-menu-key="/products/management/|Management"><div class="menu-row">
+<span class="menu-label">
+<a href="/products/management/" class="contrast menu-link"><img src="/images/icons/management.503374e39d08023d9687f3328e8318a037680ba534ff49f76f55a4a372ac12b3.svg" integrity="sha256-UDN0450IAj2Wh/MyjoMYoDdoC6U0/0n3b1Wko3KsErM="><span class="menuText">Management</span>
+</a>
+</span><button type="button" class="menu-toggle" aria-expanded="true" aria-controls="submenu-3486435716" aria-label="Toggle Management section"></button>
+</div><ul class="menu-children" id="submenu-3486435716">
+    <li data-menu-key="/products/cspm/|CSPM"><a href="/products/cspm/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/cspm.6aef7268a146d26d006e3cc5f8201bd03a34a1be46956cd795aa2486549c3fbe.svg" integrity="sha256-au9yaKFG0m0AbjzF+CAb0Do0ob5GlWzXlaokhlScP74="><span class="menuText">CSPM</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/insights/|Insights"><a href="/products/insights/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/insights.76945ea4a7d45a01469c36e1133e112e8cf2b800c56b8106f31d27b146221b0f.svg" integrity="sha256-dpRepKfUWgFGnDbhEz4RLozyuADFa4EG8x0nsUYiGw8="><span class="menuText">Insights</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/projects/|Projects"><a href="/products/projects/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/projects.09205e3f8a46d107d3fe9c819ca920f186df235ea36143c514811a9a37dcb4ad.svg" integrity="sha256-CSBeP4pG0QfT/pyBnKkg8YbfI16jYUPFFIEamjfctK0="><span class="menuText">Projects</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/uptime/|Uptime"><a href="/products/uptime/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/uptime.32aed4ce445d3fd37b2a6b8ffc5232dcb9eedaf08527e215d2463f451c5f3f43.svg" integrity="sha256-Mq7UzkRdP9N7KmuP/FIy3Lnu2vCFJ+IV0kY/RRxfP0M="><span class="menuText">Uptime</span>
+    </span></a>
+</li>
+
+
+        <li data-menu-key="/products/secrets-manager/|Secrets Manager"><a href="/products/secrets-manager/" class="contrast menu-link">
+    <span class="menu-label"><img src="/images/icons/secrets.29071b40c63c75b68c3b341a4a2df4fca39d7e1d8594ce80a84324e238297473.svg" integrity="sha256-KQcbQMY8dbaMOzQaSi30/KOdfh2FlM6AqEMk4jgpdHM="><span class="menuText">Secrets Manager</span>
+    </span></a>
+</li>
+
+
+        </ul>
+</li>
+
+
+        </ul>
+</nav>
+<script>
+
+
+(function() {
+    var menu = document.getElementById('left-menu');
+    if (!menu) return;
+
+    var menuName = menu.dataset.menu || '';
+    var scrollKey = 'pdocs-left-menu-scroll-' + menuName;
+    var stateKey = 'pdocs-left-menu-state-' + menuName;
+
+    var saved = sessionStorage.getItem(scrollKey);
+    if (saved) {
+        menu.scrollTop = parseInt(saved, 10);
+    }
+
+    var rawState = sessionStorage.getItem(stateKey);
+    if (rawState) {
+        try {
+            var state = JSON.parse(rawState);
+            menu.querySelectorAll('li[data-menu-key]').forEach(function(li) {
+                var key = li.getAttribute('data-menu-key');
+                if (!key || !(key in state)) return;
+                var toggle = li.querySelector('.menu-toggle');
+                if (state[key] === 'closed') {
+                    li.classList.add('is-collapsed');
+                    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+                } else if (state[key] === 'open') {
+                    li.classList.remove('is-collapsed');
+                    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    var active = menu.querySelector('a.active');
+    if (active) {
+        var state = {};
+        try {
+            var rawState = sessionStorage.getItem(stateKey);
+            if (rawState) state = JSON.parse(rawState);
+        } catch (e) {
+            console.error(e);
+        }
+        var node = active.closest('li');
+        while (node && menu.contains(node)) {
+            node.classList.remove('is-collapsed');
+            var toggle = node.querySelector('.menu-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded', 'true');
+            var menuKey = node.getAttribute('data-menu-key');
+            if (menuKey) state[menuKey] = 'open';
+            var parentUl = node.parentElement;
+            if (!parentUl || parentUl.tagName !== 'UL') break;
+            node = parentUl.closest('li');
+        }
+        sessionStorage.setItem(stateKey, JSON.stringify(state));
+
+        var mr = menu.getBoundingClientRect();
+        var ar = active.getBoundingClientRect();
+        if (ar.top < mr.top || ar.bottom > mr.bottom) {
+            active.scrollIntoView({ block: 'center' });
+        }
+    }
+})();
+</script>
+</aside>
+
+        <aside id="right-nav"><div id="right-menu">
+                <p>In this article...</p><nav id="TableOfContents">
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#platform">Platform</a></li>
+  </ul>
+</nav>
+            </div></aside>
+
+        <footer id="footer" class="pico">
+            <div id="footer-top" class="footer-section"><div>
+        <h5>Company</h5>
+        <ul><li><a href="https://www.digitalocean.com/about">About</a></li><li><a href="https://www.digitalocean.com/careers">Careers</a></li><li><a href="https://www.digitalocean.com/blog">Blog</a></li></ul>
+    </div><div>
+        <h5>Docs</h5>
+        <ul><li><a href="https://docs.digitalocean.com">Docs Home</a></li><li><a href="https://docs.digitalocean.com/reference/api">API Reference</a></li><li><a href="https://docs.digitalocean.com/reference/doctl">CLI Reference</a></li><li><a href="https://docs.digitalocean.com/release-notes">Release Notes</a></li><li><a href="https://docs.digitalocean.com/llms.txt">llms.txt</a></li><li><a href="https://www.digitalocean.com/trust">Trust Platform</a></li></ul>
+    </div><div>
+        <h5>Community</h5>
+        <ul><li><a href="https://www.digitalocean.com/community/tutorials">Tutorials</a></li><li><a href="https://www.digitalocean.com/community/questions">Q&amp;A</a></li><li><a href="https://www.digitalocean.com/community/pages/write-for-digitalocean">Write for DOnations</a></li><li><a href="https://www.digitalocean.com/currents">Currents Research</a></li><li><a href="https://www.digitalocean.com/legal">Legal</a></li><li><a href="https://www.digitalocean.com/community/pages/code-of-conduct">Code of Conduct</a></li></ul>
+    </div><div>
+        <h5>Support</h5>
+        <ul><li><a href="/support">Support Center</a></li><li><a href="https://www.digitalocean.com/company/contact/abuse">Report Abuse</a></li></ul>
+    </div></div>
+
+<hr>
+
+<div id="footer-bottom" class="footer-section">
+    <div class="footer-branding"><span class="footer-logo"><svg viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.2947 27V21.7718C18.7578 21.7718 22.9578 16.287 20.8736 10.4494C20.1157 8.30044 18.4105 6.5684 16.2947 5.79861C10.5473 3.68168 5.14736 7.97969 5.14736 13.4965H0C0 4.676 8.39998 -2.22007 17.4947 0.666657C21.4736 1.91757 24.6315 5.15712 25.8947 9.19853C28.7368 18.4681 21.9789 27 13.2947 27Z" fill="#0080FF"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.2937 21.8041H8.17792V16.608H13.2937V21.8041Z" fill="#0080FF"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.17732 25.815H4.22996V21.8057H8.17732V25.815Z" fill="#0080FF"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.23308 21.806H0.917302V18.4702H4.2015V21.806H4.23308Z" fill="#0080FF"></path>
+</svg>
+</span><small class="copyright">© 2026 DigitalOcean, LLC. All rights reserved</small>
+        <div id="teconsent-mount" class="footer-cookie-consent"><div id="teconsent" class="text truste_caIcon_display" consent="undefined" aria-label="Open Cookie Preferences Modal" role="complementary"><script src="https://consent.trustarc.com/asset/notice.js/v/625134d" async="async" crossorigin="" importance="high"></script><a id="icon-id0236929870567111" tabindex="0" role="link" lang="en" aria-haspopup="dialog" aria-label="Cookie Preferences, opens a dedicated popup modal window" class="truste_cursor_pointer" style="cursor: pointer;">Cookie Preferences</a></div></div>
+    </div>
+
+    <div class="footer-socials"><a href="https://x.com/digitalocean" class="social" aria-label="X (Twitter)">
+            <i class="fa-brands fa-x-twitter"></i>
+        </a><a href="https://www.instagram.com/thedigitalocean" class="social" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a><a href="https://www.facebook.com/DigitalOceanCloudHosting" class="social" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+        </a><a href="https://discord.gg/digitalocean" class="social" aria-label="Discord">
+            <i class="fa-brands fa-discord"></i>
+        </a><a href="https://www.youtube.com/DigitalOcean" class="social" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+        </a><a href="https://www.linkedin.com/company/digitalocean" class="social" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+        </a><a href="https://github.com/digitalocean" class="social" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+        </a></div>
+</div>
+
+<div class="footer-flourishes" aria-hidden="true">
+    <div class="flourish-group flourish-left">
+        <img src="/flourish-7.svg" class="flourish" alt="">
+        <img src="/flourish-frame.svg" class="flourish" alt="">
+        <img src="/flourish-2.svg" class="flourish" alt="">
+        <img src="/flourish-1.svg" class="flourish" alt="">
+    </div>
+    <div class="flourish-group flourish-center">
+        <img src="/flourish-9.svg" class="flourish" alt="">
+        <img src="/flourish-6.svg" class="flourish" alt="">
+        <img src="/flourish-4.svg" class="flourish" alt="">
+        <img src="/flourish-3.svg" class="flourish" alt="">
+    </div>
+    <div class="flourish-group flourish-right">
+        <img src="/flourish-5.svg" class="flourish" alt="">
+        <img src="/flourish-8.svg" class="flourish" alt="">
+    </div>
+</div>
+
+        </footer>
+    </div>
+
+    
+    
+    
+
+
+<script src="https://docs.digitalocean.com/js/bundle.min.4dde16467fddac4ac9455599d2d0885f4df877bc569ff1374ab873a05d6029b96b243d269b4db4200df646d26dccd19f848326f1ff6c6496163bdc7bb1c5e875.js" integrity="sha512-Td4WRn/drErJRVWZ0tCIX034d7xWn/E3SrhzoF1gKblrJD0mm020IA32RtJtzNGfhIMm8f9sZJYWO9x7scXodQ=="></script>
+<script src="https://assets.digitalocean.com/labs/search.js.gz" defer="" onload="init_algolia()"></script>
+<div id="algolia_empty_state">
+    <h3>We can't find any results for your search.</h3>
+    <p>Try using different keywords or simplifying your search terms.</p>
+</div>
+
+
+<script async="" src="https://tv6tpdyhfaz5ci3wajdbo2ac.agents.do-ai.run/static/chatbot/widget.js" data-agent-id="6fdb029b-ee6a-11f1-aee4-4e013e2ddde4" data-chatbot-id="HdlX99je2OGGBXXciXerymKyWs52log4" data-name="DigitalOcean Docs Agent" data-primary-color="#0063f8" data-secondary-color="#E5E8ED" data-button-background-color="#0061EB" data-starting-message="This is the DigitalOcean Docs Agent. You can ask it questions such as `How do I create a Droplet?` or `How do I set up a domain?`
+
+Responses may not always be accurate, but we're continuously working to improve the experience. This agent does not connect to DigitalOcean's support team. For support, visit our support page: https://do.co/support.
+
+We'd also like to hear your feedback about your experience: https://do.co/ask-docs-feedback" data-logo="https://product-docs.nyc3.cdn.digitaloceanspaces.com/ai-agent-icon.svg"></script>
+
+    
+    
+
+
+<div style="display: none; align-items: center; justify-content: center; flex-direction: column; gap: 8px; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; color: rgb(102, 102, 102); font-size: 13px; background: rgb(255, 255, 255); border-radius: 12px; position: fixed; right: 24px; bottom: 24px; z-index: 9999; width: 80px; height: 80px; box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 12px;"><div style="width: 24px; height: 24px; border-width: 3px; border-style: solid; border-color: rgb(0, 99, 248) rgb(224, 224, 224) rgb(224, 224, 224); border-image: none; border-radius: 50%; animation: 0.8s linear 0s infinite normal none running genai-spin;"></div></div><iframe title="Chatbot Playground" src="https://tv6tpdyhfaz5ci3wajdbo2ac.agents.do-ai.run/static/chatbot/index.html?config=%7B%22API_URL%22%3A%22https%3A%2F%2Ftv6tpdyhfaz5ci3wajdbo2ac.agents.do-ai.run%22%2C%22API_KEY%22%3A%22HdlX99je2OGGBXXciXerymKyWs52log4%22%2C%22AGENT_ID%22%3A%226fdb029b-ee6a-11f1-aee4-4e013e2ddde4%22%2C%22AGENT_NAME%22%3A%22DigitalOcean+Docs+Agent%22%2C%22PRIMARY_COLOR%22%3A%22%230063f8%22%2C%22SECONDARY_COLOR%22%3A%22%23E5E8ED%22%2C%22LOGO%22%3A%22https%3A%2F%2Fproduct-docs.nyc3.cdn.digitaloceanspaces.com%2Fai-agent-icon.svg%22%2C%22STARTING_MESSAGE%22%3A%22This+is+the+DigitalOcean+Docs+Agent.+You+can+ask+it+questions+such+as+%60How+do+I+create+a+Droplet%3F%60+or+%60How+do+I+set+up+a+domain%3F%60%5Cn%5CnResponses+may+not+always+be+accurate%2C+but+we%27re+continuously+working+to+improve+the+experience.+This+agent+does+not+connect+to+DigitalOcean%27s+support+team.+For+support%2C+visit+our+support+page%3A+https%3A%2F%2Fdo.co%2Fsupport.%5Cn%5CnWe%27d+also+like+to+hear+your+feedback+about+your+experience%3A+https%3A%2F%2Fdo.co%2Fask-docs-feedback%22%2C%22BUTTON_BACKGROUND_COLOR%22%3A%22%230061EB%22%2C%22BUTTON_TEXT_COLOR%22%3Anull%2C%22RENDER_TARGET_ID%22%3Anull%7D&amp;_t=1796382002910" width="80px" height="80px" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; position: fixed; right: 24px; bottom: 24px; z-index: 9999;"></iframe><div id="1796382003616" class="algolia-universal-search algolia-universal-search_modal"><div class="widget-container"> <div class="widget-content"> <div id="searchbox-widget-container"> <svg class="search_icon" width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M13.918 13.5742C13.9727 13.6289 14 13.7109 14 13.793C14 13.9023 13.9727 13.9844 13.918 14.0391L13.2891 14.6406C13.207 14.7227 13.125 14.75 13.043 14.75C12.9336 14.75 12.8789 14.7227 12.8242 14.6406L9.48828 11.332C9.43359 11.2773 9.40625 11.1953 9.40625 11.1133V10.7305C8.88672 11.168 8.3125 11.5234 7.68359 11.7695C7.02734 12.0156 6.37109 12.125 5.6875 12.125C4.64844 12.125 3.69141 11.8789 2.81641 11.3594C1.94141 10.8672 1.25781 10.1836 0.765625 9.30859C0.246094 8.43359 0 7.47656 0 6.4375C0 5.39844 0.246094 4.46875 0.765625 3.59375C1.25781 2.71875 1.94141 2.03516 2.81641 1.51562C3.69141 1.02344 4.64844 0.75 5.6875 0.75C6.72656 0.75 7.65625 1.02344 8.53125 1.51562C9.40625 2.03516 10.0898 2.71875 10.6094 3.59375C11.1016 4.46875 11.375 5.39844 11.375 6.4375C11.375 7.14844 11.2383 7.80469 10.9922 8.43359C10.7461 9.08984 10.418 9.66406 9.98047 10.1562H10.3633C10.4453 10.1562 10.5273 10.1836 10.582 10.2383L13.918 13.5742ZM5.6875 10.8125C6.45312 10.8125 7.19141 10.6211 7.875 10.2383C8.53125 9.85547 9.07812 9.30859 9.46094 8.625C9.84375 7.96875 10.0625 7.23047 10.0625 6.4375C10.0625 5.67188 9.84375 4.93359 9.46094 4.25C9.07812 3.59375 8.53125 3.04688 7.875 2.66406C7.19141 2.28125 6.45312 2.0625 5.6875 2.0625C4.89453 2.0625 4.15625 2.28125 3.5 2.66406C2.81641 3.04688 2.26953 3.59375 1.88672 4.25C1.50391 4.93359 1.3125 5.67188 1.3125 6.4375C1.3125 7.23047 1.50391 7.96875 1.88672 8.625C2.26953 9.30859 2.81641 9.85547 3.5 10.2383C4.15625 10.6211 4.89453 10.8125 5.6875 10.8125Z" fill="#99A1B3"></path> </svg> <input class="navigate-input"><div class="loading-indicator" hidden="">Loading...</div></div> <div id="results-widget-container" class="no--search"> <div class="primary-content"><div class="root-production_PDOCS"><h2 data-cy="titles">Product Docs</h2><div id="hits-widget-container-production_PDOCS" data-cy="results" style="display: none;"><div class="ais-Hits ais-Hits--empty">
+    <h3>We can't find any results for your search.</h3>
+    <p>Try using different keywords or simplifying your search terms.</p>
+</div></div></div></div> <div class="secondary-content"><div class="root-production_MARKETPLACE"><h2 data-cy="titles">Marketplace</h2><div id="hits-widget-container-production_MARKETPLACE" data-cy="results" style="display: none;"><div class="ais-Hits ais-Hits--empty"></div></div></div><div class="root-production_BLOG"><h2 data-cy="titles">DigitalOcean Blog</h2><div id="hits-widget-container-production_BLOG" data-cy="results" style="display: none;"><div class="ais-Hits ais-Hits--empty"></div></div></div><div class="root-narwal_production"><h2 data-cy="titles">Community</h2><div id="hits-widget-container-narwal_production" data-cy="results" style="display: none;"><div class="ais-Hits ais-Hits--empty"></div></div></div></div> </div> <div class="instructions-bar"> <svg class="arrowkeys" width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.33325 9V1" stroke="#5B6987" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M1 7.66669L2.33333 9.00002L3.66667 7.66669" stroke="#5B6987" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M7.93335 9V1" stroke="#5B6987" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6.6001 2.33333L7.93343 1L9.26676 2.33333" stroke="#5B6987" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span class="arrowkeys label">navigate</span> <svg class="return" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.75 8.5L1.25 7L2.75 5.5" stroke="#5B6987" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M1.25 7H7.25C7.64782 7 8.02936 6.84196 8.31066 6.56066C8.59196 6.27936 8.75 5.89782 8.75 5.5V2.5C8.75 2.10218 8.59196 1.72064 8.31066 1.43934C8.02936 1.15804 7.64782 1 7.25 1H4.5" stroke="#5B6987" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span class="return label">go</span> <svg class="escape" width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1.31488 7.0051C2.11841 7.34112 2.99499 7.15119 3.62321 6.5522C3.7547 6.42071 3.81314 6.26 3.81314 6.08468C3.81314 5.90937 3.7547 5.74866 3.62321 5.61717C3.49172 5.48569 3.33102 5.41264 3.14109 5.41264C2.96577 5.41264 2.81968 5.48569 2.68819 5.61717C2.45443 5.85093 2.11841 5.90937 1.81161 5.79249C1.5048 5.661 1.31488 5.38342 1.31488 5.04739V4.24386H3.57938C3.94463 4.24386 4.23682 3.95166 4.23682 3.58642V2.12545C4.23682 0.956671 3.28719 0.00703833 2.11841 0.00703833C0.949632 0.00703833 0 0.956671 0 2.12545V5.04739C0 5.92398 0.496731 6.66907 1.31488 7.0051ZM2.11841 1.32191C2.57131 1.32191 2.92195 1.67255 2.92195 2.12545V2.92898H1.31488V2.12545C1.31488 1.67255 1.66551 1.32191 2.11841 1.32191Z" fill="#5B6987"></path> <path d="M7.54102 5.661C7.3657 5.82171 7.17577 5.88015 6.95663 5.83632C6.72287 5.8071 6.54755 5.69022 6.44529 5.48569C6.26997 5.17888 5.87551 5.07661 5.53948 5.25193C5.23268 5.42725 5.13041 5.83632 5.30573 6.14312C5.61253 6.68368 6.12387 7.03432 6.75209 7.13659C7.38031 7.23885 7.97931 7.04893 8.43221 6.63985C8.89972 6.21617 9.13348 5.63178 9.08965 5.00356C9.04582 4.37535 8.73901 3.83479 8.22767 3.46954L6.86897 2.51991C6.70826 2.38842 6.60599 2.22772 6.59138 2.02318C6.57677 1.80403 6.64982 1.62872 6.81053 1.49723C6.97124 1.35113 7.16116 1.29269 7.35109 1.33652C7.55563 1.36574 7.71633 1.46801 7.8186 1.65794C7.99392 1.96474 8.40299 2.06701 8.70979 1.89169C9.04582 1.71638 9.13348 1.3073 8.95816 1.0005C8.65136 0.474549 8.14001 0.138525 7.55563 0.0362574C6.95663 -0.0660107 6.37224 0.123916 5.91934 0.518378C5.46643 0.927451 5.23268 1.51184 5.27651 2.11084C5.32034 2.70984 5.62714 3.2504 6.10926 3.60103L7.48258 4.55066C7.65789 4.66754 7.76016 4.84286 7.77477 5.09122C7.78938 5.32498 7.71633 5.51491 7.54102 5.661Z" fill="#5B6987"></path> <path d="M11.4871 7.0051C12.3053 7.34112 13.1965 7.15119 13.7955 6.5522C13.927 6.42071 14 6.26 14 6.08468C14 5.90937 13.927 5.74866 13.7955 5.61717C13.664 5.48569 13.5179 5.41264 13.328 5.41264C13.1526 5.41264 13.0065 5.48569 12.875 5.61717C12.6413 5.85093 12.2907 5.90937 11.9985 5.79249C11.6917 5.661 11.5017 5.38342 11.5017 5.04739V2.12545C11.5017 1.78943 11.6917 1.51184 11.9985 1.38035C12.2907 1.26347 12.6413 1.32191 12.875 1.55567C13.0065 1.68716 13.1526 1.76021 13.328 1.76021C13.5179 1.76021 13.664 1.68716 13.7955 1.55567C13.927 1.42418 14 1.27808 14 1.10277C14 0.912841 13.927 0.766744 13.7955 0.635257C13.1965 0.00703845 12.3053 -0.168278 11.4871 0.167745C10.6836 0.503769 10.1869 1.24887 10.1869 2.12545V5.04739C10.1869 5.92398 10.6836 6.66907 11.4871 7.0051Z" fill="#5B6987"></path> </svg> <span class="escape label">exit</span> </div> </div> </div> </div><script type="text/javascript" id="" charset="">var consentListeners=[];window.addConsentListenerTA=function(a){consentListeners.push(a)};var onConsentChange=function(a,b){consentListeners.forEach(function(c){c(a,b)})},__dispatched__={},__i__=self.postMessage&&setInterval(function(){if(self.PrivacyManagerAPI&&__i__){var a={PrivacyManagerAPI:{action:"getConsentDecision",timestamp:(new Date).getTime(),self:self.location.host}};self.top.postMessage(JSON.stringify(a),"*");__i__=clearInterval(__i__)}},50);
+self.addEventListener("message",function(a,b){try{if(a.data&&(b=JSON.parse(a.data))&&(b=b.PrivacyManagerAPI)&&b.capabilities&&"getConsentDecision"==b.action){var c=window.truste.util.readCookie("notice_behavior")||truste.eu.bindMap.behavior+","+truste.eu.bindMap.behaviorManager,d=window.truste.util.readCookie("cmapi_cookie_privacy")||"";onConsentChange(d,c);self.dataLayer&&self.dataLayer.push({event:"Consent Changed"})}}catch(e){}});</script><script type="text/javascript" id="" charset="">function getCookie(d){d+="\x3d";var b=decodeURIComponent(document.cookie);b=b.split(";");for(var c=0;c<b.length;c++){for(var a=b[c];" "==a.charAt(0);)a=a.substring(1);if(0==a.indexOf(d))return a.substring(d.length,a.length)}return""}function setCookie(d,b,c){var a=new Date;a.setTime(a.getTime()+6E4*c);document.cookie=d+"\x3d"+escape(b)+(null==c?"":";expires\x3d"+a.toGMTString())}
+if(""==getCookie("sessionID")){var randomNumberString=Math.floor(1E7*Math.random()+1).toString();setCookie("sessionID",randomNumberString,30)}else{var sessionID=getCookie("sessionID");setCookie("sessionID",sessionID,30)};</script><div id="consent_blackbar" lang="en"><style>#truste-repop-msg element     #truste-repop-msg {     display:none;   }  #truste-consent-track {    border: 1px solid #1F403E;    padding: 15px;    background-color: #000F0F;    direction:ltr;    bottom: 0px;    right: 0px;    left: 0px;    border-top-right-radius: 16px;    border-top-left-radius: 16px;  }#truste-consent-content {  max-width: 1366px;  margin: 0px auto;  display: flex;  align-items: center;  justify-content: space-between;}      #truste-consent-text {    color: #fff;    font-size: 16px;    margin: 0px 10px 0px 0px;    line-height: 24px;    font-weight: 400;  }  #truste-consent-button:first-letter,  #truste-consent-required:first-letter,   #truste-show-consent:first-letter {    text-transform: uppercase;  }  #truste-consent-button {     background-color: #6FE0ED;    color: #000;    padding: 6px;    border: 1px solid #6FE0ED;    border-radius: 36px;    cursor: pointer;    font-family: "Inter", sans-serif;    font-size: 14px;    text-transform: lowercase;    font-weight: 500;    line-height: 20px;  }  #truste-consent-required {    background-color: #104B55;    color: #fff;    padding: 6px;    border: 1px solid #104B55;    border-radius: 36px;    cursor: pointer;    font-family: "Inter", sans-serif;       font-size: 14px;    text-transform: lowercase;    font-weight: 500;    line-height: 20px;  }      #truste-show-consent {    background-color: transparent;    color: #fff;    border: 1px solid #F4F5F5;    padding: 6px;    border-radius: 36px;    cursor: pointer;    font-family: "Inter", sans-serif;     font-size: 14px;    text-transform: lowercase;    font-weight: 500;    line-height: 20px;  }      #truste-privacy-button,  #truste-cookie-button   {    color: #ffffff;    text-decoration: underline;    text-underline-offset: 4px;  }  #truste-privacy-button:hover,  #truste-cookie-button:hover {    color: #ffffff;    text-decoration: underline;  }  #do-not-sell-link {    color: #ffffff;    text-decoration: underline;  }  .do-not-sell-link:hover {      color: #ffffff;    text-decoration: underline;          }    .truste-messageColumn {    font-family: "Inter", sans-serif;    font-size: 14px;    color: #fff;    margin: 15px 0px 15px 0px;    float: left;  }  .truste-buttonsColumn {    margin: 0px 0px 0px 10px;    font-size: 15px;    font-family: "Inter", sans-serif;    display: flex;    flex-direction: column;    align-items: flex-end;    width: 50%;    row-gap: 8px;  }.truste-buttonsColumn > button {  width: 200px;}.truste-buttonsColumn > button:last-of-type {  /*margin-bottom: 12px;*/}.truste_cursor_pointer {color: #4d5b7c; font-family: Inter, sans-serif;  font-size: 14px;   font-weight: 400;}button#truste-show-consent {    /*order: 1;*/} /* MOBILE ONLY */@media screen and (min-width: 1px) and (max-width: 719px) {  #truste-consent-content {    flex-direction: column;  }  .truste-buttonsColumn {    flex-direction: row;    margin: 24px 0px 0px 0px;    width: 100%;    align-items: stretch;    justify-content: center;  }    .truste-buttonsColumn > button {      width: 100%;    }}@media screen and (max-width: 719px) {    .truste-buttonsColumn>button:not(:last-child) {        margin-bottom: 0px;        margin-right: 10px;    }}@media screen and (max-width: 500px) {    .truste-buttonsColumn>button:not(:last-child) {        margin-bottom: 0px;        margin-right: 0px;    }}  @media screen and (min-width: 1px) and (max-width: 500px) {    .truste-buttonsColumn {      flex-direction: column;    }    .truste-buttonsColumn > button:first-of-type {      margin-right: 0px;      /*margin-bottom: 5px;*/    }  }</style><div id="truste-consent-track" style="position:fixed;z-index:999999;" class="ta-show ta-display-block">  <div id="truste-consent-content" style="overflow: hidden;">    <div id="truste-consent-text" class="truste-messageColumn">This site uses cookies and related technologies, as described in our&nbsp;<a href="https://www.digitalocean.com/legal/privacy-policy/" style="color:#ffffff;" target="_blank" id="truste-privacy-button" class="truste-privacy-link">privacy policy</a>, for purposes that may include site operation, analytics, enhanced user experience, or advertising. You may choose to consent to our use of these technologies, or manage your own preferences.&nbsp;Please visit our&nbsp;<a href="https://www.digitalocean.com/legal/cookie-policy" style="color:#ffffff;" target="_blank" id="truste-cookie-button" class="truste-privacy-link">cookie policy</a>&nbsp;for more information.</div>    <div id="truste-consent-buttons" class="truste-buttonsColumn">      <span id="truste-repop-msg" style="padding: 7px 10px; background: #F9EDBE; border:1px solid #F0C36D; margin: 11px 0px 13px; line-height: 16px;color: #AF7501; display:none;"></span>       <button id="truste-consent-button" type="button">Agree &amp; Proceed</button>      <button id="truste-consent-required" type="button">Decline All</button>      <button id="truste-show-consent" type="button" aria-haspopup="dialog">Manage Choices</button>    </div>  </div></div></div>
+ 
+<script id="truste_0.5501168764333716" text="" charset="" type="text/javascript" src="//consent.trustarc.com/notice?domain=digitalocean.com&amp;c=teconsent&amp;js=nj&amp;noticeType=bb&amp;text=true&amp;gtm=1"></script><script type="text/javascript" id="" charset="">if(-1<window.location.href.indexOf("docs.digitalocean.com")){var style=document.createElement("style");style.innerHTML="#teconsent {font-size: inherit;}";document.head.appendChild(style)}if(-1<window.location.href.indexOf("www.digitalocean.com/deploy")||-1<window.location.href.indexOf("s2r1.internal.digitalocean.com/deploy"))style=document.createElement("style"),style.innerHTML="#teconsent {color: white;}",document.head.appendChild(style);</script><script id="" text="" charset="" type="text/javascript" src="https://tags.pw.adn.cloud/GCZMHM/activation.js"></script><script type="text/javascript" id="" charset="">window.schema_highlighter={accountId:"DigitalOcean",outputCache:!0};</script>
+<script id="" text="" charset="" type="text/javascript" src="https://cdn.schemaapp.com/javascript/highlight.js"></script><div style="display: none; visibility: hidden;"><script>var script=document.createElement("script");script.defer=!0;script.async=!0;script.src="https://pocustrack.com/pocus.js";script.setAttribute("data-pocus-project-id","e0b704fa-d836-44f4-9283-b4b5ef8de34e");document.getElementsByTagName("head")[0].appendChild(script);</script></div></body></html>
