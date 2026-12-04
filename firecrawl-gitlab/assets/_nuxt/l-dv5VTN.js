@@ -1,0 +1,1 @@
+import t from"./Byuv2Yu0.js";import{_ as r,o as s,k as n,l as a,r as _,m as c}from"./lX3l-y7M.js";const m={};function f(e,l){const o=t;return s(),n(o,c({tag:"h6"},e.$attrs),{default:a(()=>[_(e.$slots,"default")]),_:3},16)}const i=Object.assign(r(m,[["render",f]]),{__name:"ProseH6"});export{i as default};

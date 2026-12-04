@@ -1,0 +1,11 @@
+const H=`<svg fill="currentColor" viewBox="0 0 32 32">
+    <path d="M25 32H2V2H10V4H4V30H25C26.66 30 28 28.66 28 27V2H30V27C30 29.76 27.76 32 25 32Z" />
+    <path d="M24 8H8V0H24V8ZM10 6H22V2H10V6Z" />
+    <path d="M24 12H14V14H24V12Z" />
+    <path d="M10 12H8V14H10V12Z" />
+    <path d="M24 26H8V18H10V24H24V26Z" />
+    <path
+      d="M18.8001 22.22L16.8001 20.22L13.4401 21.9L12.5601 20.1L17.2001 17.78L19.2001 19.78L22.5601 18.1L23.4401 19.9L18.8001 22.22Z"
+    />
+  </svg>
+`;export{H as default};

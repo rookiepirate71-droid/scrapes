@@ -1,0 +1,1 @@
+import{_ as r,c as s,r as o,o as n}from"./lX3l-y7M.js";const t={};function c(e,a){return n(),s("ul",null,[o(e.$slots,"default")])}const _=Object.assign(r(t,[["render",c]]),{__name:"ProseUl"});export{_ as default};

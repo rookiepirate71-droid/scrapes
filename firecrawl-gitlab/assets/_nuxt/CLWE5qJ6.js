@@ -1,0 +1,1 @@
+import{_ as s,o,c as r,r as a,m as t}from"./lX3l-y7M.js";const c={};function n(e,d){return o(),r("code",t({class:"code"},e.$attrs),[a(e.$slots,"default",{},void 0,!0)],16)}const f=Object.assign(s(c,[["render",n],["__scopeId","data-v-84382b13"]]),{__name:"ProseCode"});export{f as default};

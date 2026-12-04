@@ -1,0 +1,1 @@
+import{D as r,o as a,c as t,a2 as n,_ as s}from"./lX3l-y7M.js";const l=r({__name:"HorizontalRule",props:{borderColor:{default:"#e7e7e7"}},setup(o){const e=o;return(_,c)=>(a(),t("hr",{class:"slp-hr",style:n({borderTopColor:e.borderColor})},null,4))}}),m=Object.assign(s(l,[["__scopeId","data-v-1dedafa2"]]),{__name:"CommonHorizontalRule"});export{m as default};

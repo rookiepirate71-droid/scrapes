@@ -1,0 +1,1 @@
+import{h as d,i as a,j as o}from"./lX3l-y7M.js";const w=(s=769)=>{const i=o(!1),e=o(0),n=()=>{typeof window<"u"&&(e.value=window.innerWidth,i.value=e.value<s)},t=()=>window.addEventListener("resize",n),r=()=>window.removeEventListener("resize",n);return d(()=>{n(),t()}),a(()=>{r()}),{isMobile:i,width:e}};export{w as u};
