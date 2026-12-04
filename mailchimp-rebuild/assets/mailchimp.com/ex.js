@@ -1,0 +1,1 @@
+window.activatedExperiments = {"x704-checkout-placement-v2":"IXP2_T_1707152"};
