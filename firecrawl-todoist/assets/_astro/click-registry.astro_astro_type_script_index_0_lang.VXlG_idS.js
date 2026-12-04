@@ -1,0 +1,1 @@
+import{r as e,u as t}from"./goal-forwarder.Bpbn_Fda.js";t.init(),e();

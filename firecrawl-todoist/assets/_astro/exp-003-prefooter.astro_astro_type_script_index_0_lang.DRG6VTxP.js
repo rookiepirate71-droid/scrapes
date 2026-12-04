@@ -1,0 +1,1 @@
+import{l as e}from"./goal-forwarder.Bpbn_Fda.js";var t=500;document.querySelectorAll(`[data-exp003-task]`).forEach(n=>{let r=n.querySelector(`[data-exp003-task-link]`);r&&r.addEventListener(`click`,i=>{i.button!==0||i.metaKey||i.ctrlKey||i.shiftKey||i.altKey||(i.preventDefault(),n.dataset.checked=``,window.setTimeout(()=>{e().then(()=>window.location.assign(r.href))},t))})});
