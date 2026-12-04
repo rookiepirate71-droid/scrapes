@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[47444],{47444:(C,e,t)=>{t.r(e),t.d(e,{default:()=>a});var u=t(96782);let a=function(){return(0,u.Y)("path",{d:"M13 7H9V3C9 2.45 8.55 2 8 2C7.45 2 7 2.45 7 3V7H3C2.45 7 2 7.45 2 8C2 8.55 2.45 9 3 9H7V13C7 13.55 7.45 14 8 14C8.55 14 9 13.55 9 13V9H13C13.55 9 14 8.55 14 8C14 7.45 13.55 7 13 7Z"})}}}]);
