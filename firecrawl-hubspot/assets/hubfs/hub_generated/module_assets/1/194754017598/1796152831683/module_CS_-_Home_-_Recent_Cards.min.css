@@ -1,0 +1,1 @@
+.csl-recent-cards__container{display:flex;justify-content:center}.csl-recent-cards{align-items:stretch;display:grid;gap:1.5rem;grid-template-columns:1fr;width:100%}@media(width >= 600px){.csl-recent-cards{grid-template-columns:repeat(2,1fr)}}@media(width >= 900px){.csl-recent-cards{grid-template-columns:repeat(3,1fr)}}
