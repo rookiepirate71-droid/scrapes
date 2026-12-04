@@ -1,39 +1,74 @@
-// Lift cursor.com rendered DOMs -> static pages.
-// Carries entire original <head> (minus scripts). Asset paths are already
-// root-relative /_next/... which serve.js maps to firecrawl-cursor/assets/.
+// Lift webflow.com DOMs -> static pages.
+// Assets live at /assets/<host>/<path> (mirrors cdn.prod.website-files.com etc).
 const fs = require("fs");
 const path = require("path");
 const DOM = "C:/Users/pvish/scrapes/firecrawl-webflow/dom";
 const OUT = "C:/Users/pvish/scrapes/webflow-rebuild";
 
+const HOSTS = [
+  "cdn.prod.website-files.com", "uploads-ssl.webflow.com", "cdn.jsdelivr.net",
+  "fonts.gstatic.com", "d3e54v103j8qbb.cloudfront.net", "dhygzobemt712.cloudfront.net",
+];
+const rewrite = (h) => {
+  for (const host of HOSTS) {
+    h = h.split(`https://${host}`).join(`/assets/${host}`);
+    h = h.split(`http://${host}`).join(`/assets/${host}`);
+    h = h.split(`//${host}`).join(`/assets/${host}`);
+  }
+  h = h.split("https://fonts.googleapis.com/css?family=Inconsolata:400,700")
+       .join("/assets/fonts.googleapis.com/css-inconsolata.css");
+  return h;
+};
+
+const SKIP = new Set(["webflow_com_product_designer"]);
 const pages = fs.readdirSync(DOM).filter(f => f.endsWith(".dom.html"));
 for (const f of pages) {
-  const name = f.replace(/\.dom\.html$/, "");
+  const stem = f.replace(/\.dom\.html$/, "");
+  if (SKIP.has(stem)) continue;
+  const name = stem === "webflow_com" ? "index" : stem.replace(/^webflow_com_/, "");
   let h = fs.readFileSync(path.join(DOM, f), "utf8");
 
   const htmlTag = (h.match(/<html[^>]*>/) || ["<html>"])[0];
   const hs = h.indexOf("<head"), he = h.indexOf("</head>");
   let head = h.slice(h.indexOf(">", hs) + 1, he);
   head = head.replace(/<script[\s\S]*?<\/script>/g, "");
-  head = head.replace(/<link[^>]*>/g, (t) => /rel="stylesheet"/.test(t) ? "" : t);
+  head = head.replace(/<script[^>]*\/>/g, "");
+  // strip integrity/crossorigin on local css (bytes identical anyway, but crossorigin blocks same-origin? keep simple)
+  head = head.replace(/ integrity="[^"]*"/g, "");
   if (!/name="viewport"/.test(head)) head = `<meta name="viewport" content="width=device-width, initial-scale=1">` + head;
   const title = (h.match(/<title[^>]*>([^<]*)<\/title>/) || [, name])[1];
   if (!/<title/.test(head)) head = `<title>${title}</title>` + head;
-  // re-add deduped stylesheet links
-  const cssLinks = [...new Set([...h.matchAll(/<link[^>]*>/g)]
-    .map(m => m[0])
-    .filter(t => /rel="stylesheet"/.test(t))
-    .map(t => (t.match(/href="([^"]+)"/) || [])[1])
-    .filter(Boolean))];
-  head += "\n" + cssLinks.map(u => `<link rel="stylesheet" href="${u}">`).join("\n");
+  head = rewrite(head);
   head += `\n<style>html,body{overflow-x:clip}</style>`;
 
   const bi = h.indexOf("<body"), ei = h.lastIndexOf("</body>");
   let body = h.slice(bi, ei);
   body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "");
   body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*\/>/g, "");
+  body = rewrite(body);
 
   const out = `<!DOCTYPE html>\n${htmlTag}\n<head>${head}</head>\n${body}\n</body>\n</html>`;
   fs.writeFileSync(path.join(OUT, name + ".html"), out);
-  console.log(name + ".html", (out.length / 1024).toFixed(0) + "KB", "css:", cssLinks.length);
+  console.log(name + ".html", (out.length / 1024).toFixed(0) + "KB");
 }
+
+// phase3: rewrite absolute asset-host urls inside fetched css files
+const walk = (dir) => {
+  for (const f of fs.readdirSync(dir)) {
+    const fp = path.join(dir, f);
+    if (fs.statSync(fp).isDirectory()) { walk(fp); continue; }
+    if (!f.endsWith(".css")) continue;
+    let t = fs.readFileSync(fp, "utf8");
+    let changed = false;
+    for (const host of HOSTS) {
+      const before = t;
+      t = t.split(`https://${host}`).join(`/assets/${host}`);
+      t = t.split(`http://${host}`).join(`/assets/${host}`);
+      t = t.split(`//${host}`).join(`/assets/${host}`);
+      if (t !== before) changed = true;
+    }
+    if (changed) fs.writeFileSync(fp, t);
+  }
+};
+walk(path.join(OUT, "assets"));
+console.log("css rewritten");

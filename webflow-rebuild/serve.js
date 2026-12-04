@@ -1,14 +1,21 @@
 // static server for webflow rebuild
 const http=require("http"),fs=require("fs"),path=require("path");
-const ROOT=__dirname, CDN="C:/Users/pvish/scrapes/firecrawl-webflow/assets";
-const MIME={".html":"text/html",".css":"text/css",".js":"text/javascript",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".woff":"font/woff",".woff2":"font/woff2",".ttf":"font/ttf",".otf":"font/otf",".json":"application/json",".ico":"image/x-icon",".avif":"image/avif",".jpg":"image/jpeg",".jpeg":"image/jpeg",".gif":"image/gif",".mp4":"video/mp4",".webm":"video/webm",".wasm":"application/wasm",".map":"application/json",".eot":"application/vnd.ms-fontobject"};
+const ROOT=__dirname, CDN=path.join(__dirname,"assets");
+const MIME={".html":"text/html",".css":"text/css",".js":"text/javascript",".mjs":"text/javascript",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".avif":"image/avif",".gif":"image/gif",".ico":"image/x-icon",".woff":"font/woff",".woff2":"font/woff2",".ttf":"font/ttf",".otf":"font/otf",".json":"application/json",".mp4":"video/mp4",".webm":"video/webm",".wasm":"application/wasm",".map":"application/json",".eot":"application/vnd.ms-fontobject"};
+const send=(res,f)=>{let ct=MIME[path.extname(f.split("?")[0]).toLowerCase()]||"application/octet-stream";res.writeHead(200,{"content-type":ct});fs.createReadStream(f).pipe(res)};
 http.createServer((req,res)=>{
- let p=decodeURIComponent(req.url.split("?")[0]);
- if(p==="/")p="/index.html";
- let f=path.join(ROOT,p);
- if(!fs.existsSync(f)&&!p.endsWith("/")){const alt=[f+".html",path.join(f,"index.html")];for(const a of alt){if(fs.existsSync(a)){f=a;break}}}
- if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){const g=path.join(CDN,p.slice(1));if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())f=g;}
- if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end("404 "+p)}
- res.writeHead(200,{"content-type":MIME[path.extname(f).toLowerCase()]||"application/octet-stream"});
- fs.createReadStream(f).pipe(res);
-}).listen(8458,()=>console.log("webflow rebuild on http://localhost:8458"));
+ let raw=decodeURIComponent(req.url.split("?")[0]);
+ let rawEnc=req.url.split("?")[0]; // still %-encoded; some asset filenames contain literal %20
+ if(raw==="/")raw="/index.html";
+ let f=path.join(ROOT,raw);
+ if(!fs.existsSync(f)&&!raw.endsWith("/")){const alt=[f+".html",path.join(f,"index.html")];for(const a of alt){if(fs.existsSync(a)&&!fs.statSync(a).isDirectory()){f=a;break}}}
+ if(fs.existsSync(f)&&!fs.statSync(f).isDirectory())return send(res,f);
+ // /assets/<host>/... -> assets dir (try decoded, then still-encoded for %20 filenames)
+ if(raw.startsWith("/assets/")||rawEnc.startsWith("/assets/")){
+   for(const r of [raw.startsWith("/assets/")?raw.slice(8):null, rawEnc.startsWith("/assets/")?rawEnc.slice(8):null].filter(Boolean)){
+     const g=path.join(CDN,r);
+     if(fs.existsSync(g)&&!fs.statSync(g).isDirectory())return send(res,g);
+   }
+ }
+ res.writeHead(404);res.end("404 "+raw);
+}).listen(8485,()=>console.log("webflow rebuild on http://localhost:8485"));
