@@ -1,0 +1,108 @@
+// Lift mongodb.com DOMs -> static pages. Assets: /assets/<host>/<path>.
+const fs = require("fs");
+const path = require("path");
+const DOM = "C:/Users/pvish/scrapes/firecrawl-mongodb/dom";
+const OUT = "C:/Users/pvish/scrapes/mongodb-rebuild";
+
+const HOSTS = new Set([
+  "www.mongodb.com", "images.contentstack.io", "assets.contentstack.io",
+  "static.mongodb.com", "webimages.mongodb.com", "cloud.mongodb.com",
+]);
+const EXT = /\.(css|js|mjs|woff2?|ttf|otf|eot|svg|png|jpe?g|webp|avif|gif|mp4|webm|json|ico|wasm|map)(\?|#|$)/i;
+const PREFIX = /^\/(?:_next|_com_assets|docs\/_next)\//;
+const IMG_EXT = /\.(svg|png|jpe?g|webp|avif|gif|mp4|webm|ico|woff2?|ttf|otf)(\?|#|$)/i;
+const isAssetPath = (p) => {
+  const clean = p.split("?")[0].split("#")[0];
+  return PREFIX.test(clean) || EXT.test(clean) || IMG_EXT.test(clean);
+};
+
+// rewrite a url if it's a known asset host/path -> /assets/<host><path>
+const rw = (u) => {
+  if (!u) return u;
+  try {
+    let nu;
+    if (u.startsWith("http")) nu = new URL(u);
+    else if (u.startsWith("/assets/")) return u;
+    else if (u.startsWith("/")) nu = new URL("https://www.mongodb.com" + u);
+    else return u;
+    if (!HOSTS.has(nu.host)) return u;
+    const clean = nu.pathname.split("?")[0].split("#")[0];
+    if (!isAssetPath(clean)) return u;
+    const qs = nu.search || "";
+    return `/assets/${nu.host}${clean}${qs}`;
+  } catch (e) { return u; }
+};
+
+const rewrite = (t) => {
+  // absolute http(s) urls
+  t = t.replace(/https?:\/\/[^\s"'`()\\<>)]+/g, (m) => {
+    const r = rw(m);
+    return r !== m ? r : m;
+  });
+  // srcset
+  t = t.replace(/srcset="([^"]*)"/g, (m, val) => {
+    const parts = val.split(",").map(part => {
+      const bits = part.trim().split(/\s+/);
+      if (!bits[0]) return part;
+      const nu = rw(bits[0]);
+      return nu + (bits.length > 1 ? " " + bits.slice(1).join(" ") : "");
+    });
+    return `srcset="${parts.join(", ")}"`;
+  });
+  // root-relative asset paths in attributes (lookahead terminator)
+  t = t.replace(/(["'`(=])(\/[^\s"'`()\\]*?)(?=["'`\s)])/g, (m, pre, p) => {
+    if (p.startsWith("/assets/")) return m;
+    const r = rw(p);
+    return r !== p ? pre + r : m;
+  });
+  return t;
+};
+
+const pages = fs.readdirSync(DOM).filter(f => f.endsWith(".dom.html"));
+for (const f of pages) {
+  const stem = f.replace(/\.dom\.html$/, "");
+  const name = stem === "www_mongodb_com" ? "index" : stem.replace(/^www_mongodb_com_?/, "").replace(/_/g, "-");
+  let h = fs.readFileSync(path.join(DOM, f), "utf8");
+
+  const htmlTag = (h.match(/<html[^>]*>/) || ["<html>"])[0];
+  const hs = h.indexOf("<head"), he = h.indexOf("</head>");
+  let head = h.slice(h.indexOf(">", hs) + 1, he);
+  head = head.replace(/<script[\s\S]*?<\/script>/g, "");
+  head = head.replace(/<script[^>]*\/>/g, "");
+  if (!/name="viewport"/.test(head)) head = `<meta name="viewport" content="width=device-width, initial-scale=1">` + head;
+  const title = (h.match(/<title[^>]*>([^<]*)<\/title>/) || [, name])[1];
+  if (!/<title/.test(head)) head = `<title>${title}</title>` + head;
+
+  const bi = h.indexOf("<body"), ei = h.lastIndexOf("</body>");
+  let body = h.slice(bi, ei);
+  body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "");
+  body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*\/>/g, "");
+
+  head = rewrite(head);
+  body = rewrite(body);
+  head += `\n<style>html,body{overflow-x:clip}</style>`;
+
+  const out = `<!DOCTYPE html>\n${htmlTag}\n<head>${head}</head>\n${body}\n</body>\n</html>`;
+  fs.writeFileSync(path.join(OUT, name + ".html"), out);
+  console.log(name + ".html", (out.length / 1024).toFixed(0) + "KB");
+}
+
+// rewrite url() inside css files under assets/
+const walk = (dir) => {
+  for (const f of fs.readdirSync(dir)) {
+    const fp = path.join(dir, f);
+    if (fs.statSync(fp).isDirectory()) { walk(fp); continue; }
+    if (!f.endsWith(".css")) continue;
+    let t = fs.readFileSync(fp, "utf8"), ch = false;
+    const b4 = t;
+    t = t.replace(/url\((['"]?)([^'")]+)\1\)/g, (m, q, u) => {
+      if (u.startsWith("data:")) return m;
+      const r = rw(u);
+      return r !== u ? `url(${q}${r}${q})` : m;
+    });
+    if (t !== b4) { fs.writeFileSync(fp, t); ch = true; }
+    if (ch) console.log("css:", path.relative(OUT, fp));
+  }
+};
+walk(path.join(OUT, "assets"));
+console.log("css rewritten");
