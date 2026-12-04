@@ -1,0 +1,629 @@
+@font-face {
+  font-family: 'icomoon';
+  src:  url('fonts/icomoon.eot?p92gk9');
+  src:  url('fonts/icomoon.eot?p92gk9#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?p92gk9') format('truetype'),
+    url('fonts/icomoon.woff?p92gk9') format('woff'),
+    url('fonts/icomoon.svg?p92gk9#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icomoon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-logo-colab .path1:before {
+  content: "\e900";
+  color: rgb(232, 113, 10);
+}
+.icon-logo-colab .path2:before {
+  content: "\e901";
+  margin-left: -1em;
+  color: rgb(249, 171, 0);
+}
+.icon-logo-colab .path3:before {
+  content: "\e902";
+  margin-left: -1em;
+  color: rgb(249, 171, 0);
+}
+.icon-logo-colab .path4:before {
+  content: "\e903";
+  margin-left: -1em;
+  color: rgb(249, 171, 0);
+}
+.icon-logo-colab .path5:before {
+  content: "\e904";
+  margin-left: -1em;
+  color: rgb(232, 113, 10);
+}
+.icon-checkmark:before {
+  content: "\e905";
+  color: #038899;
+}
+.icon-checkmark-1:before {
+  content: "\e906";
+  color: #038899;
+}
+.icon-icon_megaphone:before {
+  content: "\e907";
+}
+.icon-icon-add-new:before {
+  content: "\e908";
+}
+.icon-icon-add-new-alt-plus:before {
+  content: "\e909";
+}
+.icon-icon-alias-circle:before {
+  content: "\e90a";
+}
+.icon-icon-amazon-sagemaker:before {
+  content: "\e90b";
+}
+.icon-icon-apps:before {
+  content: "\e90c";
+}
+.icon-icon-back:before {
+  content: "\e90d";
+}
+.icon-icon-bell-notifications:before {
+  content: "\e90e";
+}
+.icon-icon-blog-alt .path1:before {
+  content: "\e90f";
+  color: rgb(51, 55, 61);
+}
+.icon-icon-blog-alt .path2:before {
+  content: "\e910";
+  margin-left: -1em;
+  color: rgb(51, 55, 61);
+}
+.icon-icon-blog-alt .path3:before {
+  content: "\e911";
+  margin-left: -1em;
+  color: rgb(51, 55, 61);
+}
+.icon-icon-blog-alt .path4:before {
+  content: "\e912";
+  margin-left: -1em;
+  color: rgb(54, 58, 61);
+}
+.icon-icon-blog-report:before {
+  content: "\e913";
+}
+.icon-icon-book-documentation:before {
+  content: "\e914";
+}
+.icon-icon-bookmark-my-projects:before {
+  content: "\e915";
+}
+.icon-icon-camera-photo:before {
+  content: "\e917";
+}
+.icon-icon-chart-horizontal-bars:before {
+  content: "\e918";
+}
+.icon-icon-chart-line:before {
+  content: "\e919";
+}
+.icon-icon-chart-pie:before {
+  content: "\e91a";
+}
+.icon-icon-chart-scatterplot:before {
+  content: "\e91b";
+}
+.icon-icon-chart-vertical-bars:before {
+  content: "\e91c";
+}
+.icon-icon-checkmark:before {
+  content: "\e91d";
+}
+.icon-icon-checkmark-circle:before {
+  content: "\e91e";
+}
+.icon-icon-chevron-back:before {
+  content: "\e91f";
+}
+.icon-icon-chevron-down:before {
+  content: "\e920";
+}
+.icon-icon-chevron-next:before {
+  content: "\e921";
+}
+.icon-icon-chevron-up:before {
+  content: "\e922";
+}
+.icon-icon-close:before {
+  content: "\e923";
+}
+.icon-icon-close-small:before {
+  content: "\e924";
+}
+.icon-icon-code-alt:before {
+  content: "\e925";
+}
+.icon-icon-column:before {
+  content: "\e926";
+}
+.icon-icon-content-full-width:before {
+  content: "\e927";
+}
+.icon-icon-content-narrow:before {
+  content: "\e928";
+}
+.icon-icon-content-wide:before {
+  content: "\e929";
+}
+.icon-icon-contract-left:before {
+  content: "\e92a";
+}
+.icon-icon-copy:before {
+  content: "\e92b";
+}
+.icon-icon-courses:before {
+  content: "\e92c";
+}
+.icon-icon-credit-card-payment:before {
+  content: "\e92d";
+}
+.icon-icon-cube-container:before {
+  content: "\e92e";
+}
+.icon-icon-dashboard-blackboard:before {
+  content: "\e92f";
+}
+.icon-icon-database-artifacts:before {
+  content: "\e930";
+}
+.icon-icon-date:before {
+  content: "\e931";
+}
+.icon-icon-delete:before {
+  content: "\e932";
+}
+.icon-icon-docker-whale:before {
+  content: "\e933";
+}
+.icon-icon-document:before {
+  content: "\e934";
+}
+.icon-icon-documentation:before {
+  content: "\e935";
+}
+.icon-icon-download:before {
+  content: "\e936";
+}
+.icon-icon-education-academic:before {
+  content: "\e937";
+}
+.icon-icon-email-at:before {
+  content: "\e938";
+}
+.icon-icon-email-envelope:before {
+  content: "\e939";
+}
+.icon-icon-expand-right:before {
+  content: "\e93a";
+}
+.icon-icon-export-share-upload:before {
+  content: "\e93b";
+}
+.icon-icon-facebook-social:before {
+  content: "\e93c";
+}
+.icon-icon-failed-error-deleted:before {
+  content: "\e93d";
+}
+.icon-icon-filter-alt:before {
+  content: "\e93e";
+}
+.icon-icon-flash-bolt:before {
+  content: "\e93f";
+}
+.icon-icon-folder-alt:before {
+  content: "\e940";
+}
+.icon-icon-folder-alt-move:before {
+  content: "\e941";
+}
+.icon-icon-folder-project:before {
+  content: "\e942";
+}
+.icon-icon-folder-project-move:before {
+  content: "\e943";
+}
+.icon-icon-forum-chat-bubble:before {
+  content: "\e944";
+}
+.icon-icon-forward-next:before {
+  content: "\e945";
+}
+.icon-icon-full-screen-mode-expand:before {
+  content: "\e946";
+}
+.icon-icon-git:before {
+  content: "\e947";
+}
+.icon-icon-github:before {
+  content: "\e948";
+}
+.icon-icon-group:before {
+  content: "\e949";
+}
+.icon-icon-hashtag:before {
+  content: "\e94a";
+}
+.icon-icon-headset:before {
+  content: "\e94b";
+}
+.icon-icon-heart:before {
+  content: "\e94c";
+}
+.icon-icon-help-alt:before {
+  content: "\e94d";
+}
+.icon-icon-help-resources:before {
+  content: "\e94e";
+}
+.icon-icon-hide-hidden:before {
+  content: "\e94f";
+}
+.icon-icon-home:before {
+  content: "\e950";
+}
+.icon-icon-idle:before {
+  content: "\e951";
+}
+.icon-icon-ignore-outliers:before {
+  content: "\e952";
+}
+.icon-icon-impersonate-mask:before {
+  content: "\e953";
+}
+.icon-icon-impersonate-mask-alt:before {
+  content: "\e954";
+}
+.icon-icon-info:before {
+  content: "\e955";
+}
+.icon-icon-job-calculator:before {
+  content: "\e956";
+}
+.icon-icon-job-play:before {
+  content: "\e957";
+}
+.icon-icon-job-program-code:before {
+  content: "\e958";
+}
+.icon-icon-keras-logo .path1:before {
+  content: "\e959";
+  color: rgb(208, 0, 0);
+}
+.icon-icon-keras-logo .path2:before {
+  content: "\e95a";
+  margin-left: -1em;
+  color: rgb(255, 255, 255);
+}
+.icon-icon-key-admin:before {
+  content: "\e95b";
+}
+.icon-icon-kubernetes:before {
+  content: "\e95c";
+}
+.icon-icon-laptop-local-computer:before {
+  content: "\e95d";
+}
+.icon-icon-lightbulb-info:before {
+  content: "\e95e";
+}
+.icon-icon-link-alt:before {
+  content: "\e95f";
+}
+.icon-icon-linkedin-social:before {
+  content: "\e960";
+}
+.icon-icon-list:before {
+  content: "\e961";
+}
+.icon-icon-list-bullets:before {
+  content: "\e962";
+}
+.icon-icon-loading:before {
+  content: "\e963";
+}
+.icon-icon-location:before {
+  content: "\e964";
+}
+.icon-icon-location-pin:before {
+  content: "\e965";
+}
+.icon-icon-lock-closed:before {
+  content: "\e966";
+}
+.icon-icon-lock-open:before {
+  content: "\e967";
+}
+.icon-icon-log-in:before {
+  content: "\e968";
+}
+.icon-icon-log-out:before {
+  content: "\e969";
+}
+.icon-icon-magic-wand-star:before {
+  content: "\e96a";
+}
+.icon-icon-magic-wand-stick:before {
+  content: "\e96b";
+}
+.icon-icon-menu:before {
+  content: "\e96c";
+}
+.icon-icon-minimize-mode:before {
+  content: "\e96d";
+}
+.icon-icon-model:before {
+  content: "\e96e";
+}
+.icon-icon-open-in-arrow:before {
+  content: "\e96f";
+}
+.icon-icon-open-new-tab:before {
+  content: "\e970";
+}
+.icon-icon-organization-corporate:before {
+  content: "\e971";
+}
+.icon-icon-overflow-horizontal:before {
+  content: "\e972";
+}
+.icon-icon-parent-back-up:before {
+  content: "\e973";
+}
+.icon-icon-pause:before {
+  content: "\e974";
+}
+.icon-icon-paused:before {
+  content: "\e975";
+}
+.icon-icon-pencil-edit:before {
+  content: "\e976";
+}
+.icon-icon-photo:before {
+  content: "\e977";
+}
+.icon-icon-play:before {
+  content: "\e978";
+}
+.icon-icon-python-logo:before {
+  content: "\e979";
+}
+.icon-icon-pytorch-lightning-logo:before {
+  content: "\e97a";
+  color: #792ee5;
+}
+.icon-icon-pytorch-logo:before {
+  content: "\e97b";
+  color: #ee4c2c;
+}
+.icon-icon-queue:before {
+  content: "\e97c";
+}
+.icon-icon-queued:before {
+  content: "\e97d";
+}
+.icon-icon-quickstart-code:before {
+  content: "\e97e";
+}
+.icon-icon-recent-clock:before {
+  content: "\e97f";
+}
+.icon-icon-redidit-social:before {
+  content: "\e980";
+}
+.icon-icon-report:before {
+  content: "\e981";
+}
+.icon-icon-retry:before {
+  content: "\e982";
+}
+.icon-icon-rocket:before {
+  content: "\e983";
+}
+.icon-icon-rocket-launch:before {
+  content: "\e984";
+}
+.icon-icon-running-repeat:before {
+  content: "\e985";
+}
+.icon-icon-scikit-logo .path1:before {
+  content: "\e986";
+  color: rgb(248, 153, 57);
+}
+.icon-icon-scikit-logo .path2:before {
+  content: "\e987";
+  margin-left: -1em;
+  color: rgb(52, 153, 205);
+}
+.icon-icon-scikit-logo .path3:before {
+  content: "\e988";
+  margin-left: -1em;
+  color: rgb(1, 1, 1);
+}
+.icon-icon-scikit-logo .path4:before {
+  content: "\e989";
+  margin-left: -1em;
+  color: rgb(1, 1, 1);
+}
+.icon-icon-scikit-logo .path5:before {
+  content: "\e98a";
+  margin-left: -1em;
+  color: rgb(1, 1, 1);
+}
+.icon-icon-scikit-logo .path6:before {
+  content: "\e98b";
+  margin-left: -1em;
+  color: rgb(1, 1, 1);
+}
+.icon-icon-scikit-logo .path7:before {
+  content: "\e98c";
+  margin-left: -1em;
+  color: rgb(1, 1, 1);
+}
+.icon-icon-scikit-logo .path8:before {
+  content: "\e98d";
+  margin-left: -1em;
+  color: rgb(255, 255, 255);
+}
+.icon-icon-scikit-logo .path9:before {
+  content: "\e98e";
+  margin-left: -1em;
+  color: rgb(255, 255, 255);
+}
+.icon-icon-scikit-logo .path10:before {
+  content: "\e98f";
+  margin-left: -1em;
+  color: rgb(255, 255, 255);
+}
+.icon-icon-scikit-logo .path11:before {
+  content: "\e990";
+  margin-left: -1em;
+  color: rgb(255, 255, 255);
+}
+.icon-icon-scikit-logo .path12:before {
+  content: "\e991";
+  margin-left: -1em;
+  color: rgb(255, 255, 255);
+}
+.icon-icon-scikit-logo .path13:before {
+  content: "\e992";
+  margin-left: -1em;
+  color: rgb(255, 255, 255);
+}
+.icon-icon-search:before {
+  content: "\e993";
+}
+.icon-icon-settings:before {
+  content: "\e994";
+}
+.icon-icon-settings-parameters:before {
+  content: "\e995";
+}
+.icon-icon-share-export:before {
+  content: "\e996";
+}
+.icon-icon-share-with:before {
+  content: "\e997";
+}
+.icon-icon-show-visible:before {
+  content: "\e998";
+}
+.icon-icon-smoothing:before {
+  content: "\e999";
+}
+.icon-icon-sort:before {
+  content: "\e99a";
+}
+.icon-icon-star:before {
+  content: "\e99b";
+}
+.icon-icon-star-small-alias:before {
+  content: "\e99c";
+}
+.icon-icon-stop:before {
+  content: "\e99d";
+}
+.icon-icon-stopped:before {
+  content: "\e99e";
+}
+.icon-icon-sweeps-alt:before {
+  content: "\e99f";
+}
+.icon-icon-sweeps-broom:before {
+  content: "\e9a0";
+}
+.icon-icon-sweeps-broom-alt:before {
+  content: "\e9a1";
+}
+.icon-icon-sweeps-knobs:before {
+  content: "\e9a2";
+}
+.icon-icon-system:before {
+  content: "\e9a3";
+}
+.icon-icon-system-chip:before {
+  content: "\e9a4";
+}
+.icon-icon-system-chip-alt:before {
+  content: "\e9a5";
+}
+.icon-icon-table:before {
+  content: "\e9a6";
+}
+.icon-icon-tag:before {
+  content: "\e9a7";
+}
+.icon-icon-tensorflow-logo .path1:before {
+  content: "\e9a8";
+  color: rgb(229, 91, 45);
+}
+.icon-icon-tensorflow-logo .path2:before {
+  content: "\e9a9";
+  margin-left: -1em;
+  color: rgb(237, 142, 36);
+}
+.icon-icon-tensorflow-logo .path3:before {
+  content: "\e9aa";
+  margin-left: -1em;
+  color: rgb(248, 191, 60);
+}
+.icon-icon-trigger-alt:before {
+  content: "\e9ab";
+}
+.icon-icon-twitter:before {
+  content: "\e9ac";
+}
+.icon-icon-undeterminate-visibility:before {
+  content: "\e9ad";
+}
+.icon-icon-upload:before {
+  content: "\e9ae";
+}
+.icon-icon-user-author:before {
+  content: "\e9af";
+}
+.icon-icon-user-profile-personal:before {
+  content: "\e9b0";
+}
+.icon-icon-users-team:before {
+  content: "\e9b1";
+}
+.icon-icon-uuid-identifier:before {
+  content: "\e9b2";
+}
+.icon-icon-versions-layers:before {
+  content: "\e9b3";
+}
+.icon-icon-vertex-gcp:before {
+  content: "\e9b4";
+}
+.icon-icon-warning:before {
+  content: "\e9b5";
+}
+.icon-icon-x-axi-alt:before {
+  content: "\e9b6";
+}
+.icon-icon-x-axis:before {
+  content: "\e9b7";
+}

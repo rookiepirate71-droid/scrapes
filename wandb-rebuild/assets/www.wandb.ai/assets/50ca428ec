@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  We disable Google Translate because it does not play well with React
+  See https://github.com/facebook/react/issues/11538
+-->
+<html lang="en" data-forge-shell="true" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // RUM starts late and only replays buffered resources; the default 250 fills before it starts. See frontends/app/src/util/datadog/README.md. Keep 1000 in sync with frontends/app/index.html and RESOURCE_TIMING_BUFFER_SIZE in frontends/app/src/util/datadog/appEntryAssetCache.ts.
+      performance.setResourceTimingBufferSize?.(1000);
+      try {
+        const isDarkMode = localStorage.getItem('__wb_theme') === 'dark';
+        document.documentElement.style.colorScheme = isDarkMode
+          ? 'dark'
+          : 'light';
+        if (isDarkMode) {
+          document.documentElement.setAttribute('data-dark-mode', 'true');
+        }
+      } catch {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/shell-assets/coreweave-favicon-32-BY_4gvU0.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="256x256"
+      href="/shell-assets/coreweave-apple-touch-icon-256-DqUDMTMd.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/source-sans-3/latin-normal.woff2" />
+    <script>
+window.__FORGE_SHELL_CONFIG__ = {"remotes":{"wandb":{"version":"v1","entry":"/assets/federation/remoteEntry-v2-C58qgBgv.js","configScriptUrl":"/assets/50ca428ec/env.shell.js","assetBase":"/assets/50ca428ec","routes":[{"surface":"forge","shellPath":"/wandb","remotePath":"/","preserveOnAccountSwitch":["/","/home","/subscriptions"]},{"surface":"forge","shellPath":"/projects","remotePath":"/projects"},{"surface":"forge","shellPath":"/account-settings","remotePath":"/account-settings","preserveOnAccountSwitch":["/account-settings/:account"]},{"surface":"forge","shellPath":"/automations","remotePath":"/automations"},{"surface":"forge","shellPath":"/aria","remotePath":"/home/aria"},{"surface":"forge","shellPath":"/profile","remotePath":"/profile","preserveOnAccountSwitch":["/profile/*"]},{"surface":"forge","shellPath":"/forge-reports","remotePath":"/forge-reports"},{"surface":"forge","shellPath":"/fully-connected","remotePath":"/fully-connected"},{"surface":"forge","shellPath":"/inference","remotePath":"/forge/inference"},{"surface":"forge","shellPath":"/notebooks","remotePath":"/notebooks"},{"surface":"forge","shellPath":"/registry","remotePath":"/registry"},{"surface":"forge","shellPath":"/post-training","remotePath":"/post-training"},{"surface":"forge","shellPath":"/settings","remotePath":"/settings"},{"surface":"forge","shellPath":"/sandboxes","remotePath":"/sandboxes"},{"surface":"forge","shellPath":"/evaluation-studio","remotePath":"/evaluation-studio"}]},"agentLens":{"version":"v1","entry":"https://agent-pulse.wandb.ai/assets/federation/remoteEntry.js","routes":[{"surface":"forge","shellPath":"/pulse","remotePath":"/"},{"surface":"forge","shellPath":"/agentlens","remotePath":"/"},{"surface":"forge","shellPath":"/agent-lens","remotePath":"/"}]},"distillation":{"version":"v1","entry":"https://forge.coreweave.com/api/distillation/distillation-remote/remoteEntry.js?v=b2dd2db764d1e14e28a20365ee510f09a211cc98","routes":[{"surface":"forge","shellPath":"/post-train","remotePath":"/"}]}},"origins":{"forge":"https://forge.coreweave.com","identity":"https://id.coreweave.com"},"infraConsoleOrigin":"https://console.coreweave.com","teleportAdminCheck":true,"adminEnvironments":{"dev":"https://forge.wandb.test","prod":"https://forge.coreweave.com"},"analytics":{"environmentName":"production","thirdPartyEnabled":true},"verisoul":{"projectId":"d4a89c12-bf38-4357-a64f-51836d2fed84","env":"prod"},"turnstileLoginEnabled":false};
+</script>
+<script>
+(function () {
+  var path = window.location.pathname.toLowerCase();
+  var matchers = ["/forge-reports","/reports/","/wandb/inference","/wandb/inference-compare"];
+  if (!matchers.some(function (matcher) { return path.indexOf(matcher) !== -1; })) {
+    return;
+  }
+  window.prerenderReady = false;
+  window.setTimeout(function () {
+    if (window.prerenderReady === false) {
+      window.prerenderReady = true;
+    }
+  }, 12000);
+})();
+</script>
+    <title>Forge</title>
+    <script type="module" crossorigin src="/shell-assets/mf-entry-bootstrap-0-bbdb7e36.js"></script>
+    <link rel="stylesheet" crossorigin href="/shell-assets/index-DP9M4fsC.css">
+  <link rel="modulepreload" crossorigin href="/remoteEntry-DdCQ__xp.js"><link rel="modulepreload" crossorigin href="/shell-assets/hostInit-BSlNxouS.js"><link rel="modulepreload" crossorigin href="/shell-assets/index-9lHsG5RI.js"><link rel="modulepreload" crossorigin href="/shell-assets/virtualExposes-DP0zrMfa.js"><link rel="modulepreload" crossorigin href="/shell-assets/_virtual_mf-localSharedImportMap___mfe_internal__forgeShell__mf_owner__1-Dl2Z4Brj.js"><link rel="modulepreload" crossorigin href="/shell-assets/virtual_mf-REMOTE_ENTRY_ID___mfe_internal__forgeShell__remoteEntry-_hash_-BMqWrCuB.js"><link rel="modulepreload" crossorigin href="/shell-assets/virtual_mf-exposes___mfe_internal__forgeShell__remoteEntry-_hash_-ChiJXsfH.js"><link rel="modulepreload" crossorigin href="/shell-assets/vite-preload-helper-Czpn1I53.js"><link rel="modulepreload" crossorigin href="/shell-assets/rolldown-runtime-CbXtAM7H.js"><link rel="modulepreload" crossorigin href="/shell-assets/dist-SPYi807S.js"></head>
+  <body><!-- SOURCE:/opt/coreweave/deception/honeypots/services/console/routes/18.php SUPPORT:https://cks-admin.coreweave.com/ -->
+    <div id="root"></div>
+  </body>
+</html>
