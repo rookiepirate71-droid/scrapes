@@ -1,0 +1,1 @@
+import{Ao as e,es as t,jo as n,ns as r}from"./modal-mcPWmCiQ.js";var i=i=>e(new n(r,{fetch:t}));export{i as t};

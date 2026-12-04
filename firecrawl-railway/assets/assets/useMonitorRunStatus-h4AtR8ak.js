@@ -1,0 +1,1 @@
+function e(e){return{isRunning:e?e.isRunning:null,startedAt:e?.startedAt??null,finishedAt:e?.finishedAt??null,lastRunDurationMs:e?.lastRunDurationMs??null,scheduleIntervalMs:e?.scheduleIntervalMs??0}}export{e as t};

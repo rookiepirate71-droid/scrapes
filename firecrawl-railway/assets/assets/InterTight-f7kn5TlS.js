@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CyI9ICYU.js";import{t}from"./ClientHead-BOIOf5tE.js";var n=e(),r=()=>(0,n.jsxs)(t,{children:[(0,n.jsx)(`link`,{rel:`stylesheet`,href:`https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap`}),(0,n.jsx)(`style`,{dangerouslySetInnerHTML:{__html:`:root { --font-inter-tight: 'Inter Tight', sans-serif; }`}})]});export{r as t};

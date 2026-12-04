@@ -1,0 +1,1 @@
+import{s as e}from"./chunk-Bj-mKKzh.js";import{ys as t}from"./modal-mcPWmCiQ.js";import{t as n}from"./react-D_pTuRWP.js";var r=t(),i=e(n(),1);function a(e,t){return i.createElement(`script`,{key:t??`ld-${String(e[`@type`]??`schema`)}`,type:`application/ld+json`,dangerouslySetInnerHTML:{__html:(0,r.safeJsonLdStringify)(e)}})}export{a as n,r,r as t};
