@@ -1,0 +1,1 @@
+import{t as e}from"./page-lifecycle.Uk0MKvgb.js";function t(e){let t=e.querySelector(`img`);if(!t||t.complete||matchMedia(`(prefers-reduced-motion: reduce)`).matches)return;e.dataset.backdropState=`loading`;let n=()=>{e.dataset.backdropState=`shown`};t.decode().then(n,n)}e(`plan-backdrop`,t);

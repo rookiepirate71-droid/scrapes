@@ -1,0 +1,1 @@
+import{r as e}from"./page-lifecycle.Uk0MKvgb.js";e(()=>document.querySelectorAll(`a.arrow-link[data-ntl-search-toggle]`).forEach(e=>e.addEventListener(`click`,e=>e.preventDefault())));

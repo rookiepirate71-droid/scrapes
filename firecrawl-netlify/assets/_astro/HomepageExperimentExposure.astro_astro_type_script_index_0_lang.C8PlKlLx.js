@@ -1,0 +1,1 @@
+import{r as e}from"./page-lifecycle.Uk0MKvgb.js";import{t}from"./tracking.YOmLvYqP.js";function n(){let e=document.querySelector(`homepage-experiment-exposure`)?.dataset.variant;(e===`control`||e===`prompt_hero`)&&t(e)}e(n);

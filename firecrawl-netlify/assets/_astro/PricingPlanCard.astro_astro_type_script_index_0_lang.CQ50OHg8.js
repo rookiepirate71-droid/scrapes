@@ -1,0 +1,1 @@
+import{t as e}from"./page-lifecycle.Uk0MKvgb.js";function t(e){let t=e.closest(`[data-plan-expanded]`),n=e.querySelector(`[data-plan-toggle-label]`);t&&n&&e.addEventListener(`click`,()=>{let r=e.getAttribute(`aria-expanded`)!==`true`;e.setAttribute(`aria-expanded`,String(r)),t.dataset.planExpanded=String(r),n.textContent=r?`Close`:`Expand`})}e(`plan-toggle`,t);

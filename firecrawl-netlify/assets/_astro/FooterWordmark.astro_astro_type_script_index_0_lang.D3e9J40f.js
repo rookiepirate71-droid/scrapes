@@ -1,0 +1,1 @@
+import{n as e,t}from"./page-lifecycle.Uk0MKvgb.js";var n=.25;function r(t,r){if(matchMedia(`(prefers-reduced-motion: reduce)`).matches)return;t.dataset.wordmarkState=`hidden`;let i=e(t,({intersectionRatio:e})=>{e<n||(t.dataset.wordmarkState=`shown`,i())},{threshold:n,signal:r})}t(`footer-wordmark`,r);

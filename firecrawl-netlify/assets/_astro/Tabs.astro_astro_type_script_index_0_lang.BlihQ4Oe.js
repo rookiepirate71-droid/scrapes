@@ -1,0 +1,1 @@
+import{t as e}from"./page-lifecycle.Uk0MKvgb.js";import{t}from"./copy-button.CrV9YUbA.js";e(`tabs-copy`,e=>t(e,()=>e.dataset.tabsCopy||``));

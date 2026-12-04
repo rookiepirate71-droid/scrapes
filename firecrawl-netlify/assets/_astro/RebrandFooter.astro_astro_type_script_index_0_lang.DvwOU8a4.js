@@ -1,0 +1,1 @@
+import{r as e}from"./page-lifecycle.Uk0MKvgb.js";import{t}from"./siteFooter.D7jzjSHH.js";e(()=>t());
