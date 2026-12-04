@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F404","\u002F[basePath]","\u002F[basePath]\u002Fprofile\u002Fmiro","\u002F[basePath]\u002Fprofile\u002Fmiro\u002Fliked","\u002F[basePath]\u002Fsidekicks\u002F[sidekick]","\u002F[basePath]\u002Ftemplate\u002F[template]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
