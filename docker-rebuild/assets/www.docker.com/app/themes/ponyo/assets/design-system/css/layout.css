@@ -1,0 +1,165 @@
+/* layout.css: page structure. Layout grid, container, sections, grids, the grid background. */
+
+/* Layout grid (tokens.json > primitive.grid). The active columns, gutter and margin switch per breakpoint:
+     XL ≥1440   12 cols · 32px gutter · 48px margin (minimum, grows)
+     LG 1024–1439  12 · 24 · 40
+     MD 768–1023    8 · 24 · 32
+     SM 600–767     4 · 16 · 24
+     XS <600        4 · 16 · 16
+   The content grid is capped at --layout-container (1344px) and centred, so margins grow once the cap is
+   reached (48px at 1440, 288px at 1920). Columns stretch; gutters stay fixed within a breakpoint. */
+:root { --grid-columns: var(--grid-xl-columns); --grid-gutter: var(--grid-xl-gutter); --grid-margin: var(--grid-xl-margin); }
+@media (max-width: 1439px) { :root { --grid-columns: var(--grid-lg-columns); --grid-gutter: var(--grid-lg-gutter); --grid-margin: var(--grid-lg-margin); } }
+@media (max-width: 1023px) { :root { --grid-columns: var(--grid-md-columns); --grid-gutter: var(--grid-md-gutter); --grid-margin: var(--grid-md-margin); } }
+@media (max-width: 767px)  { :root { --grid-columns: var(--grid-sm-columns); --grid-gutter: var(--grid-sm-gutter); --grid-margin: var(--grid-sm-margin); } }
+@media (max-width: 599px)  { :root { --grid-columns: var(--grid-xs-columns); --grid-gutter: var(--grid-xs-gutter); --grid-margin: var(--grid-xs-margin); } }
+/* --grid-inset: the full outer margin at any width, i.e. the minimum margin or half the space left by the cap. */
+:root { --grid-inset: max(var(--grid-margin), calc((100vw - var(--layout-container)) / 2)); }
+
+/* Container: the content grid. Its padding is the outer margin; its content box is at most 1344px. */
+.container { max-width: calc(var(--layout-container) + 2 * var(--grid-margin)); margin-inline: auto; padding-inline: var(--grid-margin); }
+.container--wide { max-width: none; }
+
+/* Column grid for free layouts: <div class="cols"><div class="span-4">…</div>…</div>. A span wider than the
+   active column count fills the row, so span-6 is a half on XL/LG, six of eight on MD, and full on SM/XS. */
+.cols { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+.cols > * { min-width: 0; grid-column: 1 / -1; }
+.span-1 { grid-column: span 1; } .span-2 { grid-column: span 2; } .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; }
+.span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; }
+.span-9 { grid-column: span 9; } .span-10 { grid-column: span 10; } .span-11 { grid-column: span 11; } .span-12 { grid-column: 1 / -1; }
+@media (max-width: 1023px) { .span-9, .span-10, .span-11 { grid-column: 1 / -1; } }
+@media (max-width: 767px)  { .span-5, .span-6, .span-7, .span-8 { grid-column: 1 / -1; } }
+
+/* Grid overlay: press Shift+G on any page (ds.js) or add data-grid-overlay to <html> to see the columns. */
+.grid-overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: none; display: none; }
+html[data-grid-overlay] .grid-overlay { display: block; }
+.grid-overlay__inner { height: 100%; max-width: calc(var(--layout-container) + 2 * var(--grid-margin)); margin-inline: auto; padding-inline: var(--grid-margin); display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+.grid-overlay__inner > i { background: color-mix(in oklab, var(--color-accent) 12%, transparent); outline: 1px solid color-mix(in oklab, var(--color-accent) 40%, transparent); }
+@media (max-width: 1023px) { .grid-overlay__inner > i:nth-child(n + 9) { display: none; } }
+@media (max-width: 767px)  { .grid-overlay__inner > i:nth-child(n + 5) { display: none; } }
+
+/* Section: the vertical rhythm unit. Every top-level band of a page is a .section.
+   Background changes come from modifiers, never inline. */
+.section { position: relative; padding-block: var(--space-24); }
+.section--tight { padding-block: var(--space-18) var(--space-12); }
+.section--tall  { padding-block: var(--space-28) var(--space-24); }
+.section--hero  { padding-block: calc(var(--layout-nav-height) + var(--space-24)) var(--space-24); }  /* --layout-nav-height is the floating bar's bottom edge (offset + row + borders), so the visible gap under the bar is 96, and 96 below, at every breakpoint (2026-11-04; pages no longer override it) */
+.section--flush { padding-block: 0; }
+.section--surface { background: var(--color-surface); }
+/* Sections are divided by background colour only: no hairlines between bands (the --line-top / --line-bottom / --bordered
+   modifiers were retired on 2026-10-29). Two bands of the same colour simply run together. */
+/* Full-bleed band with rounded top corners sitting over the previous section's background. */
+.section--rounded-top { border-top-left-radius: var(--radius-3xl); border-top-right-radius: var(--radius-3xl); }
+.section--rounded-bottom { border-bottom-left-radius: var(--radius-3xl); border-bottom-right-radius: var(--radius-3xl); }
+/* Dark band on a light page: add .theme-dark too, so every token inside re-resolves. */
+.section--dark { background: var(--color-bg); color: var(--color-ink); }
+.section > .container { position: relative; z-index: 1; }
+/* No hairline between a dark closing band and the dark footer: the two meet on a fractional pixel and the page colour
+   bleeds through, so the band paints a 1px shadow in its own colour over the seam (also when ds.js has wrapped it). */
+.section--dark:has(+ footer), [data-sec-wrap]:has(+ footer) > .section--dark { box-shadow: 0 1px 0 var(--color-bg); }
+.section--dark:has(+ .section--dark), [data-sec-wrap]:has(+ .section--dark) > .section--dark, [data-sec-wrap]:has(+ [data-sec-wrap] > .section--dark) > .section--dark { box-shadow: 0 1px 0 var(--color-bg); }  /* two dark bands in a row: the same 1px overpaint hides the sub-pixel seam where the light body would otherwise show through (seen between Program benefits and the Partner Hub band, 2026-11-06) */
+
+/* Brand band colours live in tokens.json (the "primary" value) and are emitted as .theme-primary in tokens.css. */
+.theme-primary { background: var(--color-bg); color: var(--color-ink); }
+/* Rounded full-width band inside a container (the blue proof block). */
+.band { border-radius: var(--radius-2xl); padding: clamp(var(--space-7), 4vw, var(--space-14)); }
+
+/* Section header: eyebrow + title + optional lead, stacked or centred. */
+.section-head { display: flex; flex-direction: column; gap: var(--space-4); max-width: var(--layout-prose); }
+.section-head > .eyebrow { align-self: flex-start; }
+.section-head--center { align-items: center; text-align: center; margin-inline: auto; }
+.section-head--center > .eyebrow { align-self: center; }
+.section-head--wide { max-width: none; }
+.section-head--loose { gap: var(--space-7); }
+/* Section head row: a .section-head on the left and a lead paragraph on the right, bottom-aligned so the lead sits on the
+   title's baseline. The lead keeps its hard line breaks (two lines, the column takes their width). One column under LG,
+   where the breaks are dropped. Whatever follows the row (usually a card group) sits a 96px beat below. */
+.section-head-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-10) var(--grid-gutter); align-items: end; }
+.section-head-row__lead { text-align: right; justify-self: end; font-size: var(--text-quote-size); line-height: 1.45; white-space: nowrap; padding-bottom: .3em; }
+.section-head-row + * { margin-top: var(--space-24); }
+@media (max-width: 1023px) { .section-head-row { grid-template-columns: 1fr; align-items: start; } .section-head-row__lead { text-align: left; justify-self: start; white-space: normal; padding-bottom: 0; } .section-head-row__lead br { display: none; } }
+.section-head .t-lead, .section-head .t-body-lg { max-width: var(--layout-prose); }
+
+/* Two-column split (copy left, figure right), on the column grid: 6 + 6, or 5 + 7 with --copy-narrow.
+   Stacks below LG. */
+.split { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-10); align-items: center; }
+.split > * { min-width: 0; grid-column: span 6; }
+.split--copy-narrow > :first-child { grid-column: span 5; }
+.split--copy-narrow > :last-child { grid-column: span 7; }
+.split--top { align-items: start; }
+@media (max-width: 1023px) { .split > *, .split--copy-narrow > :first-child, .split--copy-narrow > :last-child { grid-column: 1 / -1; } }
+
+/* Equal-column grids. The gap is the grid gutter, so 2-, 3- and 4-up rows land on the column grid
+   (6, 4 and 3 columns each on XL/LG). 3-up keeps three columns on MD, where 8 does not divide by 3. */
+.grid { display: grid; gap: var(--grid-gutter); }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid--gap-0 { gap: 0; }
+.grid--gap-sm { gap: var(--space-3); }
+.grid--gap-lg { gap: var(--space-10); }
+@media (max-width: 1023px) { .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px)  { .grid--3 { grid-template-columns: 1fr; } }
+@media (max-width: 599px)  { .grid--2, .grid--4 { grid-template-columns: 1fr; } }
+
+/* Inline clusters (button rows, meta rows). */
+.cluster { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.cluster--center { justify-content: center; }
+.cluster--between { justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.stack--sm { gap: var(--space-2); }
+.stack--lg { gap: var(--space-8); }
+
+/* Spacing utilities, token-bound. */
+.mt-2 { margin-top: var(--space-2); } .mt-4 { margin-top: var(--space-4); } .mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); } .mt-10 { margin-top: var(--space-10); } .mt-12 { margin-top: var(--space-12); } .mt-16 { margin-top: var(--space-16); } .mt-24 { margin-top: var(--space-24); }
+.mb-4 { margin-bottom: var(--space-4); } .mb-6 { margin-bottom: var(--space-6); } .mb-10 { margin-bottom: var(--space-10); } .mb-14 { margin-bottom: var(--space-14); }
+
+/* Grid background. Place as the first child of a position:relative section.
+   JS (ds.js) drifts it and spawns the orange corner-marked boxes into .grid-bg__marks. */
+.grid-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.grid-bg__lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.grid-bg__marks { position: absolute; left: 0; top: 0; }
+.grid-bg__box { position: absolute; opacity: 0; transition: opacity .9s ease; }
+.grid-bg__box::before { content: ''; position: absolute; inset: 1px 0 0 1px; background: color-mix(in oklab, var(--color-accent) 2%, transparent); }
+.grid-bg__dot { position: absolute; width: 2px; height: 2px; background: var(--color-accent); }
+
+/* Dot background: the quieter sibling of .grid-bg. Place as the first child of a position:relative section or band. */
+.dots-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(var(--color-grid) 1px, transparent 1.5px); background-size: 16px 16px; background-position: 8px 8px; }
+
+/* Anchored sections sit below the floating nav and sub-nav when linked to. */
+section[id] { scroll-margin-top: 124px; }
+
+/* Breakpoints (see tokens.json > primitive.breakpoint): each size starts at its value.
+   sm 600px · md 768px · lg 1024px · xl 1440px · container 1344px
+   Responsive helpers: hide below a size (.hide-lg hides on MD and smaller). */
+@media (max-width: 1023px) { .hide-lg { display: none !important; } }
+@media (max-width: 767px)  { .hide-md { display: none !important; } }
+@media (max-width: 599px)  { .hide-sm { display: none !important; } }
+@media (min-width: 1024px) { .show-lg-only { display: none !important; } }
+
+/* Phones (XS, under 600px) — the 2026-11-04 phone pass. Vertical rhythm comes down a size (the desktop paddings left a
+   screen of air per band at 375px), hero actions stack full width, and the largest headline floors drop a step on the
+   narrowest screens so a hero stays above the fold. */
+@media (max-width: 599px) {
+  .section { padding-block: var(--space-16); }
+  .section--tight { padding-block: var(--space-12) var(--space-10); }
+  .section--tall  { padding-block: var(--space-18) var(--space-14); }
+  .section--hero  { padding-block: calc(var(--layout-nav-height) + var(--space-24)) var(--space-24); }  /* restated: the .section rule above would otherwise win by order */
+  .section-head-row + * { margin-top: var(--space-14); }
+  .mt-24 { margin-top: var(--space-14); } .mt-16 { margin-top: var(--space-12); } .mt-12 { margin-top: var(--space-10); }
+  /* Buttons and tags never span the width on phones: they hug their content and clusters wrap as rows (the earlier
+     full-width hero CTAs only applied where the copy sat in a section-head, so heroes disagreed; 2026-11-04). .btn--block
+     is the one deliberate full-width button. */
+  .btn:not(.btn--block) { max-width: max-content; }
+  .cluster > .btn, .section-head-row > .btn { align-self: auto; justify-self: start; }
+}
+@media (max-width: 399px) {
+  :root { --text-display-size: 40px; --text-h1-size: 36px; --text-lead-size: 17px; }
+}

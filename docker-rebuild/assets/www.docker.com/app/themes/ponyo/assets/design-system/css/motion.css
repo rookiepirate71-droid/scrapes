@@ -1,0 +1,81 @@
+/* motion.css: scroll reveals, keyframes and the data-attribute hooks that
+   js/ds.js drives. All motion respects prefers-reduced-motion. */
+
+/* Reveal on enter. Add data-reveal; optional data-delay="120" (ms) and data-slow. */
+[data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity var(--motion-duration-slow) var(--motion-ease-out), transform var(--motion-duration-slow) var(--motion-ease-out); }
+[data-reveal].in { opacity: 1; transform: none; }
+[data-reveal][data-slow] { opacity: 0; transform: translateY(64px) scale(.94); filter: blur(6px); transition: opacity 2.2s var(--motion-ease-expo), transform 2.6s var(--motion-ease-expo), filter 1.8s ease; }
+[data-reveal][data-slow].in { opacity: 1; transform: none; filter: none; }
+
+/* Staggered list items. Add data-stagger to a <ul>; children fade in one by one. */
+[data-stagger] > li { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--motion-ease-out), transform .5s var(--motion-ease-out); }
+[data-stagger].in > li { opacity: 1; transform: none; }
+[data-stagger] > li:nth-child(1)  { transition-delay: 350ms; } [data-stagger] > li:nth-child(2)  { transition-delay: 420ms; }
+[data-stagger] > li:nth-child(3)  { transition-delay: 490ms; } [data-stagger] > li:nth-child(4)  { transition-delay: 560ms; }
+[data-stagger] > li:nth-child(5)  { transition-delay: 630ms; } [data-stagger] > li:nth-child(6)  { transition-delay: 700ms; }
+[data-stagger] > li:nth-child(7)  { transition-delay: 770ms; } [data-stagger] > li:nth-child(8)  { transition-delay: 840ms; }
+[data-stagger] > li:nth-child(9)  { transition-delay: 910ms; } [data-stagger] > li:nth-child(10) { transition-delay: 980ms; }
+
+/* Check lists reveal item by item (data-check on the <ul>). */
+[data-check][data-reveal] { opacity: 1 !important; transform: none !important; }
+[data-check] > li { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--motion-ease-out), transform .55s var(--motion-ease-out); }
+[data-check].in > li { opacity: 1; transform: none; }
+[data-check].in > li:nth-child(2) { transition-delay: .15s; } [data-check].in > li:nth-child(3) { transition-delay: .3s; } [data-check].in > li:nth-child(4) { transition-delay: .45s; }
+[data-check].in > li:nth-child(5) { transition-delay: .6s; } [data-check].in > li:nth-child(6) { transition-delay: .75s; } [data-check].in > li:nth-child(7) { transition-delay: .9s; } [data-check].in > li:nth-child(8) { transition-delay: 1.05s; }  /* longer lists (the Program benefits) keep stepping instead of landing items 5+ with the first */
+
+/* Typewriter code. Add data-code to a line; ds.js splits it into [data-ch] spans.
+   Optional data-speed="14" (ms per 3 chars) and data-delay. */
+[data-code]:not(.in) [data-ch] { visibility: hidden; }
+[data-code]:not(.in) [data-ch].on { visibility: visible; }
+[data-code] > span:nth-child(2) { transition: opacity .15s ease; }
+[data-code]:not(.in) > span:nth-child(2):not(:has([data-ch].on)) { opacity: 0; }
+
+/* Section-level scroll parallax (Home). Add data-sec to a section; ds.js eases it in. */
+[data-sec] { will-change: transform, opacity; transform-origin: 50% 0; }
+
+/* Hero entrance. */
+@keyframes heroIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+[data-hero-in] { opacity: 0; animation: heroIn .8s var(--motion-ease-out) both; }
+@keyframes heroZoom { from { opacity: 0; transform: scale(1.14); } to { opacity: 1; transform: none; } }
+[data-hero-zoom] { opacity: 0; transform-origin: 50% 40%; animation: heroZoom 1.3s var(--motion-ease-out) both; }
+@keyframes pillIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+[data-pill-in] { opacity: 0; animation: pillIn .7s var(--motion-ease-out) .45s forwards; }
+/* When a page runs an intro (Home), hero animations wait for data-intro-done on the root. */
+[data-has-intro] [data-hero-in], [data-has-intro] [data-hero-zoom] { animation-play-state: paused; }
+[data-has-intro][data-intro-done] [data-hero-in], [data-has-intro][data-intro-done] [data-hero-zoom] { animation-play-state: running; }
+
+/* Illustrations drawn in with stroke-dashoffset (data-illo containers, data-draw paths). */
+[data-illo] [data-draw] { stroke-dasharray: var(--L) var(--L); stroke-dashoffset: var(--L); transition: stroke-dashoffset 1.4s var(--motion-ease-draw), fill .25s ease; }  /* carries the fill-colour ease too, so the rule below never replaces the draw */
+[data-illo].in [data-draw] { stroke-dashoffset: 0; }
+[data-illo] [data-fill] { opacity: 0; transition: opacity .8s ease .9s, fill .25s ease; }  /* keeps the fill-colour transition below, which would otherwise replace this one on filled elements */
+[data-illo].in [data-fill] { opacity: 1; }
+[data-illo] [fill]:not([data-fill]):not([data-draw]) { transition: fill .25s ease; }
+@keyframes illoMarch { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--L) * -1); } }
+
+/* Shared keyframes. */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes gridDrift { from { background-position: 0 0; } to { background-position: 64px 32px; } }
+@keyframes clockSpin { to { transform: rotate(360deg); } }
+@keyframes clockSpinHour { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
+@keyframes layerBounce { 0% { transform: translateY(0); } 35% { transform: translateY(-9px); } 100% { transform: translateY(0); } }
+@keyframes globeSpin { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes drift1 { 0%, 100% { transform: translateY(0) rotate(0deg) scale(1); } 50% { transform: translateY(-8px) rotate(-3deg) scale(1.03); } }
+@keyframes drift2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(360deg); } }
+@keyframes drift3 { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.06); } }
+@keyframes subnavIn { to { grid-template-rows: 1fr; } }
+@keyframes subnavFade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+.blink { animation: blink 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal][data-slow] { opacity: 1; transform: none; filter: none; transition: none; }
+  [data-stagger] > li, [data-check] > li { opacity: 1; transform: none; transition: none; }
+  [data-code] [data-ch] { visibility: visible !important; }
+  [data-sec] { opacity: 1 !important; transform: none !important; }
+  [data-hero-in], [data-hero-zoom], [data-pill-in] { animation: none; opacity: 1; }
+  [data-illo] [data-draw] { stroke-dashoffset: 0 !important; animation: none !important; transition: none; }
+  [data-illo] [data-fill] { opacity: 1 !important; transition: none; }
+  .grid-bg__lines { animation: none !important; }
+  .blink { animation: none; }
+}

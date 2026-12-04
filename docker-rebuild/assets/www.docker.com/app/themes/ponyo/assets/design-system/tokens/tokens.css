@@ -1,0 +1,481 @@
+/* GENERATED FILE. Do not edit by hand: edit tokens/tokens.json and run scripts/build-tokens.py */
+
+/* Breakpoints (documentation only: @media cannot read custom properties).
+   Use these literal values in max-width queries: */
+/*   sm        600px   SM starts here. Below it (XS): single column, side panels hidden, the home hero stacks. */
+/*   md        768px   MD starts here. Below it: nav buttons move into the drawer, 3-up grids and joined card groups go to one column, 2- and 4-up grids go 2-up. */
+/*   lg        1024px  LG starts here. Below it: top nav links move into the drawer, splits stack, 4-up becomes 2-up, the grid drops to 8 columns. */
+/*   xl        1440px  XL starts here: 32px gutters and margins that grow with the viewport. */
+/*   container 1344px  Content grid max width; above it the page centres and the margins grow. */
+
+/* Primitive tokens: raw values. Prefer the semantic tokens below in components. */
+:root {
+  --palette-ether: #101010;  /* Ether. Near-black: text in light mode, page background in dark mode. */
+  --palette-ink: #1D1D1D;  /* Ink. Secondary dark surface: cards, windows, panels. */
+  --palette-zero: #FFFDFA;  /* Zero. Warm off-white: page background and light window fill in light mode, text in dark mode. */
+  --palette-canvas: #F5F2EE;  /* Canvas. Secondary light surface: card fills, FAQ, figures. */
+  --palette-white: #FFFFFF;  /* Pure white, used only as button text on blue. */
+  --palette-blue-50: #F5F6FF;  /* Subtle backgrounds. */
+  --palette-blue-100: #D1D6FF;  /* Subtle backgrounds; scope-badge tint. */
+  --palette-blue-200: #ADB6FF;  /* Tertiary blue, used for accents on dark. */
+  --palette-blue-300: #8592FF;  /* Subtle backgrounds; raised surface on the brand band. */
+  --palette-blue-400: #6172FF;  /* Lighter touches: check marks, link hover, surfaces on the brand band. */
+  --palette-blue-500: #475BFF;  /* Brand “Base”. Docker primary blue: buttons and emphasis. */
+  --palette-blue-600: #3649E7;  /* Button hover. */
+  --palette-blue-700: #2335C8;  /* Button active. */
+  --palette-blue-800: #0214A5;  /* Depth. */
+  --palette-blue-900: #010E76;  /* Depth. */
+  --palette-blue-1000: #000849;  /* Depth. */
+  --palette-orange-500: #FF6A3D;  /* Brand “Launch”. Grid corner accents, eyebrow dots, comments. */
+  --palette-green-100: #DCF5E7;
+  --palette-green-300: #5FD99A;
+  --palette-green-500: #00E476;  /* Brand “Flux”. Allow-badge tint base. */
+  --palette-green-600: #1FA35B;
+  --palette-green-700: #0F7B3E;
+  --palette-red-100: #FBD5D5;
+  --palette-red-300: #FF8A80;
+  --palette-red-500: #FF3D40;  /* Brand “Trigger”. Deny-badge tint base. */
+  --palette-red-700: #B42318;
+  --palette-gray-300: #D9D9D9;
+  --palette-gray-600: #6B6B6B;
+  --palette-slate-200: oklch(0.8 0.01 260);  /* Body text for the nav while it floats over a dark band. */
+  --palette-slate-300: #A3A3B2;
+  --palette-slate-400: oklch(0.68 0.01 260);  /* Muted text for the nav while it floats over a dark band. */
+  --palette-slate-700: #45455A;
+  --palette-brand-console: #3345D6;  /* Brand “Console”. Hard-shadow colour for cards on dark. */
+  --palette-brand-air: #D1E4FF;  /* Brand accent. No semantic token yet. */
+  --palette-brand-bloom: #F3E5F6;  /* Brand accent. No semantic token yet. */
+  --palette-brand-sand: #FFCEA5;  /* Brand accent. No semantic token yet. */
+  --palette-brand-neutral: #DDD4C9;  /* Brand accent. No semantic token yet. */
+  --palette-brand-root: #5C0909;  /* Brand accent. No semantic token yet. */
+  --alpha-4: 0.04;  /* Faint panel tint, hairline shadow rims. */
+  --alpha-5: 0.05;  /* Hover fill, grid lines (light). */
+  --alpha-6: 0.06;  /* Panel fill (dark), nav shadow. */
+  --alpha-7: 0.07;  /* Hover fill and grid lines (dark), window hairlines. */
+  --alpha-8: 0.08;  /* Media hover veil, control shadows. */
+  --alpha-10: 0.1;  /* Window hairlines (dark). */
+  --alpha-12: 0.12;  /* Soft lines. */
+  --alpha-16: 0.16;  /* Allow-badge tint. */
+  --alpha-18: 0.18;  /* Default lines; deny-badge tint. */
+  --alpha-22: 0.22;  /* Window rim (dark). */
+  --alpha-24: 0.24;  /* Scope-badge tint; dark window outline. */
+  --alpha-30: 0.3;  /* Strong lines. */
+  --alpha-55: 0.55;  /* Nav bar fill (light). */
+  --alpha-60: 0.6;  /* Nav bar fill (dark). */
+  --alpha-72: 0.72;  /* Frosted page surfaces (bg-blur). */
+  --font-display: 'GT Planar', system-ui, sans-serif;  /* Headings and display copy. Licensed, self-hosted. */
+  --font-body: 'GT Standard', system-ui, sans-serif;  /* Paragraph copy. GT Standard L, licensed, self-hosted (400, 500, 600, 700 and the 400 oblique). */
+  --font-mono: 'GT Mono', ui-monospace, SFMono-Regular, Menlo, monospace;  /* Eyebrows, labels, buttons, nav, code. Licensed, self-hosted. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-32: 128px;
+  --control-xs: 28px;  /* Dense UI: table toolbars, window rows. */
+  --control-sm: 32px;  /* Nav actions, card footers. */
+  --control-md: 36px;  /* Default button. */
+  --control-lg: 40px;  /* Default input; hero CTAs. */
+  --control-xl: 44px;  /* Large input, large pager. */
+  --radius-xs: 2px;
+  --radius-sm: 3px;  /* Default: cards, buttons, inputs, badges. */
+  --radius-md: 6px;  /* Menu rows, small pills. */
+  --radius-lg: 8px;  /* Nav bar, terminal windows, media. */
+  --radius-xl: 12px;
+  --radius-2xl: 20px;  /* Bands, bento tiles and large media cards. */
+  --radius-card: 24px;  /* Rounded card variant (.card--rounded): hero plan cards. 24px, on the 4px grid. */
+  --radius-3xl: 48px;  /* Section corners (e.g. the top of a full-bleed band). */
+  --radius-pill: 999px;
+  --radius-full: 50%;
+  --motion-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);  /* Default easing for reveals, hovers, menus. */
+  --motion-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);  /* Long, slow hero reveals. */
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* Playful illustration bounces. */
+  --motion-ease-draw: cubic-bezier(0.4, 0, 0.2, 1);  /* SVG stroke drawing. */
+  --motion-duration-fast: 180ms;
+  --motion-duration-base: 350ms;
+  --motion-duration-slow: 700ms;
+  --motion-duration-reveal: 1400ms;
+  --layout-container: 1344px;  /* Content grid max width: the columns and gutters, excluding the outer margins. Centred on wider screens. */
+  --layout-nav-height: 70px;
+  --layout-measure: 34ch;  /* Max line length for short paragraphs. */
+  --layout-prose: 720px;  /* Max width for lead paragraphs. */
+  --grid-xl-columns: 12;
+  --grid-xl-gutter: 32px;
+  --grid-xl-margin: 48px;  /* Outer margin per side, minimum. */
+  --grid-lg-columns: 12;
+  --grid-lg-gutter: 24px;
+  --grid-lg-margin: 40px;  /* Outer margin per side, minimum. */
+  --grid-md-columns: 8;
+  --grid-md-gutter: 24px;
+  --grid-md-margin: 32px;  /* Outer margin per side, minimum. */
+  --grid-sm-columns: 4;
+  --grid-sm-gutter: 16px;
+  --grid-sm-margin: 24px;  /* Outer margin per side, minimum. */
+  --grid-xs-columns: 4;
+  --grid-xs-gutter: 16px;
+  --grid-xs-margin: 16px;  /* Outer margin per side, minimum. */
+  --breakpoint-sm: 600px;  /* SM starts here. Below it (XS): single column, side panels hidden, the home hero stacks. */
+  --breakpoint-md: 768px;  /* MD starts here. Below it: nav buttons move into the drawer, 3-up grids and joined card groups go to one column, 2- and 4-up grids go 2-up. */
+  --breakpoint-lg: 1024px;  /* LG starts here. Below it: top nav links move into the drawer, splits stack, 4-up becomes 2-up, the grid drops to 8 columns. */
+  --breakpoint-xl: 1440px;  /* XL starts here: 32px gutters and margins that grow with the viewport. */
+  --breakpoint-container: 1344px;  /* Content grid max width; above it the page centres and the margins grow. */
+}
+
+/* Typography styles. Consumed by .t-* classes in css/typography.css. */
+:root {
+  --text-display-family: var(--font-display);
+  --text-display-size: clamp(48px, 5.6vw, 84px);
+  --text-display-weight: 400;
+  --text-display-leading: 1;
+  --text-display-tracking: -0.035em;
+  --text-h1-family: var(--font-display);
+  --text-h1-size: clamp(40px, 5vw, 72px);
+  --text-h1-weight: 400;
+  --text-h1-leading: 1.04;
+  --text-h1-tracking: -0.03em;
+  --text-h2-family: var(--font-display);
+  --text-h2-size: clamp(32px, 3.6vw, 52px);
+  --text-h2-weight: 400;
+  --text-h2-leading: 1.1;
+  --text-h2-tracking: -0.03em;
+  --text-h2-sm-family: var(--font-display);
+  --text-h2-sm-size: clamp(30px, 3.2vw, 44px);
+  --text-h2-sm-weight: 400;
+  --text-h2-sm-leading: 1.12;
+  --text-h2-sm-tracking: -0.025em;
+  --text-h3-family: var(--font-display);
+  --text-h3-size: 24px;
+  --text-h3-weight: 400;
+  --text-h3-leading: 1.2;
+  --text-h3-tracking: -0.02em;
+  --text-h4-family: var(--font-display);
+  --text-h4-size: 20px;
+  --text-h4-weight: 400;
+  --text-h4-leading: 1.3;
+  --text-h4-tracking: -0.01em;
+  --text-stat-family: var(--font-display);
+  --text-stat-size: clamp(56px, 7.5vw, 112px);
+  --text-stat-weight: 300;
+  --text-stat-leading: 1;
+  --text-stat-tracking: -0.05em;
+  --text-lead-lg-family: var(--font-display);
+  --text-lead-lg-size: clamp(20px, 2vw, 28px);
+  --text-lead-lg-weight: 300;
+  --text-lead-lg-leading: 1.5;
+  --text-lead-lg-tracking: -0.01em;
+  --text-lead-family: var(--font-display);
+  --text-lead-size: clamp(17px, 1.55vw, 22px);
+  --text-lead-weight: 300;
+  --text-lead-leading: 1.5;
+  --text-lead-tracking: -0.01em;
+  --text-body-lg-family: var(--font-body);
+  --text-body-lg-size: 17px;
+  --text-body-lg-weight: 400;
+  --text-body-lg-leading: 1.7;
+  --text-body-lg-tracking: 0;
+  --text-quote-family: var(--font-body);
+  --text-quote-size: clamp(18px, 1.5vw, 22px);
+  --text-quote-weight: 400;
+  --text-quote-leading: 1.5;
+  --text-quote-tracking: 0;
+  --text-quote-mono-family: var(--font-mono);
+  --text-quote-mono-size: clamp(18px, 1.55vw, 22px);
+  --text-quote-mono-weight: 400;
+  --text-quote-mono-leading: 1.5;
+  --text-quote-mono-tracking: 0;
+  --text-body-family: var(--font-body);
+  --text-body-size: 15px;
+  --text-body-weight: 400;
+  --text-body-leading: 1.65;
+  --text-body-tracking: 0;
+  --text-body-sm-family: var(--font-body);
+  --text-body-sm-size: 14px;
+  --text-body-sm-weight: 400;
+  --text-body-sm-leading: 1.5;
+  --text-body-sm-tracking: 0;
+  --text-caption-family: var(--font-body);
+  --text-caption-size: 13px;
+  --text-caption-weight: 400;
+  --text-caption-leading: 1.5;
+  --text-caption-tracking: 0;
+  --text-eyebrow-family: var(--font-mono);
+  --text-eyebrow-size: 12px;
+  --text-eyebrow-weight: 400;
+  --text-eyebrow-leading: 1.5;
+  --text-eyebrow-tracking: 0.06em;
+  --text-label-family: var(--font-mono);
+  --text-label-size: 12px;
+  --text-label-weight: 400;
+  --text-label-leading: 1;
+  --text-label-tracking: -0.03em;
+  --text-mono-family: var(--font-mono);
+  --text-mono-size: 13px;
+  --text-mono-weight: 400;
+  --text-mono-leading: 1.7;
+  --text-mono-tracking: 0;
+  --text-mono-sm-family: var(--font-mono);
+  --text-mono-sm-size: 11px;
+  --text-mono-sm-weight: 400;
+  --text-mono-sm-leading: 1.5;
+  --text-mono-sm-tracking: 0.06em;
+  --text-micro-family: var(--font-mono);
+  --text-micro-size: 9px;
+  --text-micro-weight: 400;
+  --text-micro-leading: 1;
+  --text-micro-tracking: 0.06em;
+}
+
+/* Semantic tokens: light mode (default). */
+:root {
+  --color-bg: var(--palette-zero);  /* Page background. */
+  --color-bg-blur: rgba(255,253,250,0.72);  /* Translucent page colour for frosted surfaces. */
+  --color-nav-bg: rgba(255,253,250,0.55);  /* Floating nav bar fill. */
+  --color-surface: var(--palette-canvas);  /* Secondary surface: cards at rest, FAQ, figures. */
+  --color-surface-raised: var(--palette-zero);  /* Card surface on hover (inverts with surface). */
+  --color-panel: rgba(16,16,16,0.035);  /* Faint tinted panel, e.g. code blocks and tiles. */
+  --color-hover: rgba(16,16,16,0.05);  /* Row and tab hover fill. */
+  --color-ink: var(--palette-ether);  /* Headings and primary text. */
+  --color-logo-icon: var(--palette-ether);  /* Logos and icon glyphs: single-colour marks (whale, Mobi, agent tiles, mono logos). Ink on light, paper on dark and on the brand band. */
+  --color-body: oklch(0.38 0.01 260);  /* Paragraph text. */
+  --color-muted: oklch(0.5 0.01 260);  /* Eyebrows, captions, metadata. */
+  --color-code: oklch(0.25 0.01 260);  /* Code text. */
+  --color-comment: oklch(0.6 0.15 50);  /* Code comments (warm orange). */
+  --color-line: rgba(16,16,16,0.18);  /* Default border. */
+  --color-line-strong: rgba(16,16,16,0.3);
+  --color-line-soft: rgba(16,16,16,0.12);
+  --color-grid: rgba(16,16,16,0.05);  /* Background grid lines. */
+  --color-primary: var(--palette-blue-500);  /* Primary action. On the blue band it lifts one step to blue-400. */
+  --color-primary-hover: var(--palette-blue-600);
+  --color-primary-active: var(--palette-blue-700);
+  --color-primary-fg: var(--palette-white);
+  --color-tertiary: var(--palette-blue-500);  /* Blue accent that stays legible on dark. */
+  --color-check: var(--palette-blue-400);  /* Check-list tick strokes. */
+  --color-accent: var(--palette-orange-500);
+  --color-link-hover: var(--palette-blue-400);
+  --color-link: var(--palette-blue-500);  /* Text links on light: blue-500 (4.9:1 on canvas). */
+  --color-selection-bg: var(--palette-blue-500);
+  --color-selection-fg: var(--palette-zero);
+  --color-success: var(--palette-green-600);
+  --color-card-shadow: var(--palette-ether);  /* Hard offset shadow colour for interactive cards. */
+  --color-win-bg: var(--palette-zero);  /* Terminal / app window fill. */
+  --color-win-ink: var(--palette-ether);
+  --color-win-muted: var(--palette-gray-600);
+  --color-win-line: rgba(16,16,16,0.07);
+  --color-win-line2: rgba(16,16,16,0.12);
+  --color-win-dot: var(--palette-gray-300);
+  --color-win-accent: var(--palette-blue-500);
+  --color-badge-allow-bg: var(--palette-green-100);
+  --color-badge-allow-fg: var(--palette-green-700);
+  --color-badge-scope-bg: var(--palette-blue-100);
+  --color-badge-scope-fg: var(--palette-blue-500);
+  --color-badge-deny-bg: var(--palette-red-100);
+  --color-badge-deny-fg: var(--palette-red-700);
+  --shadow-nav: 0 4px 16px rgba(16,16,16,0.06);
+  --shadow-card-lift: 0 18px 40px -24px rgba(16,16,16,0.25);  /* Soft lift for static feature cards. */
+  --shadow-card-hard: 10px 10px 0 0 var(--color-card-shadow);  /* Hard offset shadow for clickable cards on hover: a solid 10px block in the card-shadow colour (ether on light, brand Console blue on dark). */
+  --shadow-window: 0 1px 0 rgba(16,16,16,0.04), 0 12px 28px -10px rgba(16,16,16,0.28), 0 30px 60px -24px rgba(16,16,16,0.3);
+  --color-win-edge: rgba(16,16,16,0.08);  /* the window's 1px border (was a shadow ring, which rendered soft and heavy on rounded corners) */
+  --logo-invert: 0;  /* Multiplier for CSS filter: invert() on monochrome logos. */
+}
+
+/* Semantic tokens: dark mode. Set data-theme="dark" on <html> for the whole page, or add .theme-dark to any section. */
+[data-theme="dark"],
+.theme-dark {
+  --color-bg: var(--palette-ether);
+  --color-bg-blur: rgba(16,16,16,0.72);
+  --color-nav-bg: rgba(29,29,29,0.6);
+  --color-surface: var(--palette-ink);
+  --color-surface-raised: var(--palette-ether);
+  --color-panel: rgba(255,253,250,0.06);
+  --color-hover: rgba(255,253,250,0.07);
+  --color-ink: var(--palette-zero);
+  --color-logo-icon: var(--palette-zero);
+  --color-body: oklch(0.8 0.01 260);
+  --color-muted: oklch(0.68 0.01 260);
+  --color-code: oklch(0.88 0.01 260);
+  --color-comment: oklch(0.75 0.13 50);
+  --color-line: rgba(255,253,250,0.18);
+  --color-line-strong: rgba(255,253,250,0.3);
+  --color-line-soft: rgba(255,253,250,0.12);
+  --color-grid: rgba(255,253,250,0.07);
+  --color-primary: var(--palette-blue-500);
+  --color-primary-hover: var(--palette-blue-600);
+  --color-primary-active: var(--palette-blue-700);
+  --color-primary-fg: var(--palette-white);
+  --color-tertiary: var(--palette-blue-200);
+  --color-check: var(--palette-blue-400);
+  --color-accent: var(--palette-orange-500);
+  --color-link-hover: var(--palette-blue-200);
+  --color-link: var(--palette-blue-300);  /* Text links on dark: blue-300 (6:1 on Ink); blue-500 fails AA here. */
+  --color-selection-bg: var(--palette-blue-500);
+  --color-selection-fg: var(--palette-zero);
+  --color-success: var(--palette-green-300);
+  --color-card-shadow: var(--palette-brand-console);
+  --color-win-bg: var(--palette-ink);
+  --color-win-ink: var(--palette-zero);
+  --color-win-muted: var(--palette-slate-300);
+  --color-win-line: rgba(255,253,250,0.1);
+  --color-win-line2: rgba(255,253,250,0.18);
+  --color-win-dot: var(--palette-slate-700);
+  --color-win-accent: var(--palette-blue-200);
+  --color-badge-allow-bg: rgba(0,228,118,0.16);
+  --color-badge-allow-fg: var(--palette-green-300);
+  --color-badge-scope-bg: rgba(71,91,255,0.24);
+  --color-badge-scope-fg: var(--palette-blue-200);
+  --color-badge-deny-bg: rgba(255,61,64,0.18);
+  --color-badge-deny-fg: var(--palette-red-300);
+  --shadow-nav: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-card-lift: 0 18px 40px -24px rgba(0,0,0,0.6);
+  --shadow-card-hard: 10px 10px 0 0 var(--color-card-shadow);
+  --shadow-window: 0 24px 60px -20px rgba(0,0,0,0.7);
+  --color-win-edge: rgba(255,253,250,0.06);
+  --logo-invert: 1;
+}
+
+/**
+ @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: var(--palette-ether);
+    --color-bg-blur: rgba(16,16,16,0.72);
+    --color-nav-bg: rgba(29,29,29,0.6);
+    --color-surface: var(--palette-ink);
+    --color-surface-raised: var(--palette-ether);
+    --color-panel: rgba(255,253,250,0.06);
+    --color-hover: rgba(255,253,250,0.07);
+    --color-ink: var(--palette-zero);
+    --color-logo-icon: var(--palette-zero);
+    --color-body: oklch(0.8 0.01 260);
+    --color-muted: oklch(0.68 0.01 260);
+    --color-code: oklch(0.88 0.01 260);
+    --color-comment: oklch(0.75 0.13 50);
+    --color-line: rgba(255,253,250,0.18);
+    --color-line-strong: rgba(255,253,250,0.3);
+    --color-line-soft: rgba(255,253,250,0.12);
+    --color-grid: rgba(255,253,250,0.07);
+    --color-primary: var(--palette-blue-500);
+    --color-primary-hover: var(--palette-blue-600);
+    --color-primary-active: var(--palette-blue-700);
+    --color-primary-fg: var(--palette-white);
+    --color-tertiary: var(--palette-blue-200);
+    --color-check: var(--palette-blue-400);
+    --color-accent: var(--palette-orange-500);
+    --color-link-hover: var(--palette-blue-200);
+    --color-link: var(--palette-blue-300);  /* Text links on dark: blue-300 (6:1 on Ink); blue-500 fails AA here. */
+    --color-selection-bg: var(--palette-blue-500);
+    --color-selection-fg: var(--palette-zero);
+    --color-success: var(--palette-green-300);
+    --color-card-shadow: var(--palette-brand-console);
+    --color-win-bg: var(--palette-ink);
+    --color-win-ink: var(--palette-zero);
+    --color-win-muted: var(--palette-slate-300);
+    --color-win-line: rgba(255,253,250,0.1);
+    --color-win-line2: rgba(255,253,250,0.18);
+    --color-win-dot: var(--palette-slate-700);
+    --color-win-accent: var(--palette-blue-200);
+    --color-badge-allow-bg: rgba(0,228,118,0.16);
+    --color-badge-allow-fg: var(--palette-green-300);
+    --color-badge-scope-bg: rgba(71,91,255,0.24);
+    --color-badge-scope-fg: var(--palette-blue-200);
+    --color-badge-deny-bg: rgba(255,61,64,0.18);
+    --color-badge-deny-fg: var(--palette-red-300);
+    --shadow-nav: 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-card-lift: 0 18px 40px -24px rgba(0,0,0,0.6);
+    --shadow-card-hard: 10px 10px 0 0 var(--color-card-shadow);
+    --shadow-window: 0 24px 60px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,253,250,0.22);
+    --logo-invert: 1;
+  }
+**/
+
+/* A light island inside a dark page or section (e.g. a light window on a dark proof section). */
+.theme-light {
+  --color-bg: var(--palette-zero);  /* Page background. */
+  --color-bg-blur: rgba(255,253,250,0.72);  /* Translucent page colour for frosted surfaces. */
+  --color-nav-bg: rgba(255,253,250,0.55);  /* Floating nav bar fill. */
+  --color-surface: var(--palette-canvas);  /* Secondary surface: cards at rest, FAQ, figures. */
+  --color-surface-raised: var(--palette-zero);  /* Card surface on hover (inverts with surface). */
+  --color-panel: rgba(16,16,16,0.035);  /* Faint tinted panel, e.g. code blocks and tiles. */
+  --color-hover: rgba(16,16,16,0.05);  /* Row and tab hover fill. */
+  --color-ink: var(--palette-ether);  /* Headings and primary text. */
+  --color-logo-icon: var(--palette-ether);  /* Logos and icon glyphs: single-colour marks (whale, Mobi, agent tiles, mono logos). Ink on light, paper on dark and on the brand band. */
+  --color-body: oklch(0.38 0.01 260);  /* Paragraph text. */
+  --color-muted: oklch(0.5 0.01 260);  /* Eyebrows, captions, metadata. */
+  --color-code: oklch(0.25 0.01 260);  /* Code text. */
+  --color-comment: oklch(0.6 0.15 50);  /* Code comments (warm orange). */
+  --color-line: rgba(16,16,16,0.18);  /* Default border. */
+  --color-line-strong: rgba(16,16,16,0.3);
+  --color-line-soft: rgba(16,16,16,0.12);
+  --color-grid: rgba(16,16,16,0.05);  /* Background grid lines. */
+  --color-primary: var(--palette-blue-500);  /* Primary action. On the blue band it lifts one step to blue-400. */
+  --color-primary-hover: var(--palette-blue-600);
+  --color-primary-active: var(--palette-blue-700);
+  --color-primary-fg: var(--palette-white);
+  --color-tertiary: var(--palette-blue-500);  /* Blue accent that stays legible on dark. */
+  --color-check: var(--palette-blue-400);  /* Check-list tick strokes. */
+  --color-accent: var(--palette-orange-500);
+  --color-link-hover: var(--palette-blue-400);
+  --color-link: var(--palette-blue-500);  /* Text links on light: blue-500 (4.9:1 on canvas). */
+  --color-selection-bg: var(--palette-blue-500);
+  --color-selection-fg: var(--palette-zero);
+  --color-success: var(--palette-green-600);
+  --color-card-shadow: var(--palette-ether);  /* Hard offset shadow colour for interactive cards. */
+  --color-win-bg: var(--palette-zero);  /* Terminal / app window fill. */
+  --color-win-ink: var(--palette-ether);
+  --color-win-muted: var(--palette-gray-600);
+  --color-win-line: rgba(16,16,16,0.07);
+  --color-win-line2: rgba(16,16,16,0.12);
+  --color-win-dot: var(--palette-gray-300);
+  --color-win-accent: var(--palette-blue-500);
+  --color-badge-allow-bg: var(--palette-green-100);
+  --color-badge-allow-fg: var(--palette-green-700);
+  --color-badge-scope-bg: var(--palette-blue-100);
+  --color-badge-scope-fg: var(--palette-blue-500);
+  --color-badge-deny-bg: var(--palette-red-100);
+  --color-badge-deny-fg: var(--palette-red-700);
+  --shadow-nav: 0 4px 16px rgba(16,16,16,0.06);
+  --shadow-card-lift: 0 18px 40px -24px rgba(16,16,16,0.25);  /* Soft lift for static feature cards. */
+  --shadow-card-hard: 10px 10px 0 0 var(--color-card-shadow);  /* Hard offset shadow for clickable cards on hover: a solid 10px block in the card-shadow colour (ether on light, brand Console blue on dark). */
+  --shadow-window: 0 1px 0 rgba(16,16,16,0.04), 0 12px 28px -10px rgba(16,16,16,0.28), 0 30px 60px -24px rgba(16,16,16,0.3);
+  --color-win-edge: rgba(16,16,16,0.08);  /* the window's 1px border (was a shadow ring, which rendered soft and heavy on rounded corners) */
+  --logo-invert: 0;  /* Multiplier for CSS filter: invert() on monochrome logos. */
+}
+
+/* Brand band: the Docker-blue scope. Only tokens with a primary value are overridden; the rest inherit. */
+.theme-primary {
+  --color-bg: var(--palette-blue-500);
+  --color-bg-blur: rgba(71,91,255,0.72);
+  --color-nav-bg: rgba(71,91,255,0.6);
+  --color-surface: var(--palette-blue-400);
+  --color-surface-raised: var(--palette-blue-300);
+  --color-panel: rgba(255,253,250,0.12);
+  --color-hover: rgba(255,253,250,0.1);
+  --color-ink: var(--palette-zero);
+  --color-logo-icon: var(--palette-zero);
+  --color-body: rgba(255,253,250,0.84);
+  --color-muted: rgba(255,253,250,0.72);
+  --color-code: var(--palette-zero);
+  --color-line: rgba(255,253,250,0.4);
+  --color-line-strong: rgba(255,253,250,0.6);
+  --color-line-soft: rgba(255,253,250,0.22);
+  --color-grid: rgba(255,253,250,0.12);
+  --color-primary: var(--palette-blue-400);
+  --color-primary-hover: var(--palette-blue-300);
+  --color-primary-active: var(--palette-blue-200);
+  --color-primary-fg: var(--palette-white);
+  --color-tertiary: var(--palette-zero);
+  --color-check: var(--palette-zero);
+  --color-link-hover: var(--palette-zero);
+  --color-link: var(--palette-zero);  /* Text links on the brand band read in Zero. */
+  --color-selection-bg: var(--palette-zero);
+  --color-selection-fg: var(--palette-blue-500);
+  --logo-invert: 1;
+}

@@ -1,0 +1,78 @@
+/* typography.css: one class per text style. Every style reads its values from
+   the --text-* variables generated from tokens/tokens.json, so changing a size,
+   weight or family in the JSON updates every page.
+
+   Usage:  <h2 class="t-h2">…</h2>   <p class="t-body">…</p>   <span class="t-eyebrow">…</span>
+   Heading tags carry no default styling: pick the style that fits the hierarchy
+   of the page, not the tag. */
+
+.t-display, .t-h1, .t-h2, .t-h2-sm, .t-h3, .t-h4, .t-stat, .t-lead, .t-lead-lg,
+.t-body, .t-body-lg, .t-body-sm, .t-quote, .t-quote-mono, .t-caption, .t-eyebrow, .t-label, .t-mono, .t-mono-sm {
+  margin: 0;
+}
+
+.t-display { font-family: var(--text-display-family); font-size: var(--text-display-size); font-weight: var(--text-display-weight); line-height: var(--text-display-leading); letter-spacing: var(--text-display-tracking); color: var(--color-ink); }
+.t-h1      { font-family: var(--text-h1-family);      font-size: var(--text-h1-size);      font-weight: var(--text-h1-weight);      line-height: var(--text-h1-leading);      letter-spacing: var(--text-h1-tracking);      color: var(--color-ink); }
+.t-h2      { font-family: var(--text-h2-family);      font-size: var(--text-h2-size);      font-weight: var(--text-h2-weight);      line-height: var(--text-h2-leading);      letter-spacing: var(--text-h2-tracking);      color: var(--color-ink); }
+.t-h2-sm   { font-family: var(--text-h2-sm-family);   font-size: var(--text-h2-sm-size);   font-weight: var(--text-h2-sm-weight);   line-height: var(--text-h2-sm-leading);   letter-spacing: var(--text-h2-sm-tracking);   color: var(--color-ink); }
+.t-h3      { font-family: var(--text-h3-family);      font-size: var(--text-h3-size);      font-weight: var(--text-h3-weight);      line-height: var(--text-h3-leading);      letter-spacing: var(--text-h3-tracking);      color: var(--color-ink); }
+.t-h4      { font-family: var(--text-h4-family);      font-size: var(--text-h4-size);      font-weight: var(--text-h4-weight);      line-height: var(--text-h4-leading);      letter-spacing: var(--text-h4-tracking);      color: var(--color-ink); }
+.t-stat    { font-family: var(--text-stat-family);    font-size: var(--text-stat-size);    font-weight: var(--text-stat-weight);    line-height: var(--text-stat-leading);    letter-spacing: var(--text-stat-tracking);    color: var(--color-ink); font-variant-numeric: tabular-nums; }
+
+.t-lead-lg { font-family: var(--text-lead-lg-family); font-size: var(--text-lead-lg-size); font-weight: var(--text-lead-lg-weight); line-height: var(--text-lead-lg-leading); letter-spacing: var(--text-lead-lg-tracking); color: var(--color-ink); }
+.t-lead    { font-family: var(--text-lead-family);    font-size: var(--text-lead-size);    font-weight: var(--text-lead-weight);    line-height: var(--text-lead-leading);    letter-spacing: var(--text-lead-tracking);    color: var(--color-ink); }
+
+.t-quote   { font-family: var(--text-quote-family);   font-size: var(--text-quote-size);   font-weight: var(--text-quote-weight);   line-height: var(--text-quote-leading);   letter-spacing: var(--text-quote-tracking);   color: var(--color-ink); }
+.t-quote-mono { font-family: var(--text-quote-mono-family); font-size: var(--text-quote-mono-size); font-weight: var(--text-quote-mono-weight); line-height: var(--text-quote-mono-leading); letter-spacing: var(--text-quote-mono-tracking); color: var(--color-ink); }
+.t-body-lg { font-family: var(--text-body-lg-family); font-size: var(--text-body-lg-size); font-weight: var(--text-body-lg-weight); line-height: var(--text-body-lg-leading); letter-spacing: var(--text-body-lg-tracking); color: var(--color-body); }
+.t-body    { font-family: var(--text-body-family);    font-size: var(--text-body-size);    font-weight: var(--text-body-weight);    line-height: var(--text-body-leading);    letter-spacing: var(--text-body-tracking);    color: var(--color-body); }
+.t-body-sm { font-family: var(--text-body-sm-family); font-size: var(--text-body-sm-size); font-weight: var(--text-body-sm-weight); line-height: var(--text-body-sm-leading); letter-spacing: var(--text-body-sm-tracking); color: var(--color-body); }
+.t-caption { font-family: var(--text-caption-family); font-size: var(--text-caption-size); font-weight: var(--text-caption-weight); line-height: var(--text-caption-leading); letter-spacing: var(--text-caption-tracking); color: var(--color-muted); }
+
+.t-eyebrow { font-family: var(--text-eyebrow-family); font-size: var(--text-eyebrow-size); font-weight: var(--text-eyebrow-weight); line-height: var(--text-eyebrow-leading); letter-spacing: var(--text-eyebrow-tracking); text-transform: uppercase; color: var(--color-muted); }
+.t-label   { font-family: var(--text-label-family);   font-size: var(--text-label-size);   font-weight: var(--text-label-weight);   line-height: var(--text-label-leading);   letter-spacing: var(--text-label-tracking);   text-transform: uppercase; }
+.t-mono    { font-family: var(--text-mono-family);    font-size: var(--text-mono-size);    font-weight: var(--text-mono-weight);    line-height: var(--text-mono-leading);    letter-spacing: var(--text-mono-tracking);    color: var(--color-code); }
+.t-mono-sm { font-family: var(--text-mono-sm-family); font-size: var(--text-mono-sm-size); font-weight: var(--text-mono-sm-weight); line-height: var(--text-mono-sm-leading); letter-spacing: var(--text-mono-sm-tracking); text-transform: uppercase; color: var(--color-muted); }
+.t-micro   { font-family: var(--text-micro-family); font-size: var(--text-micro-size); font-weight: var(--text-micro-weight); line-height: var(--text-micro-leading); letter-spacing: var(--text-micro-tracking); text-transform: uppercase; }
+
+/* Colour modifiers. Use these instead of inline colours. */
+.c-ink      { color: var(--color-ink); }
+.c-body     { color: var(--color-body); }
+.c-muted    { color: var(--color-muted); }
+.c-primary  { color: var(--color-primary); }
+.c-tertiary { color: var(--color-tertiary); }
+.c-accent   { color: var(--color-accent); }
+.c-comment  { color: var(--color-comment); }
+.c-success  { color: var(--color-success); }
+.c-deny     { color: var(--color-badge-deny-fg); }
+.c-allow    { color: var(--color-badge-allow-fg); }
+
+/* Weight modifiers for the display face (300 light is the editorial variant). */
+.w-light  { font-weight: 300; }
+.w-medium { font-weight: 500; }
+.w-black  { font-weight: 900; }  /* GT Planar Black, display tickers only */
+
+/* Measure helpers. */
+.measure       { max-width: var(--layout-measure); }
+.measure-prose { max-width: var(--layout-prose); }
+.measure-sm    { max-width: 540px; }  /* short CTA leads */
+.measure-title { max-width: 20ch; }   /* multi-line section titles */
+.balance       { text-wrap: balance; }
+.center        { text-align: center; }
+
+/* Registered trademark superscript used after display headlines ("Run on trust®"). */
+.t-reg { display: inline-block; font-family: var(--font-body); font-weight: 700; font-size: 0.2em; line-height: 1; letter-spacing: 0; vertical-align: baseline; position: relative; top: -2.5em; margin-left: 0.3em; }
+
+/* Inline code inside prose. */
+.code-inline { font-family: var(--font-mono); font-size: 0.92em; color: var(--color-code); background: var(--color-panel); padding: 1px 5px; border-radius: var(--radius-xs); }
+
+/* Text links inside paragraphs. */
+.link { color: var(--color-link); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+.link:hover { text-decoration-color: currentColor; }
+
+/* Arrow link: mono label with a trailing arrow, used as a card and section CTA. */
+.arrow-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink); }
+.arrow-link::after { content: '→'; color: var(--color-tertiary); transition: transform var(--motion-duration-fast) var(--motion-ease-out); }
+.arrow-link--xs { font-size: var(--text-mono-sm-size); gap: 6px; } .arrow-link--lg { font-size: var(--text-mono-size); gap: 10px; }
+.arrow-link:hover { color: var(--color-ink); }
+.arrow-link:hover::after { transform: translateX(3px); }
