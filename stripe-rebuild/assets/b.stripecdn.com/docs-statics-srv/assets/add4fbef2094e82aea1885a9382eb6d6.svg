@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="12px" height="10px" viewBox="0 0 12 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->
+    <title>client</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="client" fill="#A3ACB9" fill-rule="nonzero">
+            <path d="M11.1428571,0 C11.616244,0 12,0.397969111 12,0.888888889 L12,7.11111111 C12,7.60203089 11.616244,8 11.1428571,8 L0.857142857,8 C0.383755929,8 0,7.60203089 0,7.11111111 L0,0.888888889 C0,0.397969111 0.383755929,0 0.857142857,0 L11.1428571,0 Z M6.42857143,6 L5.57142857,6 C5.33473511,6 5.14285714,6.22385763 5.14285714,6.5 C5.14285714,6.77614237 5.33473511,7 5.57142857,7 L5.57142857,7 L6.42857143,7 C6.66526489,7 6.85714286,6.77614237 6.85714286,6.5 C6.85714286,6.22385763 6.66526489,6 6.42857143,6 L6.42857143,6 Z" id="Combined-Shape"></path>
+            <rect id="Rectangle" x="3" y="9" width="6" height="1" rx="0.5"></rect>
+        </g>
+    </g>
+</svg>

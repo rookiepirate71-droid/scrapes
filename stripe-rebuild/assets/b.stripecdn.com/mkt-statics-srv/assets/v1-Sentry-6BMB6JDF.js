@@ -1,0 +1,1 @@
+import{i as t}from"./v1-chunk-UNAIR3FU.js";function e(){return t(this,null,function*(){let{Sentry:n}=yield import("./v1-SentryInstance-TQ4ABACU.js");window.__capturedErrors.forEach(o=>{n.captureException(o)})})}document.readyState==="complete"?e():window.addEventListener("load",e);
