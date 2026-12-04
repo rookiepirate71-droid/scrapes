@@ -1,0 +1,1 @@
+import{Ft as e,ln as t,sn as n}from"./B-IF4Ybc.js";var r=t(null);function i(){return e(r)!==null}function a(t){return n(r,t,!0),()=>{e(r)===t&&n(r,null)}}function o(){e(r)?.()}export{o as n,a as r,i as t};

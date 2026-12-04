@@ -1,0 +1,1 @@
+import{Jt as e,St as t,Tn as n,X as r,Y as i,bt as a,en as o,st as s}from"./B-IF4Ybc.js";import"./xihTtKlq.js";var c=t(`<kbd><!></kbd>`);function l(t,l){var u=c(),d=o(u);s(d,()=>l.children),n(u),e(()=>i(u,1,r([`h-5 min-w-5 items-center justify-center rounded bg-secondary px-1.5 text-xs text-secondary not-[.hidden]:inline-flex`,l.class]))),a(t,u)}export{l as t};

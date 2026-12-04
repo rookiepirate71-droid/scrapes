@@ -1,0 +1,1 @@
+var e={url:`https://modal.com/assets/social-image-5.jpg`,width:1200,height:630,alt:`Modal: The platform for production AI`};export{e as t};

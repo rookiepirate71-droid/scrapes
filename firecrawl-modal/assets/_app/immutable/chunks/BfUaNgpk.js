@@ -1,0 +1,1 @@
+import{Cn as e}from"./B-IF4Ybc.js";e();

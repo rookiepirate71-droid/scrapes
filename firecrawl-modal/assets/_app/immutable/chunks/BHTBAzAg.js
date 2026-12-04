@@ -1,0 +1,1 @@
+import{d as e,u as t}from"./B-IF4Ybc.js";import"./xihTtKlq.js";import{t as n}from"./C1xqZ46a.js";function r(r,i){let a=t(i,[`$$slots`,`$$events`,`$$legacy`]),o={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`}]]};n(r,e(()=>a,{get icon(){return o}}))}export{r as t};

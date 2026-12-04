@@ -1,0 +1,1 @@
+function e(e,t){return e?e===t||e.startsWith(`${t}/`):!1}function t(t,n){return n.some(n=>e(t,n))}export{t as n,e as t};

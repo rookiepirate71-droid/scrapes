@@ -1,0 +1,1 @@
+var e=`/apps`;function t(t=e){return`/signup?next=${encodeURIComponent(t)}`}function n(t=e){return`/login?next=${encodeURIComponent(t)}`}var r=t();n();export{t as i,r as n,n as r,e as t};

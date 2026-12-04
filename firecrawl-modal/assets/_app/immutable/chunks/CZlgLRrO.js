@@ -1,0 +1,1 @@
+import{Lt as e}from"./B-IF4Ybc.js";import{t}from"./DgV-CeEj.js";import"./DciS8Pn-.js";function n(){t(async()=>{let t=window.location.hash;if(t){await e();let n=document.querySelector(t);n&&n.scrollIntoView()}})}export{n as t};

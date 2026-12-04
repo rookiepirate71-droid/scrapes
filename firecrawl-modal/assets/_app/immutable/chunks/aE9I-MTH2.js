@@ -1,0 +1,1 @@
+import{rn as e}from"./B-IF4Ybc.js";import{a as t}from"./B4Q0OFVW2.js";var n=e({current:void 0});t(e=>{n.current=e});export{n as t};
