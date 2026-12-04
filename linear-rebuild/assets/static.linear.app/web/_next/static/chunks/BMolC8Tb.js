@@ -1,0 +1,1 @@
+import{a as e,i as t}from"./BTeGLFjY.js";var n=(n=`RGB`)=>t.generateTheme({base:e.fromCss(`#1F2023`),accent:e.fromCss(`#5E6AD2`),contrast:30,colorFormat:n});export{n as t};

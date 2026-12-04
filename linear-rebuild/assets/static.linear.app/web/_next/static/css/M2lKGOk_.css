@@ -1,0 +1,3 @@
+@charset "UTF-8";
+@layer reset, base, app.base;
+._86z8da_code{width:calc(100% - 52px);height:calc(100% - 50px);position:absolute;inset:25px 26px}._86z8da_badge{width:48px;height:48px;display:block;position:relative}@media (max-width:640px){._86z8da_badge{zoom:.8;margin-bottom:10px}}._86z8da_shape,._86z8da_socShape{max-width:none;position:absolute;top:-1.4px;left:-3.4px}._86z8da_socShape{top:-2.4px;left:-4.4px}._86z8da_badgeLabel{text-align:center;white-space:nowrap;-webkit-user-select:none;user-select:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}

@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{hi as t}from"./Dg4GHkln.js";import{t as n}from"./DBhLSeJ-.js";var r=e(t(),1);function i(e){let{prop:t,defaultProp:i,onChange:a}=e,[o,s]=r.useState(i),c=t!==void 0,l=c?t:o,u=n(l),d=n(a);return[l,r.useCallback(e=>{let t=u.current,n=typeof e==`function`?e(t):e;Object.is(n,t)||(c||s(n),d.current?.(n))},[c,u,d])]}export{i as t};

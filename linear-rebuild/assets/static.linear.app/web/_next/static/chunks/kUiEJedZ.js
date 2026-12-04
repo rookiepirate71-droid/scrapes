@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{hi as t}from"./Dg4GHkln.js";var n=e(t(),1),r=n.createContext(void 0);function i(){return n.useContext(r)?.direction??`ltr`}export{i as t};

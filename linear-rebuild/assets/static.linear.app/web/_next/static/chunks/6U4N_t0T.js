@@ -1,0 +1,1 @@
+import{t as e}from"./MQu8-Q4P.js";var t=e(e=>({panelId:``,setPanelId:t=>e({panelId:t}),activePanelId:``,setActivePanelId:t=>e({activePanelId:t})}));export{t};

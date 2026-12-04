@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{an as t,hi as n}from"./5g-L6yJ3.js";import{a as r,s as i}from"./OhSLWf4Z.js";var a=e(n(),1),o=t(),s=function(e){let{delay:t,closeDelay:n,timeout:s=400}=e,c=a.useMemo(()=>({open:t,close:n}),[t,n]);return(0,o.jsx)(r.Provider,{value:t,children:(0,o.jsx)(i,{delay:c,timeoutMs:s,children:e.children})})};export{s as t};

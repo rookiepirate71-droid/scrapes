@@ -1,0 +1,1 @@
+import{t as e}from"./_S69gv2Z.js";function t(t){return e(t.defaultTagName??`div`,t,t)}export{t};

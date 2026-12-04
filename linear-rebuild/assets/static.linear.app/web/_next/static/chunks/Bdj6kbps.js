@@ -1,0 +1,1 @@
+import{t as e}from"./DQWbaRLD.js";e.BASE_URL;var t=(e,t)=>`https://cms.linear.app/production/desk/${e};${t}`,n=`/startups#apply`,r=e=>`/contact/sales?message=${encodeURIComponent(e)}`,i=e=>`/customers/${e}`;export{i,t as n,r,n as t};

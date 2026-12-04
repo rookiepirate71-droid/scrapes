@@ -1,0 +1,1 @@
+var e=e=>{let t=`https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/${e.id}`,n=[];return n.push(`f=auto`),n.push(`fit=scale-down`),n.push(`metadata=none`),e.width&&n.push(`width=${e.width}`),`${t}/${n.join(`,`)}`};export{e as t};

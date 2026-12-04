@@ -1,0 +1,1 @@
+import{t as e}from"./XtrwWFN3.js";import{an as t}from"./Dl2ZeORy.js";var n=t();function r(t){return(0,n.jsx)(e,{width:t.size??64,height:t.size??64,fill:t.color??`#5E6AD2`,"aria-label":t[`aria-label`]??`Linear logo`,...t})}export{r as t};

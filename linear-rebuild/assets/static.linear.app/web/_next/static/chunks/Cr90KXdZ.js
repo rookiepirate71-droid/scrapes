@@ -1,0 +1,1 @@
+import{t as e}from"./DB0hHKMi.js";import{t}from"./KM6kxeLE.js";import{an as n}from"./5g-L6yJ3.js";var r={inline:`_5mGmSq_inline`,root:`_5mGmSq_root`},i=n(),a=n=>{let{inline:a,height:o,width:s,...c}=n;return(0,i.jsx)(`div`,{...c,className:e(n.className,r.root,a&&r.inline),style:{...n.style,"--height":t(o),"--width":t(s)}})};export{a as t};

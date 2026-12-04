@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{hi as t}from"./Dg4GHkln.js";import{t as n}from"./DB0hHKMi.js";import{t as r}from"./BdZGIdjD.js";var i=e(t(),1),a={root:`fWb0oq_root`},o=i.forwardRef((e,t)=>{let{render:i,className:o,...s}=e;return r({render:i,ref:t,defaultTagName:`div`,props:{...s,className:n(o,a.root)}})});export{o as t};

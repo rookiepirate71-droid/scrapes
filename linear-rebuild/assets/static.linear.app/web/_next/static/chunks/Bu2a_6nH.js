@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{hi as t}from"./Dl2ZeORy.js";var n=e(t(),1).useLayoutEffect;export{n as t};

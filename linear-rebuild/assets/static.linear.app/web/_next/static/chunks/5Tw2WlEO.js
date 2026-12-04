@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{c as t}from"./Cz9g_Kc9.js";import{hi as n}from"./Dl2ZeORy.js";var r=e(n(),1),i=r.createContext(void 0);function a(e){let n=r.useContext(i);if(n===void 0&&!e)throw Error(t(69));return n}export{a as t};

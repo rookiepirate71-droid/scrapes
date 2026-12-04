@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{Pt as t,j as n,t as r}from"./DpfByU9z.js";import{hi as i}from"./Dl2ZeORy.js";var a=e(i(),1);function o(e){let i=t(()=>n(e)),{isStatic:o}=(0,a.useContext)(r);if(o){let[,t]=(0,a.useState)(e);(0,a.useEffect)(()=>i.on(`change`,t),[])}return i}export{o as t};

@@ -1,0 +1,1 @@
+import{i as e}from"./B0Nm_vzM.js";var t=new e({name:`Navigation`}),n=new e({name:`Blog`}),r=new e({name:`App`,priority:999}),i=new e({name:`Help`}),a=new e({name:`Social`}),o=new e({name:`Docs`,priority:3}),s=new e({name:`Developer docs`,priority:2}),c=new e({name:`Integrations`,priority:1});new e({name:`Hidden`});export{i as a,a as c,o as i,n,c as o,s as r,t as s,r as t};

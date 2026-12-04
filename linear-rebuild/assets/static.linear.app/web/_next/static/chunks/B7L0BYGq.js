@@ -1,0 +1,1 @@
+function e(e,t=void 0){return new Promise(n=>{setTimeout(()=>{n(t)},e)})}function t(t){return e(t)}export{t};

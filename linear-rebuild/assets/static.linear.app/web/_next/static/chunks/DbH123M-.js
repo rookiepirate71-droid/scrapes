@@ -1,0 +1,1 @@
+import{t as e}from"./LvnQYE_-.js";import{t}from"./D2si-L38.js";var n=()=>(e(()=>(document.documentElement.classList.add(t[`smooth-scroll`]),()=>document.documentElement.classList.remove(t[`smooth-scroll`])),[]),null);export{n as t};

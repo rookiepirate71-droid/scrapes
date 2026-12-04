@@ -1,0 +1,1 @@
+function e(e,t){if(`URLSearchParams`in window){let n=new URL(window.location.href);if(t)n.searchParams.set(e,t);else if(t===null)n.searchParams.delete(e);else return;history.replaceState({},``,n.toString())}}export{e as t};

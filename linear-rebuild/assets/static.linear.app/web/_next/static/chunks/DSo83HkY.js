@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{t}from"./BpdCG_-I.js";var n=e(t(),1);function r(){let e=new Set,t=(t,r)=>{let i=(0,n.default)(t,r);if(!i)return``;let a=i,o=1;for(;e.has(a);)o++,a=`${i}-${o}`;return e.add(a),a};return t.reset=()=>{e.clear()},t}export{r as t};

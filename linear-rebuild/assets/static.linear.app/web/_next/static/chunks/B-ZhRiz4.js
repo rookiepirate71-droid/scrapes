@@ -1,0 +1,1 @@
+var e=class{static get(){return t}},t={singular:`Automation`,plural:`Automations`,singularLower:`automation`,pluralLower:`automations`,aSingularLower:`an automation`,aSingular:`An automation`,article:`an`};export{e as t};

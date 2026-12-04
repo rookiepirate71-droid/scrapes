@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{hi as t}from"./Dl2ZeORy.js";var n=e(t(),1),r=()=>{let[e,t]=n.useState(!1);return n.useEffect(()=>{t(!0)},[]),e};export{r as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./DtTBBxMa.js";import{n as t,t as n}from"./D7WOntYi.js";import{t as r}from"./BNt77jBV.js";import{n as i}from"./CT2Ulfe8.js";var a=e({tokenizeTsx:()=>s}),o=t({themes:[i],langs:[r],engine:n()});function s(e){return o.codeToTokens(e,{lang:`tsx`,theme:i.name}).tokens}export{a as t};

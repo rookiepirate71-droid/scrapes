@@ -1,0 +1,1 @@
+import{t as e}from"./DtTBBxMa.js";import{t}from"./BDPrfo1C.js";import{t as n}from"./DfmO5iVZ.js";var r=e(((e,r)=>{var i=t(),a=n(),o=`Expected a function`;function s(e,t,n){var r=!0,s=!0;if(typeof e!=`function`)throw TypeError(o);return a(n)&&(r=`leading`in n?!!n.leading:r,s=`trailing`in n?!!n.trailing:s),i(e,t,{leading:r,maxWait:t,trailing:s})}r.exports=s}));export{r as t};

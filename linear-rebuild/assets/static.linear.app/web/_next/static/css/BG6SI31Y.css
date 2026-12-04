@@ -1,0 +1,3 @@
+@charset "UTF-8";
+@layer reset, base, app.base;
+.QhQCZa_logo{opacity:var(--quote-logo-opacity,.2);mix-blend-mode:overlay;position:absolute;inset:0}.QhQCZa_openai{--quote-logo-opacity:.55}.QhQCZa_cursor{--quote-logo-opacity:.07}

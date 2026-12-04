@@ -1,0 +1,1 @@
+import{t as e}from"./Dc0BhzNl.js";var t=e(e=>({panelId:``,setPanelId:t=>e({panelId:t}),activePanelId:``,setActivePanelId:t=>e({activePanelId:t})}));export{t};

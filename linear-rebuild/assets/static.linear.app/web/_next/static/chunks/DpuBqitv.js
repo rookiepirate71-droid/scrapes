@@ -1,0 +1,1 @@
+function e(e){let t=5381,n=e.length;for(;n;)t=t*33^e.charCodeAt(--n);return t>>>0}export{e as t};

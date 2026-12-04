@@ -1,0 +1,1 @@
+function e(e,t){let n=``;Object.keys(t).forEach(e=>{n+=`${e}: ${t[e]};`}),e.style.cssText+=n}export{e as t};

@@ -1,0 +1,3 @@
+@charset "UTF-8";
+@layer reset, base, app.base;
+@media (max-width:1024px){.-fwaFq_layout{overflow:hidden}}.-fwaFq_layout .-fwaFq_container{--prose-max-width:736px;max-width:736px}@font-face{font-family:Tiempos Headline;font-display:block;font-weight:400;src:url(/assets/static.linear.app/fonts/Tiempos/tiempos-headline-regular.woff2)format("woff2")}

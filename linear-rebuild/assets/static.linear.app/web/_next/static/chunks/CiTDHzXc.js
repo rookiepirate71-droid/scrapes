@@ -1,0 +1,1 @@
+import{t as e}from"./Cz9g_Kc9.js";function t(t){return e(t.defaultTagName??`div`,t,t)}export{t};

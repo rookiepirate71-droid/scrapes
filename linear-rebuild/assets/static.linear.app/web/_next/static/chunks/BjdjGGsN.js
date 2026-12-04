@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{hi as t}from"./5g-L6yJ3.js";import{a as n}from"./B58gwc8P.js";import{t as r}from"./D6LWiQGy.js";import{b as i}from"./zyPCs24U.js";var a=e(t(),1).forwardRef(function(e,t){let{render:a,className:o,style:s,id:c,...l}=e,u=n(),d=i(c);return u.useSyncedValueWithCleanup(`descriptionElementId`,d),r(`p`,e,{ref:t,props:[{id:d},l]})});export{a as t};

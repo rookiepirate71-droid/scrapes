@@ -1,0 +1,1 @@
+import{o as e}from"./DtTBBxMa.js";import{hi as t}from"./Dg4GHkln.js";var n=e(t(),1);function r(e){let t=n.useRef(e);return e!==t.current&&(t.current=e),t}export{r as t};

@@ -1,0 +1,1 @@
+var e=class extends Error{constructor(e){super(`Unreachable case: ${e}`)}};function t(t){return new e(t)}function n(t){throw new e(t)}export{t as n,n as r,e as t};

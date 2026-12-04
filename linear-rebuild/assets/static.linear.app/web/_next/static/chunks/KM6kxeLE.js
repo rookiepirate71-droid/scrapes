@@ -1,0 +1,1 @@
+var e=e=>{if(e)return typeof e==`number`?`${e}px`:e};export{e as t};

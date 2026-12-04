@@ -1,0 +1,1 @@
+import"./DtTBBxMa.js";import{an as e,hi as t}from"./Dl2ZeORy.js";import{t as n}from"./DSXiFR5g.js";t();var r=e();function i(e){return(0,r.jsx)(n,{...e,children:(0,r.jsx)(`svg`,{children:(0,r.jsx)(`path`,{d:`M3 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z`})})})}export{i as t};

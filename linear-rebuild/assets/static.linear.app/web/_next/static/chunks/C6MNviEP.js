@@ -1,0 +1,1 @@
+import{t as e}from"./WMt4vnrc.js";var t=e(e=>({panelId:``,setPanelId:t=>e({panelId:t}),activePanelId:``,setActivePanelId:t=>e({activePanelId:t})}));export{t};

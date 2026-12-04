@@ -1,0 +1,1 @@
+import"./DtTBBxMa.js";import{an as e,hi as t}from"./Dg4GHkln.js";import{t as n}from"./DB0hHKMi.js";t();var r={blink:`PPSGPG_blink`,root:`PPSGPG_root`},i=e();function a({className:e,...t}){return(0,i.jsx)(`span`,{...t,className:n(r.root,e)})}export{a as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./DtTBBxMa.js";import{t}from"./DYPx-s1n.js";var n=e(((e,n)=>{var r=t(),i=1/0,a=17976931348623157e292;function o(e){return e?(e=r(e),e===i||e===-i?(e<0?-1:1)*a:e===e?e:0):e===0?e:0}n.exports=o}));export{n as t};
