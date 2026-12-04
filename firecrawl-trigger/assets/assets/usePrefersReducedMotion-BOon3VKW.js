@@ -1,0 +1,1 @@
+import{r as n}from"./chunk-YDNE64FV-C0RkaWcP.js";const t="(prefers-reduced-motion: reduce)";function c(e){const r=window.matchMedia(t);return r.addEventListener("change",e),()=>r.removeEventListener("change",e)}function s(){return n.useSyncExternalStore(c,()=>window.matchMedia(t).matches,()=>!1)}export{s as u};

@@ -1,0 +1,1 @@
+import{j as n}from"./jsx-runtime-DKmbJrnE.js";import{r}from"./chunk-YDNE64FV-C0RkaWcP.js";const e=r.createContext(null),p=({platform:t,children:o})=>n.jsx(e.Provider,{value:{platform:t},children:o}),s=()=>{throw new Error("Please wrap your application in an OperatingSystemContextProvider.")},x=()=>{const{platform:t}=r.useContext(e)??s();return{platform:t}};export{p as O,x as u};

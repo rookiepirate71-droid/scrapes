@@ -1,0 +1,1 @@
+import{j as e}from"./jsx-runtime-DKmbJrnE.js";import{c as m}from"./cn-w4hJHe9e.js";function n({children:t,id:o,className:r,maxWidth:a=!0}){return e.jsx("section",{className:m("relative mx-auto",a?"max-w-360":"max-w-306",r),id:o,children:t})}export{n as S};
