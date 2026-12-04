@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[79516],{34392:function(e,t,r){r.r(t),r.d(t,{default:function(){return n}});var s=r(26718),u=r(86070);function n(){return(0,u.jsx)(s.Ay,{productHandle:"feature_flags",surface:"pricing",seoOverrides:{title:"Feature Flags pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-feature-flags-pricing-tsx-3481938ddfff5794466b.js.map

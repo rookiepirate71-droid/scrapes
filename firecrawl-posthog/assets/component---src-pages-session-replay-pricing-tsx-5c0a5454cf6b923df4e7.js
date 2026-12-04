@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[31786],{68948:function(e,s,n){n.r(s),n.d(s,{default:function(){return t}});var o=n(26718),r=n(86070);function t(){return(0,r.jsx)(o.Ay,{productHandle:"session_replay",surface:"pricing",seoOverrides:{title:"Session Replay pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-session-replay-pricing-tsx-5c0a5454cf6b923df4e7.js.map

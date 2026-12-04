@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[48867],{47156:function(n,t,u){u.r(t),u.d(t,{default:function(){return s}});var c=u(15591),e=u(2766),o=u(86070);function s(){return(0,o.jsx)(e.A,{children:(0,o.jsx)(c.A,{})})}}}]);
+//# sourceMappingURL=component---src-pages-product-os-tsx-45f47fe7fe5a5e973755.js.map

@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[3700],{19224:function(e,t,n){n.r(t),n.d(t,{default:function(){return o}});var r=n(26718),s=n(86070);function o(){return(0,s.jsx)(r.Ay,{productHandle:"experiments",surface:"pricing",seoOverrides:{title:"Experiments pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-experiments-pricing-tsx-646a338d77b08f7da400.js.map

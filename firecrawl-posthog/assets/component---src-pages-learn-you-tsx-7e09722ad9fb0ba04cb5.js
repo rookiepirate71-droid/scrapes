@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[21109],{51261:function(n,o,t){t.r(o),t.d(o,{default:function(){return e}});var u=t(71904),c=t(86070);function e(){return(0,c.jsx)(u.A,{section:"you"})}}}]);
+//# sourceMappingURL=component---src-pages-learn-you-tsx-7e09722ad9fb0ba04cb5.js.map

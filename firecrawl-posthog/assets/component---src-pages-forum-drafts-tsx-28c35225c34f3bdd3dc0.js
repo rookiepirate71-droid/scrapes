@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[64339],{79193:function(n,u,t){function o(){return null}t.r(u),t.d(u,{default:function(){return o}})}}]);
+//# sourceMappingURL=component---src-pages-forum-drafts-tsx-28c35225c34f3bdd3dc0.js.map

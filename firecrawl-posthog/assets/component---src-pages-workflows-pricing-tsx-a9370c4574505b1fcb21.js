@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[86734],{46714:function(o,e,r){r.r(e),r.d(e,{default:function(){return n}});var s=r(26718),t=r(86070);function n(){return(0,t.jsx)(s.Ay,{productHandle:"workflows_emails",surface:"pricing",seoOverrides:{title:"Workflows pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-workflows-pricing-tsx-a9370c4574505b1fcb21.js.map

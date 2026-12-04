@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[64307],{96755:function(u,n,t){t.r(n),t.d(n,{default:function(){return s}});var e=t(26718),o=t(86070);function s(){return(0,o.jsx)(e.Ay,{productHandle:"surveys"})}}}]);
+//# sourceMappingURL=component---src-pages-surveys-index-tsx-e4205add040e6716610e.js.map

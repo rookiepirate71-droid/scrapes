@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[56160],{60504:function(o,n,t){t.r(n),t.d(n,{default:function(){return s}});var u=t(26718),e=t(86070);function s(){return(0,e.jsx)(u.Ay,{productHandle:"workflows_emails"})}}}]);
+//# sourceMappingURL=component---src-pages-workflows-index-tsx-db9876eb97ca8fd05783.js.map

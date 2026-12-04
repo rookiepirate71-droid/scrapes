@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[98222],{47780:function(n,t,e){e.r(t),e.d(t,{default:function(){return c}});var u=e(26718),o=e(86070);function c(){return(0,o.jsx)(u.Ay,{productHandle:"data_pipelines"})}}}]);
+//# sourceMappingURL=component---src-pages-data-pipelines-index-tsx-2035b58842f5091256a1.js.map

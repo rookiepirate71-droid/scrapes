@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[36906],{28702:function(e,n,o){o.r(n),o.d(n,{default:function(){return s}});var i=o(26718),r=o(86070);function s(){return(0,r.jsx)(i.Ay,{productHandle:"replay_vision",surface:"pricing",seoOverrides:{title:"Replay Vision pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-replay-vision-pricing-tsx-5497acd6fe677d7da2b3.js.map

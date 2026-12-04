@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[6205],{67049:function(n,t,c){c.r(t),c.d(t,{default:function(){return e}});var u=c(26718),o=c(86070);function e(){return(0,o.jsx)(u.Ay,{productHandle:"mcp_analytics"})}}}]);
+//# sourceMappingURL=component---src-pages-mcp-analytics-index-tsx-f8856637a68f06bd9cc6.js.map

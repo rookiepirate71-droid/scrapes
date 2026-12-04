@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[8622],{30062:function(t,c,n){n.r(c),n.d(c,{default:function(){return e}});var o=n(26718),r=n(86070);function e(){return(0,r.jsx)(o.Ay,{productHandle:"product_analytics",surface:"pricing",seoOverrides:{title:"Product Analytics pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-product-analytics-pricing-tsx-4780789de7417eb42812.js.map

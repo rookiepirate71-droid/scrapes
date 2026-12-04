@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[11693],{6152:function(r,e,n){n.r(e),n.d(e,{default:function(){return c}});var o=n(26718),t=n(86070);function c(){return(0,t.jsx)(o.Ay,{productHandle:"error_tracking",surface:"pricing",seoOverrides:{title:"Error Tracking pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-error-tracking-pricing-tsx-1b2e7881140f9ce35764.js.map

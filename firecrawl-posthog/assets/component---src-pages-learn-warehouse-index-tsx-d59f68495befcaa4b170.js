@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[7918],{97268:function(t,e,o){o.r(e),o.d(e,{default:function(){return r}});var u=o(51677),n=o(86070);function r(){return(0,n.jsx)(u.A,{productHandle:"data_warehouse",title:"Learn Warehouse – PostHog",description:"Answer quick questions about revenue, churn, and growth by joining Stripe, your CRM, and support data to product usage."})}}}]);
+//# sourceMappingURL=component---src-pages-learn-warehouse-index-tsx-d59f68495befcaa4b170.js.map

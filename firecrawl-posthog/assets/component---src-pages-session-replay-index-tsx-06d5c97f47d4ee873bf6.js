@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[90724],{45134:function(n,e,o){o.r(e),o.d(e,{default:function(){return u}});var s=o(26718),t=o(86070);function u(){return(0,t.jsx)(s.Ay,{productHandle:"session_replay"})}}}]);
+//# sourceMappingURL=component---src-pages-session-replay-index-tsx-06d5c97f47d4ee873bf6.js.map

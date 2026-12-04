@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[74457],{65121:function(e,t,n){n.r(t),n.d(t,{default:function(){return o}});var c=n(26718),s=n(86070);function o(){return(0,s.jsx)(c.Ay,{productHandle:"web_analytics",surface:"pricing",seoOverrides:{title:"Web Analytics pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-web-analytics-pricing-tsx-85f8643767ec637f3171.js.map

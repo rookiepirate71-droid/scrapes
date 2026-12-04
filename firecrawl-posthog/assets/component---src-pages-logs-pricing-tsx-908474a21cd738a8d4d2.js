@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[33599],{7613:function(o,e,s){s.r(e),s.d(e,{default:function(){return r}});var t=s(26718),n=s(86070);function r(){return(0,n.jsx)(t.Ay,{productHandle:"logs",surface:"pricing",seoOverrides:{title:"Logs pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-logs-pricing-tsx-908474a21cd738a8d4d2.js.map

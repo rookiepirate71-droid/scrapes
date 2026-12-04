@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[8494],{26464:function(t,n,o){o.r(n),o.d(n,{default:function(){return c}});var u=o(26718),e=o(86070);function c(){return(0,e.jsx)(u.Ay,{productHandle:"ai_observability"})}}}]);
+//# sourceMappingURL=component---src-pages-ai-observability-index-tsx-3d7504e4b0660548605a.js.map

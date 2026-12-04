@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[51042],{29958:function(n,t,e){e.r(t),e.d(t,{default:function(){return r}});var o=e(26718),s=e(86070);function r(){return(0,s.jsx)(o.Ay,{productHandle:"endpoints",surface:"pricing",seoOverrides:{title:"Endpoints pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-endpoints-pricing-tsx-e5d57c923e9cd14fbb52.js.map

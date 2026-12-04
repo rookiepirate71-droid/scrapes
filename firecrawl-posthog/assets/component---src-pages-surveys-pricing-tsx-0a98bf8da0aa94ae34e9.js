@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[22301],{3441:function(e,r,s){s.r(r),s.d(r,{default:function(){return n}});var t=s(26718),u=s(86070);function n(){return(0,u.jsx)(t.Ay,{productHandle:"surveys",surface:"pricing",seoOverrides:{title:"Surveys pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-surveys-pricing-tsx-0a98bf8da0aa94ae34e9.js.map

@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[72040],{70421:function(e,t,i){i.r(t),i.d(t,{default:function(){return s}});var r=i(26718),o=i(86070);function s(){return(0,o.jsx)(r.Ay,{productHandle:"ai_observability",surface:"pricing",seoOverrides:{title:"AI Observability pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-ai-observability-pricing-tsx-bd9b42f36d83d26c0062.js.map

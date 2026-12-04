@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[4185],{83345:function(t,n,o){o.r(n),o.d(n,{default:function(){return c}});var s=o(71904),u=o(86070);function c(){return(0,u.jsx)(s.A,{section:"prompts"})}}}]);
+//# sourceMappingURL=component---src-pages-learn-prompts-tsx-2aae8c0c72f33e3ea669.js.map

@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[78528],{86180:function(t,n,u){u.r(n),u.d(n,{default:function(){return e}});var c=u(26718),o=u(86070);function e(){return(0,o.jsx)(c.Ay,{productHandle:"product_analytics"})}}}]);
+//# sourceMappingURL=component---src-pages-product-analytics-index-tsx-bbb76472072ae4861577.js.map

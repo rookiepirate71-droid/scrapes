@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[28910],{20370:function(e,r,t){t.r(r),t.d(r,{default:function(){return o}});var c=t(26718),n=t(86070);function o(){return(0,n.jsx)(c.Ay,{productHandle:"traces",surface:"pricing",seoOverrides:{title:"Tracing pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-tracing-pricing-tsx-e3b346394c4bba066c74.js.map

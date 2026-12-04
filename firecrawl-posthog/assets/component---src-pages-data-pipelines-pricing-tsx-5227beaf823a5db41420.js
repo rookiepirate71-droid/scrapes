@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkposthog_com=self.webpackChunkposthog_com||[]).push([[89160],{96654:function(e,t,n){n.r(t),n.d(t,{default:function(){return o}});var i=n(26718),s=n(86070);function o(){return(0,s.jsx)(i.Ay,{productHandle:"data_pipelines",surface:"pricing",seoOverrides:{title:"Data pipelines pricing – PostHog"}})}}}]);
+//# sourceMappingURL=component---src-pages-data-pipelines-pricing-tsx-5227beaf823a5db41420.js.map
