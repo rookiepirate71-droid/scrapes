@@ -4,3 +4,4 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+dropbox-rebuild/assets/aem.dropbox.com/cms/content/dam/dropbox/warp/en-us/business/lp-header-1920x1080.mov

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20">
+  <defs>
+    <path id="a" d="M11 11V0h2v11h11v2H13v11h-2V13H0v-2h11z"/>
+  </defs>
+  <use fill="#fff" fill-rule="nonzero" transform="rotate(-45 8.586 13.414)" xlink:href="#a"/>
+</svg>
