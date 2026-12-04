@@ -1,48 +1,131 @@
-// Lift figma.com rendered DOMs -> static pages.
-// Carries over the ENTIRE original <head> (minus scripts) so emotion <style>
-// blocks, preload links, meta, etc. survive. Rewrites /_netlify/ -> /fg-assets/.
+// Lift squarespace.com DOMs -> static pages. Assets: /assets/<host>/<path>.
 const fs = require("fs");
 const path = require("path");
 const DOM = "C:/Users/pvish/scrapes/firecrawl-figma/dom";
 const OUT = "C:/Users/pvish/scrapes/figma-rebuild";
 
+const HOSTS = new Set(["www.figma.com","figma.com","static.figma.com","s3-figma-hubfile-images-production-cdn-cgi.figma.com","s3-alpha.figma.com","s3-figma-videos-production-sig.figma.com","weave.figma.com"]);
+const EXT = /\.(css|js|mjs|woff2?|ttf|otf|eot|svg|png|jpe?g|webp|avif|gif|mp4|webm|json|ico|wasm|map)(\?|#|$)/i;
+const PREFIX = /^\/(?:_netlify|_next|_static|static|assets|img|images|fonts|css|js|media)\//;
+const IMG_EXT = /\.(svg|png|jpe?g|webp|avif|gif|mp4|webm|ico|woff2?|ttf|otf)(\?|#|$)/i;
+let pageHost = "www.figma.com";
+const isAssetPath = (p) => {
+  const clean = p.split("?")[0].split("#")[0];
+  return PREFIX.test(clean) || EXT.test(clean) || IMG_EXT.test(clean);
+};
+const staticSafe = (search) => search.slice(1).replace(/=+/g, "_").replace(/\+/g, "-").replace(/\//g, "_").slice(0, 120);
+
+// rewrite a url if it's a known asset host/path -> /assets/<host><path>
+const rw = (u) => {
+  if (!u) return u;
+  try {
+    let nu;
+    if (u.startsWith("http")) nu = new URL(u);
+    else if (u.startsWith("//")) nu = new URL("https:" + u);
+    else if (/^\/assets\/[^/]+\//.test(u) && HOSTS.has(u.split("/")[2])) return u;
+    else if (u.startsWith("/")) nu = new URL("https://" + pageHost + u);
+    else return u;
+    if (!HOSTS.has(nu.host)) return u;
+    const clean = nu.pathname.split("?")[0].split("#")[0];
+    // Jetpack /_static/??-<payload> combined css — sanitized filename
+    if (nu.pathname === "/_static/" && nu.search) {
+      return `/assets/${nu.host}/_static/${staticSafe(nu.search)}.css`;
+    }
+    if (!isAssetPath(clean)) return u;
+    const qs = nu.search || "";
+    return `/assets/${nu.host}${clean}${qs}`;
+  } catch (e) { return u; }
+};
+
+
+
+
+// keep <script> blocks verbatim (prod URLs -> live hydration/animation);
+// stash them out before URL rewriting so their contents/attrs are untouched.
+const stashScripts = (t, stash) => t.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>|<script\b[^>]*\/>/g, (m) => {
+  stash.push(m);
+  return "\u0000SCRIPT" + (stash.length - 1) + "\u0000";
+});
+const restoreScripts = (t, stash) => t.replace(/\u0000SCRIPT(\d+)\u0000/g, (m, i) => stash[+i]);
+const fixScriptSrcs = (t) => t.replace(/(<script[^>]*?\ssrc=")([^"]+)(")/g, (m,a,u,c) => a + rw(u) + c);
+
+const rewrite = (t) => {
+  // absolute http(s) urls
+  t = t.replace(/https?:\/\/[^\s"'`()\\<>)]+/g, (m) => {
+    const r = rw(m);
+    return r !== m ? r : m;
+  });
+  // srcset
+  t = t.replace(/srcset="([^"]*)"/g, (m, val) => {
+    const parts = val.split(",").map(part => {
+      const bits = part.trim().split(/\s+/);
+      if (!bits[0]) return part;
+      const nu = rw(bits[0]);
+      return nu + (bits.length > 1 ? " " + bits.slice(1).join(" ") : "");
+    });
+    return `srcset="${parts.join(", ")}"`;
+  });
+  // root-relative asset paths in attributes (lookahead terminator)
+  t = t.replace(/(["'`(=])(\/[^\s"'`()\\]*?)(?=["'`\s)])/g, (m, pre, p) => {
+    if (/^\/assets\/[^/]+\//.test(p) && HOSTS.has(p.split("/")[2])) return m;
+    const r = rw(p);
+    return r !== p ? pre + r : m;
+  });
+  return t;
+};
+
 const pages = fs.readdirSync(DOM).filter(f => f.endsWith(".dom.html"));
 for (const f of pages) {
-  const name = f.replace(/\.dom\.html$/, "");
+  const stem = f.replace(/\.dom\.html$/, "");
+  const name = stem === "www_figma_com_index" ? "index"
+    : stem.replace(/^www_figma_com_?/, "").replace(/_/g, "-");
+  pageHost = "www.figma.com";
   let h = fs.readFileSync(path.join(DOM, f), "utf8");
 
   const htmlTag = (h.match(/<html[^>]*>/) || ["<html>"])[0];
-  // original head inner
-  const hs = h.indexOf("<head");
-  const he = h.indexOf("</head>");
-  let head = h.slice(h.indexOf(">", hs) + 1, he); // inner head content
-  // strip scripts + stylesheet links (we re-add deduped) + keep everything else
-  head = head.replace(/<script[\s\S]*?<\/script>/g, "");
-  head = head.replace(/<link[^>]*rel="stylesheet"[^>]*>/g, "");
-  head = head.split("/_netlify/").join("/fg-assets/");
-  // ensure viewport + title present
+  const hs = h.indexOf("<head"), he = h.indexOf("</head>");
+  let head = h.slice(h.indexOf(">", hs) + 1, he);
+  head = head.replace(/\s+integrity="[^"]*"/g, "").replace(/\s+crossorigin="[^"]*"/g, "");
   if (!/name="viewport"/.test(head)) head = `<meta name="viewport" content="width=device-width, initial-scale=1">` + head;
   const title = (h.match(/<title[^>]*>([^<]*)<\/title>/) || [, name])[1];
   if (!/<title/.test(head)) head = `<title>${title}</title>` + head;
-  // re-add deduped stylesheet links (rewritten) at end of head so they win order-wise? keep original order instead: prepend before </head> is fine since we stripped them; append at end
-  const cssLinks = [...new Set([...h.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(m => m[1]))];
-  const cssTags = cssLinks.map(u => `<link rel="stylesheet" href="${u.replace("/_netlify/", "/fg-assets/")}">`).join("\n");
-  head += "\n" + cssTags + `\n<style>html,body{overflow-x:clip}</style>`;
 
-  const bi = h.indexOf("<body");
-  const ei = h.lastIndexOf("</body>");
+  const bi = h.indexOf("<body"), ei = h.lastIndexOf("</body>");
   let body = h.slice(bi, ei);
-  body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "");
-  body = body.replace(/<script(?![^>]*application\/ld\+json)[^>]*\/>/g, "");
-  body = body.split("/_netlify/").join("/fg-assets/");
 
-  const out = `<!DOCTYPE html>
-${htmlTag}
-<head>${head}</head>
-${body}
-</body>
-</html>`;
-  const rel = name === "index" ? "index.html" : name + ".html";
-  fs.writeFileSync(path.join(OUT, rel), out);
-  console.log(rel, (out.length / 1024).toFixed(0) + "KB", "head:", head.length, "css:", cssLinks.length);
+  const stash=[];
+  head = stashScripts(head, stash);
+  body = stashScripts(body, stash);
+  head = rewrite(head);
+  body = rewrite(body);
+  head = restoreScripts(head, stash);
+  body = restoreScripts(body, stash);
+  head = fixScriptSrcs(head);
+  body = fixScriptSrcs(body);
+
+  const out = `<!DOCTYPE html>\n${htmlTag}\n<head>${head}</head>\n${body}\n</body>\n</html>`;
+  fs.writeFileSync(path.join(OUT, name + ".html"), out);
+  console.log(name + ".html", (out.length / 1024).toFixed(0) + "KB");
 }
+
+// rewrite url() inside css files under assets/
+const walk = (dir) => {
+  for (const f of fs.readdirSync(dir)) {
+    const fp = path.join(dir, f);
+    if (fs.statSync(fp).isDirectory()) { walk(fp); continue; }
+    if (!f.endsWith(".css")) continue;
+    let t = fs.readFileSync(fp, "utf8"), ch = false;
+    const b4 = t;
+    const seg = path.relative(path.join(OUT, "assets"), fp).replace(/\\/g, "/").split("/");
+    pageHost = seg[0]; // css lives under assets/<host>/ — resolve root-relative urls on that host
+    t = t.replace(/url\((['"]?)([^'")]+)\1\)/g, (m, q, u) => {
+      if (u.startsWith("data:")) return m;
+      const r = rw(u);
+      return r !== u ? `url(${q}${r}${q})` : m;
+    });
+    if (t !== b4) { fs.writeFileSync(fp, t); ch = true; }
+    if (ch) console.log("css:", path.relative(OUT, fp));
+  }
+};
+walk(path.join(OUT, "assets"));
+console.log("css rewritten");
