@@ -1,0 +1,2 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=l;var t=r(d[0]),n=r(d[1]),c=r(d[2]);function l(l){let o,u=(0,t.c)(2),{sectionData:p}=l;return u[0]!==p?(o=(0,c.jsx)(n.NavigationSimple,{...p}),u[0]=p,u[1]=o):o=u[1],o}l.displayName??="McpNavigationSimpleSection"},2944614089300217,[4782197669791448,2776874245356182,6500380082282175]);
+//# sourceMappingURL=https://sourcemaps.d.musta.ch/airbnb/static/packages/web/common/frontend/canvas-web-sections/sections/McpNavigationSimpleSection/McpNavigationSimpleSection.b5008512eb.js.map
