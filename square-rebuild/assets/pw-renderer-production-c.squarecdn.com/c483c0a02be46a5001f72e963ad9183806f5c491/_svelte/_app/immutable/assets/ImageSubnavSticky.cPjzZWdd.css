@@ -1,0 +1,1 @@
+@layer custom-components{body{overflow:visible!important}header{position:sticky;z-index:1000;top:0;transition:all .1s ease}header.collapsed{transform:translateY(-71px)}}

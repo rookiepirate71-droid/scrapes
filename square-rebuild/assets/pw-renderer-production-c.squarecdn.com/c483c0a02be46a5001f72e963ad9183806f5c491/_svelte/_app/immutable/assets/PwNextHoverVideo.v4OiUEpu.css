@@ -1,0 +1,1 @@
+@layer custom-components{.PwNextHoverVideo__video.svelte-1eje74m{display:block;position:relative}.PwNextHoverVideo__video.svelte-1eje74m img:where(.svelte-1eje74m){opacity:1;position:absolute;top:0;height:100%;transition:opacity var(--duration-default)}.PwNextHoverVideo__video.play.svelte-1eje74m img:where(.svelte-1eje74m){opacity:0;transition:opacity var(--duration-default)}}
