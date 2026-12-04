@@ -1,0 +1,1 @@
+"use client";export{g as default}from"./page-islands.CCZRu_ag.js";

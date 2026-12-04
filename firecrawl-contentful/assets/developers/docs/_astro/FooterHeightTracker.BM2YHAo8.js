@@ -1,0 +1,1 @@
+"use client";export{i as FooterHeightTracker}from"./page-islands.CCZRu_ag.js";

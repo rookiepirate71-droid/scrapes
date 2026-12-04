@@ -1,0 +1,1 @@
+"use client";export{n as ConsoleMessage}from"./page-islands.CCZRu_ag.js";

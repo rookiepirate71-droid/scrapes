@@ -1,0 +1,1 @@
+"use client";export{ir as default}from"./load-islands.W1-TEvp-.js";

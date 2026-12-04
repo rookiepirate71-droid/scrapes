@@ -1,0 +1,1 @@
+"use client";export{tt as BuiltWithFern}from"./page-islands.CCZRu_ag.js";

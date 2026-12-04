@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="58ccc528-f98e-4a51-7838-4a8d2cdc1617")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,179995,o=>{o.v({root:"gh0jmq_root"})},292640,o=>{"use strict";var e=o.i(631675),t=o.i(64484),d=o.i(179995);let i=(0,t.default)(()=>o.A(763649),{loadableGenerated:{modules:[82565]},ssr:!1});o.s(["default",0,({videoId:o})=>o?(0,e.jsx)("div",{className:d.default.root,"data-component":"inline_video",children:(0,e.jsx)(i,{videoId:o,autoPlay:!0,muted:!0,controls:!1,videoFoam:!0,endVideoBehavior:"loop"})}):(0,e.jsx)(e.Fragment,{})])},888774,function(o){o.n(o.i(292640))}]);
+
+//# debugId=58ccc528-f98e-4a51-7838-4a8d2cdc1617

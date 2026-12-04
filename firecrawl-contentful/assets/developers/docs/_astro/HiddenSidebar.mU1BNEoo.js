@@ -1,0 +1,1 @@
+"use client";export{R as HiddenSidebar}from"./page-islands.CCZRu_ag.js";

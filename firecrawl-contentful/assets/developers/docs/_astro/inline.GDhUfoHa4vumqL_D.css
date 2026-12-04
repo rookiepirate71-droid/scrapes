@@ -1,0 +1,3 @@
+@media (min-width: 1024px) {
+  :root:root:root { --header-height: calc(var(--header-height-real) + 44px); }
+}

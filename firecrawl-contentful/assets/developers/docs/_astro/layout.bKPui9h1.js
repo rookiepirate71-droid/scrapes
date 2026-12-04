@@ -1,0 +1,1 @@
+"use client";export{Dn as SetLayout,On as useLayout}from"./page-islands.CCZRu_ag.js";

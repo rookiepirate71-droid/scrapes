@@ -1,0 +1,1 @@
+"use client";export{d as SIDEBAR_HYDRATE_EVENT,f as default}from"./page-islands.CCZRu_ag.js";
