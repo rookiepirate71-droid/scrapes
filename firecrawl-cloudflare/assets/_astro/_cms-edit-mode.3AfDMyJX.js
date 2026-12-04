@@ -1,0 +1,1 @@
+import{r as o}from"./index.Bvt71uJM.js";import{i as r}from"./edit-mode.D9ygt80P.js";globalThis.process??={};globalThis.process.env??={};function i(){return o.useEffect(()=>{r()},[]),null}export{i as CMSEditMode};
