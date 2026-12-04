@@ -1,0 +1,1 @@
+import{d as o}from"./main.B02qzYgm.js";const t=document.documentElement.dataset.tags;t&&o.setGlobalContextProperty("blog_tags",t.split(", "));const e=document.documentElement.dataset.blogType;e&&o.setGlobalContextProperty("blog_type",e);

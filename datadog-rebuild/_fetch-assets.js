@@ -1,60 +1,104 @@
-// fetch www.datadoghq.com assets: /_astro/* + /static/* + css url() refs
-const fs = require("fs"), path = require("path");
+// Fetch datadoghq.com assets: www /css /styles /fonts root-relative + corp.dd-static.net (imgix params).
+const fs = require("fs");
+const path = require("path");
 const DOM = "C:/Users/pvish/scrapes/firecrawl-datadog/dom";
-const ASSETS = "C:/Users/pvish/scrapes/firecrawl-datadog/assets";
-const urls = new Set();
-const re = /["'( ](\/(?:_next|assets|images|fonts|static|img|media|styles|css|_framer|blog|customers|features|pricing|about|product|enterprise|platform|security|careers|_next)\/[^\s"'()\\]+?\.(?:css|js|woff2?|ttf|otf|svg|png|webp|jpe?g|avif|gif|json|map|mp4|webm|ico))(?:\?[^\s"'()\\]*)?/g;
+const ASSETS = "C:/Users/pvish/scrapes/datadog-rebuild/assets";
+const ABS_HOSTS = new Set(["www.datadoghq.com", "corp.dd-static.net", "docs.datadoghq.com", "careers.datadoghq.com"]);
+const EXT = /\.(css|js|mjs|woff2?|ttf|otf|eot|svg|png|jpe?g|webp|avif|gif|mp4|webm|json|ico|wasm|map)(\?|#|$)/i;
+const PREFIX = /^\/(?:css|styles|fonts|img|images|assets|js|video|icons|site|blog\/_astro)\//;
+const isAssetPath = (p) => EXT.test(p) || PREFIX.test(p);
+const jobs = new Map();
+const addAbs = (u) => {
+  try {
+    u = u.replace(/&amp;/g, "&");
+    const nu = new URL(u);
+    if (!ABS_HOSTS.has(nu.host)) return;
+    const clean = nu.pathname.split("?")[0].split("#")[0];
+    if (!isAssetPath(clean) && !/\.(svg|png|jpe?g|webp|avif|gif|mp4|webm|woff2?|ttf|otf|ico)/i.test(clean)) return;
+    jobs.set(nu.href.split("#")[0], nu.host + clean); // keep query: imgix/dpl params required
+  } catch (e) {}
+};
 for (const f of fs.readdirSync(DOM)) {
   if (!f.endsWith(".dom.html")) continue;
-  const t = fs.readFileSync(path.join(DOM, f), "utf8").replace(/&amp;/g, "&");
-  for (const m of t.matchAll(re)) urls.add(m[1].split("?")[0]);
-}
-console.log("refs:", urls.size);
-const save = async (u) => {
-  const d = path.join(ASSETS, u);
-  if (fs.existsSync(d)) return "skip";
-  try {
-    const r = await fetch("https://www.datadoghq.com" + u, { signal: AbortSignal.timeout(30000) });
-    if (!r.ok) return "fail:" + r.status;
-    fs.mkdirSync(path.dirname(d), { recursive: true });
-    fs.writeFileSync(d, Buffer.from(await r.arrayBuffer()));
-    return "ok";
-  } catch (e) { return "err"; }
-};
-(async () => {
-  const list = [...urls]; let ok = 0, fail = 0; const fails = [];
-  const C = 12;
-  for (let i = 0; i < list.length; i += C) {
-    await Promise.all(list.slice(i, i + C).map(async (u) => {
-      const r = await save(u);
-      if (r === "ok" || r === "skip") ok++; else { fail++; if (fails.length < 10) fails.push(r + " " + u.slice(-70)); }
-    }));
+  const t = fs.readFileSync(path.join(DOM, f), "utf8");
+  for (const m of t.matchAll(/https?:\/\/[^\s"'`()\\<>)]+/g)) addAbs(m[0]);
+  for (const m of t.matchAll(/["'`](\/[^\s"'`()\\]*?)["'`]/g)) {
+    const p = m[1].split("?")[0].split("#")[0];
+    if (PREFIX.test(p) && isAssetPath(p)) jobs.set("https://www.datadoghq.com" + p, "www.datadoghq.com" + p);
   }
-  console.log("phase1 ok", ok, "fail", fail);
-  fails.forEach(f => console.log(" ", f));
-  // phase2: url() inside fetched css
-  const cssUrls = new Set();
+  for (const m of t.matchAll(/srcset="([^"]+)"/g)) {
+    for (const part of m[1].split(",")) {
+      const u = part.trim().split(/\s+/)[0];
+      if (!u) continue;
+      if (u.startsWith("http")) addAbs(u);
+      else if (u.startsWith("/")) { const p = u.split("?")[0]; if (PREFIX.test(p)) jobs.set("https://www.datadoghq.com" + p, "www.datadoghq.com" + p); }
+    }
+  }
+}
+console.log("phase1:", jobs.size);
+(async () => {
+  const list = [...jobs.entries()];
+  let ok = 0, fail = 0; const fails = [];
+  const C = 14;
+  for (let i = 0; i < list.length; i += C) {
+    await Promise.all(list.slice(i, i + C).map(async ([u, rel]) => {
+      const d = path.join(ASSETS, rel);
+      if (fs.existsSync(d)) { ok++; return; }
+      try {
+        const r = await fetch(u, { signal: AbortSignal.timeout(30000), headers: { "user-agent": "Mozilla/5.0" } });
+        if (!r.ok) { fail++; fails.push(r.status + " " + u.slice(-90)); return; }
+        fs.mkdirSync(path.dirname(d), { recursive: true });
+        fs.writeFileSync(d, Buffer.from(await r.arrayBuffer()));
+        ok++;
+      } catch (e) { fail++; fails.push("ERR " + u.slice(-90)); }
+    }));
+    if (i % 300 === 0) console.log("..", i);
+  }
+  console.log("done ok", ok, "fail", fail);
+  fails.slice(0, 20).forEach(f => console.log("FAIL", f));
+  // phase2: url() inside css
+  const cssUrls = new Map();
   const walk = (dir) => {
     for (const f of fs.readdirSync(dir)) {
-      const p = path.join(dir, f);
-      if (fs.statSync(p).isDirectory()) walk(p);
-      else if (f.endsWith(".css")) {
-        const t = fs.readFileSync(p, "utf8");
-        for (const m of t.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) {
-          const r = m[2];
-          if (r.startsWith("data:")) continue;
-          if (r.startsWith("/")) cssUrls.add(r.split("?")[0]);
-          else { try { cssUrls.add(new URL(r, "https://www.datadoghq.com/_astro/").pathname.split("?")[0]); } catch (e) {} }
-        }
+      const fp = path.join(dir, f);
+      if (fs.statSync(fp).isDirectory()) { walk(fp); continue; }
+      if (!f.endsWith(".css")) continue;
+      const t = fs.readFileSync(fp, "utf8");
+      const relCss = path.relative(ASSETS, fp).replace(/\\/g, "/");
+      const prodDir = "https://" + relCss.slice(0, relCss.lastIndexOf("/"));
+      for (const m of t.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) {
+        const u = m[2];
+        if (u.startsWith("data:")) continue;
+        let full;
+        if (u.startsWith("http")) full = u;
+        else if (u.startsWith("//")) full = "https:" + u;
+        else full = new URL(u, prodDir + "/").href;
+        try {
+          const nu = new URL(full);
+          const clean = nu.pathname.split("?")[0];
+          if (!EXT.test(clean) && !/\.(svg|png|jpe?g|webp|avif|gif|mp4|webm|woff2?|ttf|otf|ico)/i.test(clean)) continue;
+          if (!ABS_HOSTS.has(nu.host)) continue;
+          cssUrls.set(nu.href.split("#")[0], nu.host + clean);
+        } catch (e) {}
       }
     }
   };
   walk(ASSETS);
   console.log("phase2:", cssUrls.size);
-  let ok2 = 0, fail2 = 0;
-  for (const u of cssUrls) {
-    const r = await save(u);
-    if (r === "ok" || r === "skip") ok2++; else fail2++;
+  const list2 = [...cssUrls.entries()]; let ok2 = 0, fail2 = 0; const fails2 = [];
+  for (let i = 0; i < list2.length; i += C) {
+    await Promise.all(list2.slice(i, i + C).map(async ([u, rel]) => {
+      const d = path.join(ASSETS, rel);
+      if (fs.existsSync(d)) { ok2++; return; }
+      try {
+        const r = await fetch(u, { signal: AbortSignal.timeout(30000), headers: { "user-agent": "Mozilla/5.0" } });
+        if (!r.ok) { fail2++; fails2.push(r.status + " " + u.slice(-90)); return; }
+        fs.mkdirSync(path.dirname(d), { recursive: true });
+        fs.writeFileSync(d, Buffer.from(await r.arrayBuffer()));
+        ok2++;
+      } catch (e) { fail2++; fails2.push("ERR " + u.slice(-90)); }
+    }));
   }
-  console.log("phase2 ok", ok2, "fail", fail2);
+  console.log("phase2 done ok", ok2, "fail", fail2);
+  fails2.slice(0, 15).forEach(f => console.log("FAIL2", f));
 })();
