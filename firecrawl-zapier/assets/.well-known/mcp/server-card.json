@@ -1,0 +1,30 @@
+{
+  "name": "com.zapier/mcp",
+  "version": "1.0.0",
+  "description": "Zapier MCP lets AI agents run actions in 10,000+ apps for a user right now, or deploy Zaps that keep running after the chat ends: on a schedule (cron), an incoming webhook, or an app event. 90,000+ triggers and actions. Zapier handles each app's login, so there's no API key to paste.",
+  "title": "Zapier MCP",
+  "websiteUrl": "https://docs.zapier.com/mcp/home",
+  "repository": {
+    "url": "https://github.com/zapier/mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.zapier.com/api/v1/connect",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"]
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "auth": {
+    "type": "oauth2",
+    "authorizationUrl": "https://mcp.zapier.com/oauth/authorize",
+    "tokenUrl": "https://mcp.zapier.com/api/v1/oauth/token",
+    "authorizationServers": ["https://mcp.zapier.com"],
+    "scopes": ["openid", "profile", "email"]
+  }
+}
