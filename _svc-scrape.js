@@ -1,17 +1,21 @@
-// batch scrape via playwright-service :3003 — saves "content" html to outdir/<name>.dom.html
-const fs=require("fs"),path=require("path");
-const [list,outdir]=[process.argv[2],process.argv[3]];
-fs.mkdirSync(outdir,{recursive:true});
-const urls=fs.readFileSync(list,"utf8").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-(async()=>{for(const u of urls){
-  const name=u.replace(/^https?:\/\//,"").replace(/[^a-z0-9]+/gi,"_").replace(/^www_/,"").replace(/_+$/,"")||"index";
-  const out=path.join(outdir,name+".dom.html");
-  try{
-    const r=await fetch("http://localhost:3003/scrape",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({url:u,wait_after_load:8000}),signal:AbortSignal.timeout(120000)});
-    const j=await r.json();
-    const html=j.content||j.data?.html||"";
-    fs.writeFileSync(out,html);
-    const stats={e:(html.match(/<[a-zA-Z]/g)||[]).length,t:html.length};
-    console.log(name,"->",(html.length/1024).toFixed(0)+"KB tags:"+stats.e);
-  }catch(e){console.log(name,"FAIL",String(e.message).slice(0,120));}
-}})();
+// batch wrapper over playwright-service http://localhost:3003/scrape
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const OUT = process.argv[2], PAGES = process.argv.slice(3);
+(async()=>{
+  const br = await chromium.launch({ executablePath: 'C:/Users/pvish/AppData/Local/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-win64/chrome-headless-shell.exe' });
+  for (const u of PAGES) {
+    const name = u.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'');
+    const ctx = await br.newContext({ viewport:{width:1440,height:900}, userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36' });
+    const pg = await ctx.newPage();
+    try {
+      await pg.goto(u, { waitUntil:'networkidle', timeout:90000 });
+      await pg.waitForTimeout(3000);
+      const html = await pg.evaluate(()=>document.documentElement.outerHTML);
+      fs.writeFileSync(path.join(OUT, name+'.dom.html'), html);
+      console.log(name, html.length);
+    } catch(e){ console.log(name, 'ERR', e.message.slice(0,80)); }
+    await ctx.close();
+  }
+  await br.close();
+})();
