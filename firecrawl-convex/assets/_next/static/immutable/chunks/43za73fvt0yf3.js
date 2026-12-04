@@ -1,0 +1,11 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,16762,e=>{e.q("/_next/static/immutable/media/plus.2smnd_-bvzxaq.svg")},301385,e=>{e.q("/_next/static/immutable/media/email-password.0sn3mmg5ss1cr.svg")},556004,e=>{e.q("/_next/static/immutable/media/passkeys.2om2eudyftvh1.svg")},960210,e=>{e.q("/_next/static/immutable/media/social-logins.0o36-wf3gxws9.svg")},101663,e=>{"use strict";var t=e.i(843476),i=e.i(612028),s=e.i(501498);e.s(["f",0,({children:e,className:a,...r})=>(0,t.jsx)(s.f,{className:(0,i.f)(`
+          grid grid-cols-4 gap-3
+          sm:gap-5
+          md:gap-8
+          lg:grid-cols-5 lg:gap-12
+          xl:grid-cols-7
+        `,a),...r,children:e})])},616711,e=>{"use strict";var t=e.i(843476),i=e.i(785865),s=e.i(612028),a=e.i(3303),r=e.i(271645);e.s(["YouTubeVideo",0,function({videoId:e,analyticsId:l,params:d="rel=0",className:n}){let o=(0,r.useRef)(null);return(0,r.useEffect)(()=>{let e,t=o.current;if(!t)return;let s=!1,a=!1,r=!1,d=!1,n=({data:e})=>{!s&&(1!==e||r?0!==e||d||(d=!0,(0,i.f)("video-completed",{video_id:l})):(r=!0,(0,i.f)("video-started",{video_id:l})))},c=async()=>{if(!a&&t.getYTPlayer){a=!0;try{if(e=await t.getYTPlayer(),s)return;e.addEventListener("onStateChange",n),n({data:e.getPlayerState()})}catch{}}};return t.addEventListener("click",c,!0),()=>{s=!0,t.removeEventListener("click",c,!0),e?.removeEventListener("onStateChange",n)}},[l,e]),(0,t.jsxs)("div",{className:(0,s.f)(`
+          relative z-10 mx-auto overflow-hidden rounded-[1.25rem] border-2
+          border-neutral-white/80 shadow-[0px_4px_24px_rgb(223,223,223)]
+          lg:border-[3px]
+        `,n),children:[(0,t.jsx)("link",{rel:"stylesheet",href:"https://cdn.jsdelivr.net/gh/paulirish/lite-youtube-embed@master/src/lite-yt-embed.css"}),(0,t.jsx)(a.default,{src:"https://cdn.jsdelivr.net/gh/paulirish/lite-youtube-embed@master/src/lite-yt-embed.js",strategy:"lazyOnload"}),(0,r.createElement)("lite-youtube",{key:e,ref:o,videoid:e,"js-api":"",params:d,className:"max-w-none!"})]})}])}]);

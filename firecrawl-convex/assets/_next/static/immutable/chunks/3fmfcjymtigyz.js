@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,150302,e=>{"use strict";e.i(247167);var t=e.i(843476);e.i(250711);var i=e.i(982045);let n=new i.M("https://opulent-marten-855.convex.cloud");e.s(["ConvexClientProvider",0,function({children:e}){return(0,t.jsx)(i.H,{client:n,children:e})}])}]);
