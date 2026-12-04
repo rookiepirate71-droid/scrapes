@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+ <ShortName>Instacart</ShortName>
+ <Description>Search for products, stores, and recipes on Instacart</Description>
+ <Url type="text/html" method="get" template="http://store/search/{searchTerms}?search_source=tab_to_search"/>
+</OpenSearchDescription>
