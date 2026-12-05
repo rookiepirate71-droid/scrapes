@@ -1,10 +1,25 @@
-# Netlify.com teardown
+# netlify.com teardown — localhost:8514
 
-- **Source:** https://www.netlify.com (scrapes: `firecrawl-netlify/dom/`, 8 dumps via `_dump-live.js` — svc-scrape networkidle never settles)
-- **Rebuild:** `netlify-rebuild/` — http://localhost:8456 (serve.js)
-- **Pages (8):** index (7,644px — exact live match), pricing (10,022), products (8,473), customers (6,572), blog (4,122), about (6,764), careers (7,553), security (6,926)
-- **Stack:** **Astro** post-rebrand — `/_astro/*.css` per-component (RebrandLayout/RebrandHeader/PromptSection...), Preact islands. 277 phase1 + 13 phase2 assets, 1 benign fail (`/analytics.min.js` ad-tracker path).
-- **Type:** Systemia 80px/600/-0.04em display + **IBM Plex Mono 12px h2 labels** + Instrument Sans/Figtree + Martian Mono. See `netlify-type-system`.
-- **Color:** teal `#05bdba` + deep teal `#0c2a2a` + warm paper `rgb(247,246,244)` + mint tints. See `netlify-palette`.
-- **Verify:** 8 pages × {1440,390}px — scrollWidth exact, heights match dumps (1 benign pageerror on security@390).
-- **Cards mined:** `netlify-type-system`, `netlify-palette`.
+Production DOM lift, scripts PRESERVED (Astro ClientRouter + per-section
+bundles hydrate cleanly).
+7 pages: index, pricing, products, customers, about, blog, enterprise.
+
+## Stack
+- Astro on www.netlify.com — `/_astro/` hashed css/js/webp/woff2
+- SystemiaVF + IBM Plex Mono
+- OneTrust cookielaw banner (cdn.cookielaw.org — 403s datacenter fetches,
+  benign local 404s)
+
+## Fixes
+- **fixScriptSrcs \x08 bug (fleet-wide)**: a literal backspace byte had
+  replaced `\b` in `/<script\b/` across 26 _lift.js files — script srcs
+  were never rewritten, so root-relative `/_astro/*.js` 404'd. Patched
+  all 26 (byte 0x08 -> `\b`), re-lifted netlify. Sites whose verifies
+  passed were unaffected (absolute CDN srcs or serve.js fallback routes).
+- Scrape needed `_svc-scrape-dcl.js` (domcontentloaded) — networkidle
+  never settles on netlify (persistent connections).
+- Verified: 7 pages sw exact @1440/@390, zero non-tracker 404s.
+
+## Mined cards
+- `netlify-type-system` — Systemia flat-600, lh==size 1.0 everywhere
+- `netlify-palette` — teal #32e6e2 + warm-gray ramp + --ntl-* tokens

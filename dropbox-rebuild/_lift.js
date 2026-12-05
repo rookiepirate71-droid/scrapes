@@ -47,7 +47,7 @@ const stashScripts = (t, stash) => t.replace(/<script\b[^>]*>[\s\S]*?<\/script\s
   return "\u0000SCRIPT" + (stash.length - 1) + "\u0000";
 });
 const restoreScripts = (t, stash) => t.replace(/\u0000SCRIPT(\d+)\u0000/g, (m, i) => stash[+i]);
-const fixScriptSrcs = (t) => t.replace(/(<script[^>]*?\ssrc=")([^"]+)(")/g, (m,a,u,c) => a + rw(u) + c);
+const fixScriptSrcs = (t) => t.replace(/(<script\b[^>]*?\ssrc=")([^"]+)(")/g, (m,a,u,c) => a + rw(u) + c);
 
 const rewrite = (t) => {
   // absolute http(s) urls
