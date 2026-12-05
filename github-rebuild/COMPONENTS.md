@@ -1,12 +1,28 @@
-# Github.com teardown
+# github.com teardown — localhost:8513
 
-- **Source:** https://github.com (scrapes: `firecrawl-github/dom/`, 8 dumps)
-- **Rebuild:** `github-rebuild/` — http://localhost:8452 (serve.js)
-- **Pages (8):** index (8,577px — exact match to live dump), features (7,873), pricing (15,997), enterprise (7,675), customer-stories (8,437), resources (5,436), about (3,588), security (5,892)
-  - `/` and `/features` timed out on service-scrape (networkidle never settles) — captured via `_dump-live.js` scroll method instead.
-- **Stack:** Primer design system; all assets absolute on `github.githubassets.com` (109 fetched + 7 css url() refs, 1 benign fail). Lift rewrites the CDN host to root-relative `/assets/...` → serve.js CDN fallback.
-- **Themes:** 5 full stylesheets linked per page (light/dark/high-contrast/colorblind) — theme = stylesheet swap via media queries.
-- **Type:** Mona Sans **56px/440** (fractional weight, opsz axis) + Hubot Sans display + Mona Sans Mono + "Noto Sans Backtick Fix". See `github-type-system`.
-- **Color:** Primer — `#1f2328` ink on white, `#0969da` accent, `#010409`/`#161b22` dark surfaces, `--color-marketing-*` namespace. See `github-palette`.
-- **Verify:** 8 pages × {1440,390}px — scrollWidth exact, heights match dumps.
-- **Cards mined:** `github-type-system`, `github-palette`.
+Production DOM lift, scripts PRESERVED (React/Primer bundles hydrate the
+lifted DOM cleanly — zero error-boundary wipes).
+9 pages: index, features, pricing, security, enterprise, customer-stories,
+open-source, about, resources.
+
+## Stack
+- Primer design system + React on github.githubassets.com/assets/
+  (hashed react-*.js, global-*.css, site-*.css, customer-stories-*.css)
+- Mona Sans VF woff2 (wdth+wght+opsz axes) + Mona Sans Mono
+- Media: images.ctfassets.net + videos.ctfassets.net (Contentful),
+  avatars.githubusercontent.com, github-cloud.s3.amazonaws.com
+- Theme matrix: light/dark × high-contrast × colorblind × tritanopia css
+  all shipped; pages default light via data-color-mode
+
+## Fixes
+- Contentful URLs live inside embedded JSON as protocol-relative
+  `//images.ctfassets.net/...` — missed by the https?:// grab; backfilled
+  all 85 via _backfill-ctf.js (regex over all DOMs incl JSON blobs)
+- git stash scripts pattern kept verbatim — hydration works, no strips
+- Verified: 9 pages sw exact @1440/@390, zero localhost 404s, heights
+  plausible vs dumps (JS-settled). Only external 404: MS OneCollector
+  telemetry (benign).
+
+## Mined cards
+- `github-type-system` — Mona Sans VF 3-axis, fractional 440/460/480
+- `github-palette` — #0969da blue + green-cast gray ramp + theme matrix
