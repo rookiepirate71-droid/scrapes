@@ -55,30 +55,59 @@ function preview(item, miniature, firstRow = false) {
   }
   return frame;
 }
+function companyName(item) {
+  return companies.find(company=>company.id===item.site)?.name || item.site || 'Cardboard Atlas';
+}
 function show(item) {
-  const stage=node('div',null,'preview-stage');
-  detail.replaceChildren(stage,node('h2',item.name),node('p',item.description));
+  dialog.classList.remove('expanded');
+  const stage=node('section',null,'preview-stage');
+  const sheet=node('aside',null,'specimen-notes');
+  const heading=node('h2',item.name);
+  heading.id='specimen-title';
+  dialog.setAttribute('aria-labelledby',heading.id);
+  sheet.append(node('div',[companyName(item),item.role||item.kind].join(' / '),'specimen-tag'),heading,node('p',item.description));
+  const controls=node('div',null,'preview-modes');
+  const viewport=node('div',null,'specimen-bed');
+  const frame=preview(item,false);
+  if(item.site) frame.addEventListener('load',()=>{
+    frame.contentDocument?.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){event.preventDefault();closePreview();}
+    });
+  });
+  viewport.append(frame);
   if (item.reference && item.representation!=='Source image') {
-    const tabs=node('div',null,'preview-modes');
-    const viewport=node('div');
     const isolated=node('button','Isolated HTML');
     const reference=node('button','Captured source');
+    const image=node('img');
+    image.src=item.reference;
+    image.alt=item.name+' on its source page';
+    viewport.append(image);
     function display(sourceView) {
       isolated.setAttribute('aria-pressed',String(!sourceView));
       reference.setAttribute('aria-pressed',String(sourceView));
-      const media=sourceView ? node('img') : preview(item,false);
-      if (sourceView) {media.src=item.reference;media.alt=item.name+' on its source page';}
-      viewport.replaceChildren(media);
+      frame.hidden=sourceView;
+      image.hidden=!sourceView;
     }
     isolated.onclick=()=>display(false);
     reference.onclick=()=>display(true);
-    tabs.append(isolated,reference);
-    stage.append(tabs,viewport);
+    controls.append(isolated,reference);
     display(item.posterView==='Captured source' && item.interaction!=='Working controls');
-  } else stage.append(preview(item,false));
+  } else controls.append(node('span',item.representation==='Source image'?'Source image':'Isolated HTML','mode-caption'));
+  const expand=node('button','Expand stage','expand-stage');
+  expand.setAttribute('aria-pressed','false');
+  expand.onclick=()=>{
+    const expanded=dialog.classList.toggle('expanded');
+    expand.setAttribute('aria-pressed',String(expanded));
+    expand.textContent=expanded?'Restore stage':'Expand stage';
+    dialog.scrollTop=0;
+  };
+  controls.append(expand);
+  stage.append(controls,viewport);
+  detail.replaceChildren(stage,sheet);
+  dialog.scrollTop=0;
   for (const [field,label] of [['requires','Requires'],['pairs','Pairs with']]) {
     if (!item[field].length) continue;
-    detail.append(node('h3',label));
+    sheet.append(node('h3',label));
     for (const id of item[field]) {
       const next = byId.get(id);
       if (!next) continue;
@@ -88,7 +117,7 @@ function show(item) {
         busy = true;
         try { await pick(link); show(next); closeButton.focus(); } finally { busy = false; }
       };
-      detail.append(link);
+      sheet.append(link);
     }
   }
   const credit = node('p',item.source);
@@ -104,12 +133,12 @@ function show(item) {
     origin.rel = 'noopener noreferrer';
     credit.append(' · ',origin);
   }
-  detail.append(credit);
-  const audit = node('section',null,'audit');
-  audit.append(node('h3','Preview check'),node('p',[item.representation,item.interaction,item.fidelity].filter(Boolean).join(' · ')));
+  sheet.append(credit);
+  const audit = node('details',null,'audit');
+  audit.append(node('summary','Preview check'),node('p',[item.representation,item.interaction,item.fidelity].filter(Boolean).join(' · ')));
   if (item.tested?.length) audit.append(node('p','Tested in Edge: '+item.tested.join(', ')));
   if (item.comparisonNote) audit.append(node('p',item.comparisonNote));
-  detail.append(audit);
+  sheet.append(audit);
   document.querySelector('.toolbar span').textContent = item.representation==='Source image' ? 'ATLAS / SOURCE IMAGE' : 'ATLAS / INGREDIENT PREVIEW';
 }
 async function openPoster(button,item) {
@@ -122,7 +151,7 @@ async function openPoster(button,item) {
 async function closePreview() {
   if (busy) return;
   busy = true;
-  try { await pick(detail,true); dialog.close(); detail.replaceChildren(); launcher.focus(); }
+  try { await pick(detail.querySelector('.preview-stage'),true); dialog.close(); dialog.classList.remove('expanded'); detail.replaceChildren(); launcher.focus(); }
   finally { busy = false; }
 }
 dialog.oncancel = event => {event.preventDefault(); closePreview();};
@@ -142,10 +171,12 @@ function draw() {
     const sample = node('span',null,'sample');
     sample.append(preview(item,true,index<3));
     const meta = node('span',null,'meta');
-    const category = [source.value==='*' && (item.site || 'Atlas'), item.role || item.kind, item.page].filter(Boolean).join(' / ');
-    meta.append(node('span',category),node('span','FIG. '+String(offset+index+1).padStart(2,'0')));
-    button.append(sample,meta,node('strong',item.name),node('span','↗','arrow'));
-    if (item.interaction) button.append(node('small',item.interaction,'behavior-label'));
+    meta.append(node('span',companyName(item)),node('span',item.role||item.kind));
+    const caption=node('span',item.interaction||item.representation||'Preview','behavior-label');
+    if(item.interaction==='Working controls')caption.classList.add('working');
+    const foot=node('span',null,'poster-foot');
+    foot.append(caption,node('span','Open ↗','open-label'));
+    button.append(meta,sample,node('strong',item.name),foot);
     button.setAttribute('aria-label','Preview '+item.name+(item.page ? ' · '+item.page : ''));
     button.onclick = () => openPoster(button,item);
     // A horizontal pull lifts a poster while vertical gestures keep scrolling the wall.

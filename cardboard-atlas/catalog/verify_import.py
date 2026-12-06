@@ -181,6 +181,12 @@ def render(samples):
                 field=page.frame_locator("#detail iframe").locator("input").first
                 field.fill("Atlas test")
                 require(field.input_value()=="Atlas test","Gallery search specimen rejected input")
+                for action in ["Expand stage","Restore stage"]:
+                    page.get_by_role("button",name=action,exact=True).click()
+                    require(field.input_value()=="Atlas test","Stage resize lost specimen state")
+                field.press("Escape")
+                page.locator("dialog[open]").wait_for(state="hidden")
+                require(page.locator(".poster:focus").count()==1,"Focus did not return to the poster")
                 require(page.evaluate("document.documentElement.scrollWidth<=innerWidth"),"Mobile overflow")
                 browser.close()
         finally:
