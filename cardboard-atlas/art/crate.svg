@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="360" viewBox="0 0 540 360">
+<title>A gloved hand fishes a yellow specimen card from a cardboard archive crate</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#242018"/></pattern><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V7" stroke="#211e16" stroke-width="2"/></pattern></defs>
+<g stroke="#211e18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- printed sparks and motion ticks -->
+<path fill="#efab21" d="m47 107 22 5 7-28 8 22 25-6-16 17 12 15-23-7-14 19 1-20zM396 119l9 5 11-17-1 15 13 3-13 7 1 14-10-10-12 6 6-12z"/>
+<path fill="none" d="m95 74 17 15m-2-36 13 25m12-29 4 20m255 83 18-6m-9 19 22-2"/>
+<!-- crate shadow and back wall -->
+<path fill="url(#dots)" stroke="none" d="m54 288 190-41 210 39-156 57-183-21z"/>
+<path fill="#9d5428" d="m69 173 126-67 201 47-100 83z"/>
+<path fill="#3a2b1c" d="m80 174 116-57 184 38-89 64z"/>
+<!-- index leaves -->
+<path fill="#ffd25f" d="m133 177-8-73 34-6 9 9 76-9 14 74-79 32z"/>
+<path fill="#f8e8c5" d="m148 189-2-63 32-4 6 6 101-11 7 66-101 20z"/>
+<path fill="#f59d1b" d="m173 192 1-54 48-3 6 9 91-5 2 58-118 17z"/>
+<path fill="#f7e8ca" d="m196 207 9-48 43 1 9 7 83 4-6 38-77 15z"/>
+<path fill="none" stroke-width="2" d="m137 111 16-3m4 28 18-2m11 11 28-1m10 22 19 1"/>
+<!-- selected print card -->
+<g transform="rotate(-18 264 122)"><path fill="#231f17" d="M211 79h102v94H211z"/><path fill="#fbc63e" d="m205 72 101 1-2 94-100-2z"/><path fill="#f8e7c6" d="M214 82h80v56h-80z"/><path fill="#f16a2d" d="m254 89 5 14 14-5-8 12 11 8-15-1-4 12-6-11-16 4 8-12-11-8 16 2z"/><path d="M216 148h54m-54 8h32" fill="none" stroke-width="3"/></g>
+<!-- crate left face, front face and deep lip -->
+<path fill="#e89942" d="m68 173 104 28 4 105-92-39z"/><path fill="url(#hatch)" d="m69 173 15 94 91 39-1-17-79-32-7-79z" stroke="none"/>
+<path fill="#f06a2b" d="m172 201 220-49-15 112-200 50z"/>
+<path fill="#f59948" d="m160 194 242-53-3 20-238 58z"/><path fill="#ffbe65" d="m61 165 99 29 1 25-96-32z"/>
+<path d="m69 175 79 25m25 7 214-51" fill="none" stroke-width="2"/>
+<!-- label, packing seam, exposed corrugation -->
+<path fill="#f5e5bd" d="m204 233 108-27-3 41-101 29z"/><path fill="#d5ad76" d="m332 176 25-6-5 47-9-3-8 8-7-3z"/>
+<text x="214" y="263" transform="rotate(-15 214 263)" font-family="monospace" font-weight="900" font-size="23" fill="#211e18" stroke="none">ARCHIVE</text>
+<path fill="#d79252" d="m183 290 8-6 4 2 7-3 2 5 8-2 4 3 6-4 6 1 5-5 6 3 7-3-1 9-63 15z"/><path fill="none" stroke-width="2" d="m189 291 1 8m5-10 1 9m6-9 1 7m7-6 1 5m6-4 1 2m8-5 1 3m7-6 1 4m7-7 1 5M89 226l9 6m-8-1 17 9m238 18 15-4m-10-3 12-4"/>
+<!-- long bent rubber-hose arm with print shadow -->
+<path fill="#211e18" d="M517 14c-50 39-93 16-134 16-31 0-52 10-69 29l16 21c21-19 32-21 55-19 49 4 89 22 144-16z"/>
+<path d="M512 25c-49 29-84 15-123 13" fill="none" stroke="#efb954" stroke-width="4"/>
+<g transform="rotate(13 308 64)"><path fill="#edd39e" d="M319 44q9-9 16 2l8 25q2 9-7 10l-10-1z"/>
+<!-- three digits; dark crescent edges and crease marks -->
+<path fill="#fff0cb" d="M322 50c-12-12-29-15-43-10-13 4-24 12-30 23l-13 23c-4 9 1 15 9 14 7-1 14-16 21-22-6 13-13 28-7 34 4 5 12 2 16-5l14-22c-4 15-8 26 1 29 8 3 12-6 16-18 5-14 22-18 25-27z"/>
+<path fill="#debc82" stroke="none" d="M317 54c4 9 4 17-6 24-10 7-13 16-17 26l-5 6q7 3 12-13c6-19 23-21 26-30z"/><path fill="none" stroke-width="2.4" d="M270 58q6-6 13-6m-8 14q6-7 13-7m-9 15q5-6 11-7m-48 24 6-8m16 22 4-7m24 8 2-6"/></g>
+</g></svg>

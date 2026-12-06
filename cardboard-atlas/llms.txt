@@ -1,0 +1,9 @@
+# Cardboard Atlas
+Start with catalog/sources.json. Each source lists its name, index path and counts by role, interaction, preview format and source comparison. Use these counts to choose a company before fetching individual records. Choose one source and fetch its index for individual static specimens. Search its records by role, kind or description. Open only the preview you need. Each sourceUrl points to the evidence used for that specimen.
+
+For the original Atlas ingredients, fetch catalog/index.json. For an assembled team-site example, fetch catalog/recipes.json. Use requires for dependencies and pairs for optional companions. Resolve relationship IDs within the selected catalog. Index and preview paths are relative to the site root.
+
+For a team, pricing, documentation, editorial or home page, start with catalog/intents.json. Fetch one intent file and choose a source. Its ordered ingredient IDs are suggestions assembled from patterns on the same captured page. Resolve those IDs in that source's index. Each thumbnail is a local Edge rendering of the corresponding isolated HTML.
+
+For verification, read catalog/audit-summary.json and the chosen company's audit file listed in catalog/sources.json. Each displayed record includes interaction, tested, fidelity and representation. Compare reference with preview when both exist. Working controls indicates tested local actions. No verified action includes script-dependent buttons and links whose destination was removed. Source image only is a raster reference. A close visual comparison covers one viewport and the rendered resting state.
+The source inventory is catalog/captures.json. Every entry identifies the pinned Git path, its company, and whether it was processed, deduplicated or classified as a rebuild fixture.

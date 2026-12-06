@@ -1,0 +1,50 @@
+name: Build and publish Cardboard Atlas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cardboard-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Fetch pinned scrape objects and automation
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/cardboard-atlas/' '/*/COMPONENTS.md'
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rendering dependencies
+        run: |
+          python -m pip install -r cardboard-atlas/requirements.txt
+          python -m playwright install --with-deps msedge
+      - name: Import, render, compare, test and package
+        run: python -u cardboard-atlas/build_library.py . "${RUNNER_TEMP}/atlas-pages" --workers 2
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/atlas-pages
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy verified library
+        id: deploy
+        uses: actions/deploy-pages@v4
