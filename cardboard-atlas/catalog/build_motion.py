@@ -99,7 +99,13 @@ def check(browser, record):
         page.set_viewport_size({"width":390,"height":844})
         if gallery:
             track=page.locator(".htrack")
-            assert track.evaluate("e=>{e.scrollLeft=360;return e.scrollLeft>100 && getComputedStyle(e).transform==='none'}")
+            deadline=time.monotonic()+5
+            while time.monotonic()<deadline and track.evaluate("e=>getComputedStyle(e).transform!=='none'"):
+                page.wait_for_timeout(50)
+            track.evaluate("e=>e.scrollTo({left:360,behavior:'instant'})")
+            page.wait_for_timeout(300)
+            mobile=track.evaluate("e=>[e.scrollLeft,e.clientWidth,e.scrollWidth,getComputedStyle(e).transform]")
+            assert mobile[0]>100 and mobile[3]=="none", mobile
         else:
             assert page.evaluate("document.documentElement.scrollHeight>innerHeight")
         page.emulate_media(reduced_motion="reduce")
