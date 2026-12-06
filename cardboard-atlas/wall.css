@@ -14,3 +14,10 @@ html{background:#bd915f repeating-linear-gradient(90deg,#ca9f6e 0 2px,#c39967 3p
 .preview-modes{display:flex;gap:4px;margin-top:10px}.preview-modes button{padding:6px 12px;border:2px solid #302519;background:#f6e6c5;font-weight:700}.preview-modes button[aria-pressed=true]{background:#302519;color:#fff4dc}.preview-stage img{width:100%;height:45vh;object-fit:contain;border:2px solid;background:#eee8da;margin:12px 0}
 
 .audit-download{margin:24px 0 0;font:700 13px/1.4 monospace}.audit-download a{color:inherit}
+@media(max-width:580px){
+  .bill{display:grid;grid-template-columns:minmax(0,1fr) 27%}
+  .crate{width:100%;min-width:0}
+  h1{font-size:clamp(27px,7.5vw,43px)}
+  #wall{grid-template-columns:minmax(0,1fr)}
+  .poster,#detail{min-width:0;overflow-wrap:anywhere}
+}
