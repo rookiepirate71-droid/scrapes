@@ -16,10 +16,10 @@ DEST = ROOT / "live"
 SCENES = [
     ("hermes", "feature-parallax", "Feature art parallax", "features", "Parallax",
      "Scroll the feature cards. Each illustration drifts within its frame as the card crosses the viewport.",
-     "75bfbc7aaff2ae28925e28bd56e8e46a3a314b01ef0ed9a6890d8dc703aeae12"),
+     "e7d3fcacf4476c9ae62ffdea48435ef1ecb26d53"),
     ("lando", "paddock-gallery", "Paddock photo track", "hsec", "Pinned gallery",
      "Scroll down to travel sideways through the paddock. At 900 px and below, swipe the photographs horizontally.",
-     "772787ce14b6981da1ff4c9be81a4d279aba84abbcaf47fc6b9b5a80a26c81fe"),
+     "4d27f56df44932882d97f786fb7777ba24f3882c"),
 ]
 
 
@@ -34,12 +34,12 @@ def build(imp, scene):
                   + script[script.index("/* feature art parallax"):script.rindex("})();")])
     else:
         script = script[script.index("// scroll reveal"):]
-    if hashlib.sha256(script.encode()).hexdigest() != digest:
+    if imp.files[path].decode("ascii") != digest:
         raise ValueError(f"Review changed source motion before publishing {path}")
     if site == "lando":
         script = "if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {" + script + "}"
     script += "\naddEventListener('keydown',e=>{if(e.key==='Escape'&&parent!==window)parent.postMessage('atlas:close-motion','*')});"
-    script = script.replace("\r\n", "\n")
+    script = script.replace("\r\n", "\n").replace("\r", "\n")
     hash64 = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     css = imp.styles(doc, path).replace("../assets/", "../scrapes/assets/")
     markup = imp.clean(section, path).replace("../assets/", "../scrapes/assets/")

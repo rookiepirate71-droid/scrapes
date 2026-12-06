@@ -68,6 +68,7 @@ def main():
     version=rev+"-"+hashlib.sha256(b"".join(p.read_bytes() for p in scripts)).hexdigest()
     if stamp.exists() and stamp.read_text()!=version:raise ValueError("Use a clean output workspace for the new revision.")
     stamp.write_text(version)
+    run("build_motion.py",repo)
     run("build.py")
     run("source-palettes/import_notes.py",repo)
     run("import_scrapes.py",repo)
@@ -88,7 +89,6 @@ def main():
         try:run("check_actions.py","--origin",f"http://127.0.0.1:{srv.server_port}")
         finally:srv.shutdown();thread.join()
     run("publish_import.py")
-    run("build_motion.py",repo)
     run("verify_import.py","--edge")
     package(args.output.resolve())
 
