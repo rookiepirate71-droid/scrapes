@@ -39,6 +39,8 @@ def package(dest):
     indices=["catalog/index.json"]
     for site in json.loads((CAT/"sources.json").read_bytes()):
         for k in ["index","audit"]:add(site[k])
+        for audited in json.loads((SITE/site["audit"]).read_bytes()).values():
+            if audited.get("reference"):add(audited["reference"])
         indices.append(site["index"])
     for index in indices:
         for entry in json.loads((SITE/index).read_bytes()):
