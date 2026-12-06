@@ -21,6 +21,7 @@ html{background:#bd915f repeating-linear-gradient(90deg,#ca9f6e 0 2px,#c39967 3p
   #wall{grid-template-columns:minmax(0,1fr)}
   .poster,#detail{min-width:0;overflow-wrap:anywhere}
 }
+.motion-link{background:#f8c65c;border:2px solid #302519;padding:8px 12px;box-shadow:2px 3px #302519;font:bold 14px Arial,sans-serif;text-decoration:none}.preview-modes .motion-hint{max-width:65ch;line-height:1.4;text-transform:none}
 /* Printed mounts keep a straight viewing window inside a torn paper edge. */
 .poster{display:flex;flex-direction:column;gap:12px;padding:15px 15px 13px;border:2px solid #33281c;background:radial-gradient(ellipse at top left,#fff5d9,transparent 65%),#eedbb3;box-shadow:1px 2px #c69d65,2px 4px #836441,4px 7px #453521;transition:transform .18s,box-shadow .18s}
 .poster::before{width:54px;height:17px;top:-9px;left:calc(50% - 27px);clip-path:polygon(0 5%,96% 0,100% 12%,97% 26%,100% 40%,97% 61%,100% 78%,97% 99%,0 94%,3% 77%,0 56%,3% 34%);background-color:#dfb96e}

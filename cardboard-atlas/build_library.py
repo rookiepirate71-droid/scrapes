@@ -36,7 +36,8 @@ def package(dest):
         add("catalog/"+p)
     for p in (CAT/"intents").glob("*.json"):add(p.relative_to(SITE))
     for asset in (CAT/"scrapes/assets").iterdir():add(asset.relative_to(SITE))
-    indices=["catalog/index.json"]
+    add("catalog/live/index.json")
+    indices=["catalog/index.json","catalog/live/index.json"]
     for site in json.loads((CAT/"sources.json").read_bytes()):
         for k in ["index","audit"]:add(site[k])
         for audited in json.loads((SITE/site["audit"]).read_bytes()).values():
@@ -87,6 +88,7 @@ def main():
         try:run("check_actions.py","--origin",f"http://127.0.0.1:{srv.server_port}")
         finally:srv.shutdown();thread.join()
     run("publish_import.py")
+    run("build_motion.py",repo)
     run("verify_import.py","--edge")
     package(args.output.resolve())
 

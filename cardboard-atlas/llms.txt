@@ -7,3 +7,5 @@ For a team, pricing, documentation, editorial or home page, start with catalog/i
 
 For verification, read catalog/audit-summary.json and the chosen company's audit file listed in catalog/sources.json. Each displayed record includes interaction, tested, fidelity and representation. Compare reference with preview when both exist. Working controls indicates tested local actions. No verified action includes script-dependent buttons and links whose destination was removed. Source image only is a raster reference. A close visual comparison covers one viewport and the rendered resting state.
 The source inventory is catalog/captures.json. Every entry identifies the pinned Git path, its company, and whether it was processed, deduplicated or classified as a rebuild fixture.
+
+For runnable scroll and parallax scenes, fetch catalog/live/index.json. Each record includes its archived rebuild source, viewport behavior, preview, and tested interactions.

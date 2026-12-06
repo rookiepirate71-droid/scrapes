@@ -18,6 +18,8 @@ const formatFilter = document.querySelector('#format');
 const behaviorFilter = document.querySelector('#behavior');
 const fidelityFilter = document.querySelector('#fidelity');
 let companies = [];
+let motionScenes = [];
+const motionIndex='catalog/live/index.json';
 function filterOptions(select, caption, values) {
   const previous = select.value;
   select.replaceChildren(new Option(caption,''));
@@ -45,7 +47,7 @@ function preview(item, miniature, firstRow = false) {
   const frame = node('iframe');
   frame.title = item.name + ' preview';
   frame.src = item.preview;
-  let permissions=item.site ? 'allow-same-origin' : 'allow-scripts';
+  let permissions=item.site && item.interaction!=='Live motion' ? 'allow-same-origin' : 'allow-scripts';
   if (item.site && ['typography','palette'].includes(item.role)) permissions+=' allow-popups allow-popups-to-escape-sandbox';
   frame.setAttribute('sandbox',permissions);
   if (miniature) {
@@ -69,7 +71,7 @@ function show(item) {
   const controls=node('div',null,'preview-modes');
   const viewport=node('div',null,'specimen-bed');
   const frame=preview(item,false);
-  if(item.site) requestAnimationFrame(function bindEscape(){
+  if(item.site && item.interaction!=='Live motion') requestAnimationFrame(function bindEscape(){
     if(!frame.isConnected)return;
     const doc=frame.contentDocument;
     if(!doc || doc.URL==='about:blank'){
@@ -98,9 +100,14 @@ function show(item) {
     reference.onclick=()=>display(true);
     controls.append(isolated,reference);
     display(item.posterView==='Captured source' && item.interaction!=='Working controls');
+  } else if(item.interaction==='Live motion'){
+    controls.append(node('span',item.description,'mode-caption motion-hint'));
   } else controls.append(node('span',item.representation==='Source image'?'Source image':'Isolated HTML','mode-caption'));
   const expand=node('button','Expand stage','expand-stage');
-  expand.setAttribute('aria-pressed','false');
+  const startExpanded=item.interaction==='Live motion';
+  dialog.classList.toggle('expanded',startExpanded);
+  expand.textContent=startExpanded?'Restore stage':'Expand stage';
+  expand.setAttribute('aria-pressed',String(startExpanded));
   expand.onclick=()=>{
     const expanded=dialog.classList.toggle('expanded');
     expand.setAttribute('aria-pressed',String(expanded));
@@ -160,6 +167,10 @@ async function closePreview() {
   try { await pick(detail.querySelector('.preview-stage'),true); dialog.close(); dialog.classList.remove('expanded'); detail.replaceChildren(); launcher.focus(); }
   finally { busy = false; }
 }
+window.addEventListener('message',event=>{
+  const frame=detail.querySelector('.specimen-bed iframe');
+  if(dialog.open && event.data==='atlas:close-motion' && event.source===frame?.contentWindow) closePreview();
+});
 dialog.oncancel = event => {event.preventDefault(); closePreview();};
 closeButton.onclick = closePreview;
 function draw() {
@@ -249,8 +260,12 @@ async function loadSource() {
       for (let i=0;i<paths.length;i+=8) {
         groups.push(...await Promise.all(paths.slice(i,i+8).map(path=>fetchList(path,request.signal))));
       }
-      records=groups.flat();
-    } else records=await fetchList(source.value,request.signal);
+      records=[...motionScenes,...groups.flat()];
+    } else if(source.value===motionIndex) records=motionScenes;
+    else {
+      const company=companies.find(site=>site.index===source.value);
+      records=[...motionScenes.filter(scene=>scene.site===company?.id),...await fetchList(source.value,request.signal)];
+    }
     if (request !== currentRequest) return;
     entries = records;
     filterOptions(roleFilter,'All types',records.map(r=>r.role||r.kind));
@@ -274,9 +289,10 @@ async function start() {
   try {
     const imported = (await fetchList('catalog/sources.json')).filter(site => site.count > 0);
     companies=imported;
+    motionScenes=await fetchList(motionIndex);
     imported.sort((a,b) => a.name.localeCompare(b.name));
     for (const site of imported) source.add(new Option(site.name+' ('+site.count+')',site.index));
-    if (imported.length) source.value = imported[0].index;
+    if (imported.length) source.value = new URLSearchParams(location.search).get('collection')==='motion' ? motionIndex : imported[0].index;
   } catch {
     sourcesAvailable = false;
     source.value=atlasIndex;
