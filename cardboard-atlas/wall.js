@@ -69,8 +69,14 @@ function show(item) {
   const controls=node('div',null,'preview-modes');
   const viewport=node('div',null,'specimen-bed');
   const frame=preview(item,false);
-  if(item.site) frame.addEventListener('load',()=>{
-    frame.contentDocument?.addEventListener('keydown',event=>{
+  if(item.site) requestAnimationFrame(function bindEscape(){
+    if(!frame.isConnected)return;
+    const doc=frame.contentDocument;
+    if(!doc || doc.URL==='about:blank'){
+      requestAnimationFrame(bindEscape);
+      return;
+    }
+    doc.addEventListener('keydown',event=>{
       if(event.key==='Escape'){event.preventDefault();closePreview();}
     });
   });
